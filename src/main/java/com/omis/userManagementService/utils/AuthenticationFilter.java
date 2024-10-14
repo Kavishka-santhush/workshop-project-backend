@@ -19,9 +19,9 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String username = request.getHeader("username");
-        if(username==null){
-            throw  new RuntimeException("User not found!");
-        }
+//        if(username==null){
+//            throw  new RuntimeException("User not found!");
+//        }
         logger.info("user " + username +" access to "+ request.getServletPath() + " from "+ request.toString());
         AuthContextHolder.setAuthenticatedUser(username);
         filterChain.doFilter(request, response);
