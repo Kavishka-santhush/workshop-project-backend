@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.omis</groupId>
-	<artifactId>userManagementService</artifactId>
+	<artifactId>workshopManagementSystemOUSL</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>userManagementService</name>
 	<description>User Management Service of OMIS</description>

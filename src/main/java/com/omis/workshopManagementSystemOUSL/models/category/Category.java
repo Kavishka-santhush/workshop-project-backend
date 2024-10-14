@@ -1,4 +1,4 @@
-package com.omis.userManagementService.models;
+package com.omis.workshopManagementSystemOUSL.models.category;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -6,8 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Entity
-@Table(name = "category")
+@MappedSuperclass
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,8 +15,4 @@ public class Category {
 
     @Column(name = "categoryname")
     private String categoryName;
-
-    @Column(name = "active")
-    private Boolean active;
-
 }
