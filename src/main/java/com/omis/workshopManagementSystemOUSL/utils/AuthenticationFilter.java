@@ -1,4 +1,4 @@
-package com.omis.userManagementService.utils;
+package com.omis.workshopManagementSystemOUSL.utils;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;

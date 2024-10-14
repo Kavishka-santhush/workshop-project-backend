@@ -1,4 +1,4 @@
-package com.omis.userManagementService.utils;
+package com.omis.workshopManagementSystemOUSL.utils;
 
 public class AuthContextHolder {
     private static final ThreadLocal<String> authenticatedUserHolder = new ThreadLocal<>();

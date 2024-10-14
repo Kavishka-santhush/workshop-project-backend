@@ -1,4 +1,4 @@
-package com.omis.userManagementService.utils;
+package com.omis.workshopManagementSystemOUSL.utils;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
