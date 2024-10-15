@@ -1,17 +1,18 @@
 package com.omis.workshopManagementSystemOUSL.models.suppliers;
 
+import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 //import javax.persistence.*;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@Getter
+@Setter
 @Table(name = "suppliers")
-public class Supplier {
+public class Supplier extends AuditorEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
