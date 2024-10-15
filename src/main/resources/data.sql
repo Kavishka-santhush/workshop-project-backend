@@ -1,5 +1,5 @@
-INSERT INTO itemType (categoryname) VALUES ('Inventory');
-INSERT INTO itemType (categoryname) VALUES ('Non-Inventory');
-
-INSERT INTO itemSubType (categoryname) VALUES ('Ram');
-INSERT INTO itemSubType (categoryname) VALUES ('Computer');
+-- INSERT INTO itemType (category_name) VALUES ('Inventory');
+-- INSERT INTO itemType (category_name) VALUES ('Non-Inventory');
+--
+-- INSERT INTO itemSubType (category_name) VALUES ('Ram');
+-- INSERT INTO itemSubType (category_name) VALUES ('Computer');
