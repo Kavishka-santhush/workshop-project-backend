@@ -1,13 +1,14 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
-import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
-import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
-import com.omis.workshopManagementSystemOUSL.service.category.CategoryService;
+import com.omis.workshopManagementSystemOUSL.payload.request.category_request.ItemSubTypeRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.category_response.CategoryResponseDTO;
+import com.omis.workshopManagementSystemOUSL.service.category.ItemSubTypeService;
+import com.omis.workshopManagementSystemOUSL.service.category.ItemTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -15,19 +16,20 @@ import org.springframework.web.bind.annotation.RestController;
 public class CategoryController {
 
     @Autowired
-    CategoryService<ItemType> itemTypeService;
+    ItemTypeService itemTypeService;
 
     @Autowired
-    CategoryService<ItemSubType> itemSubTypeService;
+    ItemSubTypeService itemSubTypeService;
 
     @GetMapping(value = "/get_item_types")
     public ResponseEntity<?> getItemTypes(){
         return ResponseEntity.ok().body(itemTypeService.getAllCategories());
     }
 
-    @GetMapping(value = "/get_item_sub_types")
-    public ResponseEntity<?> getItemSubTypes(){
-        return ResponseEntity.ok().body(itemSubTypeService.getAllCategories());
+    @PostMapping(value = "/get_item_sub_types")
+    public ResponseEntity<List<?>> getItemSubTypes(@RequestBody ItemSubTypeRequestDTO requestDTO) {
+        List<CategoryResponseDTO> itemSubTypes = itemSubTypeService.getItemSubTypes(requestDTO);
+        return ResponseEntity.ok(itemSubTypes);
     }
 
 }

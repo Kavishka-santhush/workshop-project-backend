@@ -1,7 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.models.category;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +8,9 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "itemSubType")
-public class ItemSubType extends Category{
+public class ItemSubType extends Category {
 
+    @ManyToOne
+    @JoinColumn(name = "item_type_id")  // This column will hold the foreign key
+    private ItemType itemType;
 }

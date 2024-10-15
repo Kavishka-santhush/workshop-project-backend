@@ -1,10 +1,9 @@
-package com.omis.workshopManagementSystemOUSL.service.category.impl;
+package com.omis.workshopManagementSystemOUSL.service.category.imple;
 
-import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
-import com.omis.workshopManagementSystemOUSL.payload.response.CategoryResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.category_response.CategoryResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.ItemTypeRepository;
-import com.omis.workshopManagementSystemOUSL.service.category.CategoryService;
+import com.omis.workshopManagementSystemOUSL.service.category.ItemTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +11,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class ItemTypeServiceImple implements CategoryService<ItemType> {
+public class ItemTypeServiceImple implements ItemTypeService {
 
     @Autowired
     private ItemTypeRepository itemTypeRepository;
