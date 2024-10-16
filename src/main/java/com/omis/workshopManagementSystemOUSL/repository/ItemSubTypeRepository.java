@@ -1,7 +1,12 @@
 package com.omis.workshopManagementSystemOUSL.repository;
 
 import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
+import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
+
+import java.util.List;
+import java.util.Optional;
 
 public interface ItemSubTypeRepository extends CategoryRepository<ItemSubType>{
-    
+    List<ItemSubType> findByItemType(ItemType itemType);
+    Optional<ItemSubType> findByCategoryNameIgnoreCase(String normalizedCategoryName);
 }
