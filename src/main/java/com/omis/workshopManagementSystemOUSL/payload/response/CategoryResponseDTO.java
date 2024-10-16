@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.payload.response.category_response;
+package com.omis.workshopManagementSystemOUSL.payload.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
