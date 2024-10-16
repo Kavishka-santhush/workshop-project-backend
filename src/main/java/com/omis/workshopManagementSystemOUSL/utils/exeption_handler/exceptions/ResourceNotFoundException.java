@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.utils.exeption_handler;
+package com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;

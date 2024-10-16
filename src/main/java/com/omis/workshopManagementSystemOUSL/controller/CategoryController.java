@@ -38,6 +38,22 @@ public class CategoryController {
         return ResponseEntity.ok().body(responseDTO);
     }
 
+    @PatchMapping("/item_type/patch")
+    public ResponseEntity<CategoryResponseDTO> editItemType(@RequestParam Long item_id, @RequestParam String new_category_name) {
+        // Call the service method to edit the category
+        CategoryResponseDTO updatedCategory = itemTypeService.editCategory(item_id, new_category_name);
+        // Return the updated category details
+        return new ResponseEntity<>(updatedCategory, HttpStatus.OK);
+    }
+
+    @DeleteMapping("/item_type/delete")
+    public ResponseEntity<CategoryResponseDTO> deleteItemType(@RequestParam Long item_id) {
+        // Call the service method to delete the category and return its details
+        CategoryResponseDTO deletedCategory = itemTypeService.deleteCategory(item_id);
+        // Return the deleted category details with an OK status
+        return new ResponseEntity<>(deletedCategory, HttpStatus.OK);
+    }
+
     @PostMapping(value = "/item_sub_type/get")
     public ResponseEntity<List<?>> getItemSubTypes(@RequestParam Long id) {
         List<CategoryResponseDTO> itemSubTypes = itemSubTypeService.getItemSubTypes(id);

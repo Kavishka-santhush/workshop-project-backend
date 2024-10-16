@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface CategoryService<T extends Category> {
     List<CategoryResponseDTO> getAllCategories();
+    CategoryResponseDTO editCategory(Long id, String newCategoryName);
+    CategoryResponseDTO deleteCategory(Long itemId);
 }
