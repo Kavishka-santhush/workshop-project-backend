@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface ItemSubTypeRepository extends CategoryRepository<ItemSubType>{
     List<ItemSubType> findByItemType(ItemType itemType);
     Optional<ItemSubType> findByCategoryNameIgnoreCase(String normalizedCategoryName);
+    List<ItemSubType> findByItemTypeAndIsDeletedFalse(ItemType itemType);
 }

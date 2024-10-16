@@ -27,16 +27,15 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
     ItemTypeService itemTypeService;
 
     @Override
-    // Method to get subtypes by itemTypeId
-    public List<CategoryResponseDTO> getItemSubTypes (Long id) {
+    public List<CategoryResponseDTO> getItemSubTypes(Long id) {
         // Fetch the itemType by its ID
         ItemType itemType = itemTypeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Item not found"));
 
-        // Find all ItemSubTypes related to this itemType
-        List<ItemSubType> itemSubTypes = itemSubTypeRepository.findByItemType(itemType);
+        // Find all ItemSubTypes related to this itemType where isDeleted is false
+        List<ItemSubType> itemSubTypes = itemSubTypeRepository.findByItemTypeAndIsDeletedFalse(itemType);
 
-        // Convert the list of ItemSubType to ItemSubTypeResponseDTO
+        // Convert the list of ItemSubType to CategoryResponseDTO
         return itemSubTypes.stream()
                 .map(subType -> new CategoryResponseDTO(subType.getId(), subType.getCategoryName()))
                 .collect(Collectors.toList());
@@ -49,7 +48,35 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
     @Override
     public CategoryResponseDTO editCategory(Long id, String newCategoryName) {
-        return null;
+        // Convert categoryName to lowercase for case-insensitive comparison
+        String normalizedNewCategoryName = newCategoryName.toLowerCase();
+        // Check if a category with the same name already exists
+        itemSubTypeRepository.findByCategoryNameIgnoreCase(normalizedNewCategoryName)
+                .ifPresent(existingCategory -> {
+                    throw new IllegalArgumentException("Category already exists with name: " + normalizedNewCategoryName);
+                });
+        // Find the existing category by its id
+        ItemSubType itemSubType = itemSubTypeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
+        // Update the categoryName
+        itemSubType.setCategoryName(newCategoryName);
+        // Save the updated itemType back to the repository
+        ItemSubType updatedItemType = itemSubTypeRepository.save(itemSubType);
+        // Return the updated response DTO
+        return new CategoryResponseDTO(updatedItemType.getId(), updatedItemType.getCategoryName());
+    }
+
+    @Override
+    public CategoryResponseDTO deleteCategory(Long itemId) {
+        // Find the item by ID, throw exception if not found
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemId)
+                .orElseThrow(() -> new ResourceNotFoundException("Item type not found"));
+        // Delete the item type from the repository
+        itemSubType.setIsDeleted(true);
+        // Save the updated itemType back to the repository
+        ItemSubType updatedItemType = itemSubTypeRepository.save(itemSubType);
+        // Return the response DTO containing details of the deleted item
+        return new CategoryResponseDTO(updatedItemType.getId(), updatedItemType.getCategoryName());
     }
 
     @Override

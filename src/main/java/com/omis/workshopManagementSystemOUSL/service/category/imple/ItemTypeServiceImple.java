@@ -19,8 +19,8 @@ public class ItemTypeServiceImple implements ItemTypeService {
 
     @Override
     public List<CategoryResponseDTO> getAllCategories() {
-        // Fetch all item subtypes
-        List<ItemType> itemTypes = itemTypeRepository.findAll();
+        // Fetch all item subtypes where isDeleted is false
+        List<ItemType> itemTypes = itemTypeRepository.findByIsDeletedFalse();
 
         // Convert to a list of CategoryResponseDTO
         return itemTypes.stream()
@@ -56,11 +56,13 @@ public class ItemTypeServiceImple implements ItemTypeService {
     public CategoryResponseDTO deleteCategory(Long itemId) {
         // Find the item by ID, throw exception if not found
         ItemType itemType = itemTypeRepository.findById(itemId)
-                .orElseThrow(() -> new ResourceNotFoundException("Item type not found with id"));
+                .orElseThrow(() -> new ResourceNotFoundException("Item type not found"));
         // Delete the item type from the repository
-        itemTypeRepository.delete(itemType);
+        itemType.setIsDeleted(true);
+        // Save the updated itemType back to the repository
+        ItemType updatedItemType = itemTypeRepository.save(itemType);
         // Return the response DTO containing details of the deleted item
-        return new CategoryResponseDTO(itemType.getId(), itemType.getCategoryName());
+        return new CategoryResponseDTO(updatedItemType.getId(), updatedItemType.getCategoryName());
     }
 
     @Override
