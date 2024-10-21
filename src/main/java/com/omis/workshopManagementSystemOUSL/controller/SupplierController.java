@@ -1,12 +1,10 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
-import com.omis.workshopManagementSystemOUSL.models.suppliers.Supplier;
-import com.omis.workshopManagementSystemOUSL.payload.request.SupplierRequestDTO;
-import com.omis.workshopManagementSystemOUSL.payload.response.SupplierResponseDTO;
-import com.omis.workshopManagementSystemOUSL.service.category.SupplierService;
+import com.omis.workshopManagementSystemOUSL.payload.request.supplier_request.SupplierRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.service.supplier.SupplierService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
