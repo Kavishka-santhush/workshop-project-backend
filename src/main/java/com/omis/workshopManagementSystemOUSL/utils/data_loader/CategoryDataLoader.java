@@ -2,8 +2,8 @@ package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
 import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
-import com.omis.workshopManagementSystemOUSL.repository.ItemSubTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.category.ItemSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 

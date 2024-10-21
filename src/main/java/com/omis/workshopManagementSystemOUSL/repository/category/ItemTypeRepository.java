@@ -1,6 +1,5 @@
-package com.omis.workshopManagementSystemOUSL.repository;
+package com.omis.workshopManagementSystemOUSL.repository.category;
 
-import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
 
 import java.util.List;

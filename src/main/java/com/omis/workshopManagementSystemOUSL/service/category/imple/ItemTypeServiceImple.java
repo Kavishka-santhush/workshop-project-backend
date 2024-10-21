@@ -2,7 +2,7 @@ package com.omis.workshopManagementSystemOUSL.service.category.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
 import com.omis.workshopManagementSystemOUSL.payload.response.category_response.CategoryResponseDTO;
-import com.omis.workshopManagementSystemOUSL.repository.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.category.ItemTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
