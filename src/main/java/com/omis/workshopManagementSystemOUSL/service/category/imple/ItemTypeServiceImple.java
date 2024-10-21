@@ -19,7 +19,7 @@ public class ItemTypeServiceImple implements ItemTypeService {
 
     @Override
     public List<CategoryResponseDTO> getAllCategories() {
-        // Fetch all item subtypes where isDeleted is false
+        // Fetch all item types where isDeleted is false
         List<ItemType> itemTypes = itemTypeRepository.findByIsDeletedFalse();
 
         // Convert to a list of CategoryResponseDTO

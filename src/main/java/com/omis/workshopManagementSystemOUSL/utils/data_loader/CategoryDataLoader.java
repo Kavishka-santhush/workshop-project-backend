@@ -1,7 +1,9 @@
 package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
+import com.omis.workshopManagementSystemOUSL.models.category.InvoiceType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
+import com.omis.workshopManagementSystemOUSL.repository.category.InvoiceTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.category.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
 import org.springframework.boot.CommandLineRunner;
@@ -17,10 +19,15 @@ public class CategoryDataLoader implements CommandLineRunner {
 
     private final ItemSubTypeRepository itemSubTypeRepository;
     private final ItemTypeRepository itemTypeRepository;
+    private final InvoiceTypeRepository invoiceTypeRepository;
 
-    public CategoryDataLoader(ItemSubTypeRepository itemSubTypeRepository, ItemTypeRepository itemTypeRepository) {
+    public CategoryDataLoader(
+            ItemSubTypeRepository itemSubTypeRepository,
+            ItemTypeRepository itemTypeRepository,
+            InvoiceTypeRepository invoiceTypeRepository) {
         this.itemSubTypeRepository = itemSubTypeRepository;
         this.itemTypeRepository = itemTypeRepository;
+        this.invoiceTypeRepository = invoiceTypeRepository;
     }
 
     @Override
@@ -73,11 +80,22 @@ public class CategoryDataLoader implements CommandLineRunner {
             itemType.setItemSubTypes(subTypes);
             itemTypeRepository.save(itemType);
         }
+
+        createInvoiceType();
     }
 
     private ItemSubType createSubType(String name) {
         ItemSubType subType = new ItemSubType();
         subType.setCategoryName(name);
         return subType;
+    }
+
+    private void createInvoiceType() {
+        String[] invoiceTypes = {"Inventory", "Non-Inventory"};
+        for (int i = 0; i < invoiceTypes.length; i++) {
+            InvoiceType invoiceType = new InvoiceType();
+            invoiceType.setCategoryName(invoiceTypes[i]);
+            invoiceTypeRepository.save(invoiceType);
+        }
     }
 }

@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "itemSubType")
+@Table(name = "item_sub_type")
 public class ItemSubType extends Category {
 
     @ManyToOne
