@@ -2,11 +2,15 @@ package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
 import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
-import com.omis.workshopManagementSystemOUSL.repository.ItemSubTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.category.ItemSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Component
 public class CategoryDataLoader implements CommandLineRunner {
@@ -22,34 +26,58 @@ public class CategoryDataLoader implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         // Define an array of item types
-        String[] itemTypes = {"Inventory", "Non-Inventory"};
-        // Define an array of item subtypes
-        String[] itemSubTypes = {"RAM", "CPU", "GPU", "Motherboard"};
+        String[] itemTypes = {"Electronic", "Computer"};
 
-        // Call addData method to save item types
-        addData(itemTypes, ItemType.class, itemTypeRepository);
-        // Call addData method to save item subtypes
-        addData(itemSubTypes, ItemSubType.class, itemSubTypeRepository);
+        // Define the item subtypes associated with each item type
+        Map<String, List<ItemSubType>> subTypeMap = new HashMap<>();
+
+        // Item sub types dataset for Computer
+        List<ItemSubType> computerSubTypes = new ArrayList<>();
+        computerSubTypes.add(createSubType("Computer"));
+        computerSubTypes.add(createSubType("Laptop"));
+        computerSubTypes.add(createSubType("RAM"));
+        computerSubTypes.add(createSubType("Monitor"));
+        computerSubTypes.add(createSubType("Keyboard"));
+        computerSubTypes.add(createSubType("Mouse"));
+        computerSubTypes.add(createSubType("Motherboard"));
+        computerSubTypes.add(createSubType("Graphics Card"));
+        computerSubTypes.add(createSubType("Power Supply"));
+        computerSubTypes.add(createSubType("SSD"));
+        computerSubTypes.add(createSubType("HDD"));
+        computerSubTypes.add(createSubType("Cooling Fan"));
+        computerSubTypes.add(createSubType("Optical Drive"));
+        computerSubTypes.add(createSubType("CPU"));
+        computerSubTypes.add(createSubType("Network Card"));
+
+        // Item sub types dataset for Electronic
+        List<ItemSubType> electronicSubTypes = new ArrayList<>();
+        electronicSubTypes.add(createSubType("Printer"));
+        electronicSubTypes.add(createSubType("Oscilloscope"));
+
+        // Add the subtypes to the map
+        subTypeMap.put("Computer", computerSubTypes);
+        subTypeMap.put("Electronic", electronicSubTypes);
+
+        // Save item types and their associated subtypes
+        for (String itemTypeName : itemTypes) {
+            ItemType itemType = new ItemType();
+            itemType.setCategoryName(itemTypeName);
+
+            List<ItemSubType> subTypes = subTypeMap.get(itemTypeName);
+
+            // Set the itemType in each subType before saving
+            for (ItemSubType subType : subTypes) {
+                subType.setItemType(itemType);  // This sets the foreign key relation
+            }
+
+            itemType.setItemSubTypes(subTypes);
+            itemTypeRepository.save(itemType);
+        }
     }
 
-    private <T> void addData(String[] data, Class<T> clazz, JpaRepository<T, Long> repository) {
-        for (String name : data) {
-            try {
-                // Create an instance of the specified class
-                T instance = clazz.getDeclaredConstructor().newInstance();
-
-                // Use reflection to set the category name based on the class type
-                if (instance instanceof ItemSubType) {
-                    ((ItemSubType) instance).setCategoryName(name);
-                } else if (instance instanceof ItemType) {
-                    ((ItemType) instance).setCategoryName(name);
-                }
-
-                // Save to the repository
-                repository.save(instance);
-            } catch (Exception e) {
-                e.printStackTrace(); // Handle exceptions as needed
-            }
-        }
+    private ItemSubType createSubType(String name) {
+        ItemSubType subType = new ItemSubType();
+        subType.setCategoryName(name);
+        return subType;
     }
 }

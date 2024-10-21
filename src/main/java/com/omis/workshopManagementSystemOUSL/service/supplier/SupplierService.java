@@ -1,8 +1,7 @@
-package com.omis.workshopManagementSystemOUSL.service.category;
+package com.omis.workshopManagementSystemOUSL.service.supplier;
 
-import com.omis.workshopManagementSystemOUSL.models.suppliers.Supplier;
-import com.omis.workshopManagementSystemOUSL.payload.request.SupplierRequestDTO;
-import com.omis.workshopManagementSystemOUSL.payload.response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.request.supplier_request.SupplierRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 
 import java.util.List;
 

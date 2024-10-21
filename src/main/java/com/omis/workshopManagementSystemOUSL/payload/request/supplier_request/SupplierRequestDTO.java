@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.payload.response;
+package com.omis.workshopManagementSystemOUSL.payload.request.supplier_request;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,8 +9,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class SupplierResponseDTO {
-    private Long id;
+public class SupplierRequestDTO {
     private String supplierName;
     private String supplierAddress;
     private String contactNumber;

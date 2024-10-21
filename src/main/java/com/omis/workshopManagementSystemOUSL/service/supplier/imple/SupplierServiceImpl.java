@@ -1,10 +1,10 @@
-package com.omis.workshopManagementSystemOUSL.service.category.impl;
+package com.omis.workshopManagementSystemOUSL.service.supplier.imple;
 
-import com.omis.workshopManagementSystemOUSL.models.suppliers.Supplier;
-import com.omis.workshopManagementSystemOUSL.payload.request.SupplierRequestDTO;
-import com.omis.workshopManagementSystemOUSL.payload.response.SupplierResponseDTO;
-import com.omis.workshopManagementSystemOUSL.repository.SupplierRepository;
-import com.omis.workshopManagementSystemOUSL.service.category.SupplierService;
+import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
+import com.omis.workshopManagementSystemOUSL.payload.request.supplier_request.SupplierRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierRepository;
+import com.omis.workshopManagementSystemOUSL.service.supplier.SupplierService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

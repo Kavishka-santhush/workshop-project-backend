@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.models.suppliers;
+package com.omis.workshopManagementSystemOUSL.models.supplier;
 
 import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import jakarta.persistence.*;
@@ -11,7 +11,7 @@ import lombok.*;
 @Entity
 @Getter
 @Setter
-@Table(name = "suppliers")
+@Table(name = "supplier")
 public class Supplier extends AuditorEntity {
 
     @Id
