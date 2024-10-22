@@ -3,9 +3,11 @@ package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 import com.omis.workshopManagementSystemOUSL.models.category.InvoiceType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
+import com.omis.workshopManagementSystemOUSL.models.category.RoleType;
 import com.omis.workshopManagementSystemOUSL.repository.category.InvoiceTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.category.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.category.RoleTypeRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -20,14 +22,17 @@ public class CategoryDataLoader implements CommandLineRunner {
     private final ItemSubTypeRepository itemSubTypeRepository;
     private final ItemTypeRepository itemTypeRepository;
     private final InvoiceTypeRepository invoiceTypeRepository;
+    private final RoleTypeRepository roleTypeRepository;
 
     public CategoryDataLoader(
             ItemSubTypeRepository itemSubTypeRepository,
             ItemTypeRepository itemTypeRepository,
-            InvoiceTypeRepository invoiceTypeRepository) {
+            InvoiceTypeRepository invoiceTypeRepository,
+            RoleTypeRepository roleTypeRepository) {
         this.itemSubTypeRepository = itemSubTypeRepository;
         this.itemTypeRepository = itemTypeRepository;
         this.invoiceTypeRepository = invoiceTypeRepository;
+        this.roleTypeRepository = roleTypeRepository;
     }
 
     @Override
@@ -82,6 +87,7 @@ public class CategoryDataLoader implements CommandLineRunner {
         }
 
         createInvoiceType();
+        createRoleType();
     }
 
     private ItemSubType createSubType(String name) {
@@ -96,6 +102,15 @@ public class CategoryDataLoader implements CommandLineRunner {
             InvoiceType invoiceType = new InvoiceType();
             invoiceType.setCategoryName(invoiceTypes[i]);
             invoiceTypeRepository.save(invoiceType);
+        }
+    }
+
+    private void createRoleType() {
+        String[] roleTypes = {"Technician", "Manager", "Staff", "Department Head"};
+        for (int i = 0; i < roleTypes.length; i++) {
+            RoleType roleType = new RoleType();
+            roleType.setCategoryName(roleTypes[i]);
+            roleTypeRepository.save(roleType);
         }
     }
 }
