@@ -1,13 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
-import com.omis.workshopManagementSystemOUSL.models.category.InvoiceType;
-import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
-import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
-import com.omis.workshopManagementSystemOUSL.models.category.RoleType;
-import com.omis.workshopManagementSystemOUSL.repository.category.InvoiceTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.category.ItemSubTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.category.RoleTypeRepository;
+import com.omis.workshopManagementSystemOUSL.models.category.*;
+import com.omis.workshopManagementSystemOUSL.repository.category.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -23,16 +17,19 @@ public class CategoryDataLoader implements CommandLineRunner {
     private final ItemTypeRepository itemTypeRepository;
     private final InvoiceTypeRepository invoiceTypeRepository;
     private final RoleTypeRepository roleTypeRepository;
+    private final SpecComponentTypeRepository specComponentTypeRepository;
 
     public CategoryDataLoader(
             ItemSubTypeRepository itemSubTypeRepository,
             ItemTypeRepository itemTypeRepository,
             InvoiceTypeRepository invoiceTypeRepository,
-            RoleTypeRepository roleTypeRepository) {
+            RoleTypeRepository roleTypeRepository,
+            SpecComponentTypeRepository specComponentTypeRepository) {
         this.itemSubTypeRepository = itemSubTypeRepository;
         this.itemTypeRepository = itemTypeRepository;
         this.invoiceTypeRepository = invoiceTypeRepository;
         this.roleTypeRepository = roleTypeRepository;
+        this.specComponentTypeRepository = specComponentTypeRepository;
     }
 
     @Override
@@ -88,6 +85,7 @@ public class CategoryDataLoader implements CommandLineRunner {
 
         createInvoiceType();
         createRoleType();
+        createSpecComponentType();
     }
 
     private ItemSubType createSubType(String name) {
@@ -113,4 +111,24 @@ public class CategoryDataLoader implements CommandLineRunner {
             roleTypeRepository.save(roleType);
         }
     }
+
+    private void createSpecComponentType() {
+        String[] specComponentTypes = {
+                "Brand", "Model",
+                "CPU Gen", "CPU Type",
+                "HDD Storage", "SSD Storage", "SSD Type",
+                "RAM Type", "RAM Bus Speed", "RAM Size",
+                "GPU Memory Size",
+                "Operating System", "Screen Size", "Battery Capacity",
+                "Power Supply Wattage", "Motherboard Chipset", "Network Card Type", "USB Ports",
+                "Resolution", "Speed", "Color"
+        };
+
+        for (String typeName : specComponentTypes) {
+            SpecComponentType specComponentType = new SpecComponentType();
+            specComponentType.setCategoryName(typeName);
+            specComponentTypeRepository.save(specComponentType);
+        }
+    }
+
 }

@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Getter
 @Setter
 @Entity
@@ -11,6 +14,10 @@ import lombok.Setter;
 public class ItemSubType extends Category {
 
     @ManyToOne
-    @JoinColumn(name = "item_type_id")  // This column will hold the foreign key
+    @JoinColumn(name = "item_type_id")
     private ItemType itemType;
+
+    @ManyToMany(mappedBy = "itemSubTypes")  // Specify the owning side
+    private Set<SpecComponentType> specComponentTypes = new HashSet<>();
 }
+
