@@ -15,7 +15,7 @@ public class SpecComponentType extends Category {
 
     @ManyToMany
     @JoinTable(
-            name = "spec_component_type_item_sub_type",  // Join table name
+            name = "spec_template",  // Join table name
             joinColumns = @JoinColumn(name = "spec_component_type_id"),  // Foreign key in join table
             inverseJoinColumns = @JoinColumn(name = "item_sub_type_id")  // Foreign key for the other entity
     )

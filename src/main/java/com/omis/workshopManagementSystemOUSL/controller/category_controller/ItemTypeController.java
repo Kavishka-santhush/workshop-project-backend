@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/category/item_type")
+@RequestMapping("/api/v1/category/item_type")
 public class ItemTypeController {
 
     @Autowired

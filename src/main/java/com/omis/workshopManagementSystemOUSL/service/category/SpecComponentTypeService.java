@@ -7,9 +7,4 @@ import java.util.List;
 
 public interface SpecComponentTypeService extends CategoryService<SpecComponentType> {
     CategoryResponseDTO setCategory(String categoryName);
-    List<SpecComponentType> getSpecComponentTypesForItemSubType(Long itemSubTypeId);
-    void removeAllSpecComponentTypesFromItemSubType(Long itemSubTypeId);
-    void removeSpecComponentTypesFromItemSubType(Long itemSubTypeId, List<Long> specComponentTypeIds);
-    void addSpecComponentTypesToItemSubType(Long itemSubTypeId, List<Long> specComponentTypeIds);
-
 }

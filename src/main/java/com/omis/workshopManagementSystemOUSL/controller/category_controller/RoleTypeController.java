@@ -9,7 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/category/role_type")
+@RequestMapping("/api/v1/category/role_type")
 public class RoleTypeController extends Category {
     @Autowired
     RoleTypeService roleTypeService;
