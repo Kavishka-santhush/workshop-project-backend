@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.controller.type_controller;
 
+import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,10 @@ public class SpecTemplateController {
     @GetMapping("/get")
     public ResponseEntity<?> getSpecComponentTypes(@RequestParam Long item_sub_type_id) {
         List<TypeResponseDTO> specComponentTypes = specTemplateService.getSpecComponentTypesForItemSubType(item_sub_type_id);
-        return ResponseEntity.ok().body(specComponentTypes);
+        ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
+                specComponentTypes, ""
+        );
+        return ResponseEntity.ok().body(response);
     }
 
     // Add a SpecComponentType to an ItemSubType

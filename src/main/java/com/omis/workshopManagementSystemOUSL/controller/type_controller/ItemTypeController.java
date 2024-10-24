@@ -21,33 +21,41 @@ public class ItemTypeController {
     public ResponseEntity<?> getItemTypes() {
         List<TypeResponseDTO> itemTypes = itemTypeService.getAllCategories();
         ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
-                itemTypes,
-                "Item Subtype Added Successfully"
+                itemTypes, ""
         );
         return ResponseEntity.ok().body(response);
     }
 
     @PostMapping("/add")
-    public ResponseEntity<TypeResponseDTO> setItemType(@RequestParam String category_name) {
+    public ResponseEntity<?> setItemType(@RequestParam String category_name) {
         // Set the type using the service method
         TypeResponseDTO responseDTO = itemTypeService.setCategory(category_name);
+        ApiResponse<TypeResponseDTO> response = new ApiResponse<>(
+                responseDTO, "Item Type Added Successfully"
+        );
         // Return the response
-        return ResponseEntity.ok().body(responseDTO);
+        return ResponseEntity.ok().body(response);
     }
 
     @PatchMapping("/patch")
-    public ResponseEntity<TypeResponseDTO> editItemType(@RequestParam Long item_type_id, @RequestParam String new_category_name) {
+    public ResponseEntity<?> editItemType(@RequestParam Long item_type_id, @RequestParam String new_category_name) {
         // Call the service method to edit the type
         TypeResponseDTO updatedCategory = itemTypeService.editCategory(item_type_id, new_category_name);
+        ApiResponse<TypeResponseDTO> response = new ApiResponse<>(
+                updatedCategory, "Item Type Edited Successfully"
+        );
         // Return the updated type details
-        return new ResponseEntity<>(updatedCategory, HttpStatus.OK);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<TypeResponseDTO> deleteItemType(@RequestParam Long item_type_id) {
+    public ResponseEntity<?> deleteItemType(@RequestParam Long item_type_id) {
         // Call the service method to delete the type and return its details
         TypeResponseDTO deletedCategory = itemTypeService.deleteCategory(item_type_id);
+        ApiResponse<TypeResponseDTO> response = new ApiResponse<>(
+                deletedCategory, "Item Type Deleted Successfully"
+        );
         // Return the deleted type details with an OK status
-        return new ResponseEntity<>(deletedCategory, HttpStatus.OK);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
