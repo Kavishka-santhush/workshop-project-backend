@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.models.category;
+package com.omis.workshopManagementSystemOUSL.models.type;
 
 import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import jakarta.persistence.*;
@@ -8,13 +8,12 @@ import lombok.Setter;
 @Getter
 @Setter
 @MappedSuperclass
-@Table(name = "category")
-public class Category extends AuditorEntity {
+public class Type extends AuditorEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "category_name")
-    private String categoryName;
+    @Column(name = "type")
+    private String typeName;
 }
