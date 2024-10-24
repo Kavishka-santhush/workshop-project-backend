@@ -11,14 +11,33 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+
+
+@CrossOrigin(origins = "http://localhost:5173/")
 @RestController
 @RequestMapping("api/v1/jobs")
 public class JobController {
 
-    @Autowired
+       @ExceptionHandler(ResponseStatusException.class)
+        public ResponseEntity<Map<String, Object>> handleResponseStatusException(ResponseStatusException ex) {
+            Map<String, Object> response = new HashMap<>();
+            response.put("status", ex.getStatusCode().value());
+            response.put("error", ex.getReason());
+            response.put("message", ex.getMessage());
+            response.put("timestamp", LocalDateTime.now());
+            // Add any additional fields if needed
+            return ResponseEntity.status(ex.getStatusCode()).body(response);
+        }
+
+
+       @Autowired
     private JobService jobService;
 
     @Autowired
