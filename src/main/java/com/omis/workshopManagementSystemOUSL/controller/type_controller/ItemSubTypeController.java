@@ -2,7 +2,7 @@ package com.omis.workshopManagementSystemOUSL.controller.type_controller;
 
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
-import com.omis.workshopManagementSystemOUSL.service.type.TypeSubTypeService;
+import com.omis.workshopManagementSystemOUSL.service.type.ItemSubTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +15,7 @@ import java.util.List;
 public class ItemSubTypeController {
 
     @Autowired
-    TypeSubTypeService itemSubTypeService;
+    ItemSubTypeService itemSubTypeService;
 
     @PostMapping("/get")
     public ResponseEntity<?> getItemSubTypes(@RequestParam Long id) {

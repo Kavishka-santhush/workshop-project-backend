@@ -5,23 +5,20 @@ import com.omis.workshopManagementSystemOUSL.repository.type.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Component
 public class CategoryDataLoader implements CommandLineRunner {
 
-    private final TypeSubTypeRepository itemSubTypeRepository;
-    private final TypeTypeRepository itemTypeRepository;
+    private final ItemSubTypeRepository itemSubTypeRepository;
+    private final ItemTypeRepository itemTypeRepository;
     private final InvoiceTypeRepository invoiceTypeRepository;
     private final RoleTypeRepository roleTypeRepository;
     private final SpecComponentTypeRepository specComponentTypeRepository;
 
     public CategoryDataLoader(
-            TypeSubTypeRepository itemSubTypeRepository,
-            TypeTypeRepository itemTypeRepository,
+            ItemSubTypeRepository itemSubTypeRepository,
+            ItemTypeRepository itemTypeRepository,
             InvoiceTypeRepository invoiceTypeRepository,
             RoleTypeRepository roleTypeRepository,
             SpecComponentTypeRepository specComponentTypeRepository) {
@@ -86,6 +83,8 @@ public class CategoryDataLoader implements CommandLineRunner {
         createInvoiceType();
         createRoleType();
         createSpecComponentType();
+        List<Long> specComponentTypeIds = List.of(1L, 2L, 3L);
+//        associateSpecComponentTypesToSpecificSubTypeById(3L, specComponentTypeIds);
     }
 
     private ItemSubType createSubType(String name) {
@@ -130,5 +129,27 @@ public class CategoryDataLoader implements CommandLineRunner {
             specComponentTypeRepository.save(specComponentType);
         }
     }
+
+//    private void associateSpecComponentTypesToSpecificSubTypeById(Long subTypeId, List<Long> specComponentTypeIds) {
+//        // Fetch the specific ItemSubType by its ID
+//        ItemSubType subType = itemSubTypeRepository.findById(subTypeId).orElse(null);
+//
+//        if (subType != null) {
+//            // Force initialization of the lazy collection
+//            subType.getSpecComponentTypes().size();  // Access the collection
+//
+//            // Fetch the SpecComponentType entities by their IDs
+//            List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
+//
+//            // Associate the specific SpecComponentTypes with the specific ItemSubType
+//            subType.getSpecComponentTypes().addAll(specComponentTypes);
+//
+//            // Save the updated subtype to persist the relationship
+//            itemSubTypeRepository.save(subType);
+//        } else {
+//            System.out.println("ItemSubType with ID '" + subTypeId + "' not found.");
+//        }
+//    }
+
 
 }

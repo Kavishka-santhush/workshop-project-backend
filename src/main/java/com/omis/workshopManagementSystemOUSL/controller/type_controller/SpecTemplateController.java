@@ -20,7 +20,7 @@ public class SpecTemplateController {
     SpecTemplateService specTemplateService;
 
     // Get all SpecComponentTypes for a specific ItemSubType
-    @GetMapping("/get")
+    @PostMapping("/get")
     public ResponseEntity<?> getSpecComponentTypes(@RequestParam Long item_sub_type_id) {
         List<TypeResponseDTO> specComponentTypes = specTemplateService.getSpecComponentTypesForItemSubType(item_sub_type_id);
         ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(

@@ -5,7 +5,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.type_response.Type
 
 import java.util.List;
 
-public interface TypeSubTypeService extends TypeService<ItemSubType> {
+public interface ItemSubTypeService extends TypeService<ItemSubType> {
     List<TypeResponseDTO> getItemSubTypes(Long id);
     TypeResponseDTO setCategory(Long itemTypeId, String categoryName);
 }

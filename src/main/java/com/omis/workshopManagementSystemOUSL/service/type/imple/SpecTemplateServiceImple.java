@@ -3,7 +3,7 @@ package com.omis.workshopManagementSystemOUSL.service.type.imple;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
-import com.omis.workshopManagementSystemOUSL.repository.type.TypeSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
@@ -18,7 +18,7 @@ import java.util.List;
 public class SpecTemplateServiceImple implements SpecTemplateService {
 
     @Autowired
-    TypeSubTypeRepository itemSubTypeRepository;
+    ItemSubTypeRepository itemSubTypeRepository;
     @Autowired
     SpecComponentTypeRepository specComponentTypeRepository;
 

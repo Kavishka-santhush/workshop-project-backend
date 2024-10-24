@@ -3,10 +3,10 @@ package com.omis.workshopManagementSystemOUSL.service.type.imple;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
-import com.omis.workshopManagementSystemOUSL.repository.type.TypeSubTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.type.TypeTypeRepository;
-import com.omis.workshopManagementSystemOUSL.service.type.TypeSubTypeService;
-import com.omis.workshopManagementSystemOUSL.service.type.TypeTypeService;
+import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.service.type.ItemSubTypeService;
+import com.omis.workshopManagementSystemOUSL.service.type.ItemTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,16 +15,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class TypeSubTypeServiceImple implements TypeSubTypeService {
+public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
     @Autowired
-    private TypeSubTypeRepository itemSubTypeRepository;
+    private ItemSubTypeRepository itemSubTypeRepository;
 
     @Autowired
-    private TypeTypeRepository itemTypeRepository;
+    private ItemTypeRepository itemTypeRepository;
 
     @Autowired
-    TypeTypeService itemTypeService;
+    ItemTypeService itemTypeService;
 
     @Override
     public List<TypeResponseDTO> getItemSubTypes(Long id) {

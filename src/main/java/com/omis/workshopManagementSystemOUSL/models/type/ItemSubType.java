@@ -17,7 +17,7 @@ public class ItemSubType extends Type {
     @JoinColumn(name = "item_type_id")
     private ItemType itemType;
 
-    @ManyToMany(mappedBy = "itemSubTypes")  // Specify the owning side
+    @ManyToMany(mappedBy = "itemSubTypes", fetch = FetchType.EAGER)  // Specify the owning side
     private Set<SpecComponentType> specComponentTypes = new HashSet<>();
 }
 
