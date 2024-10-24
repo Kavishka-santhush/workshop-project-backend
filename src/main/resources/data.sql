@@ -1,5 +1,18 @@
--- INSERT INTO itemType (category_name) VALUES ('Inventory');
--- INSERT INTO itemType (category_name) VALUES ('Non-Inventory');
---
--- INSERT INTO itemSubType (category_name) VALUES ('Ram');
--- INSERT INTO itemSubType (category_name) VALUES ('Computer');
+INSERT INTO users (user_name, email, phone_number, full_name)
+VALUES ('Kauhsika', 'kaushika.abc@example.com', '078555', 'Kauhsika Weerakoon'),
+       ('janedoe', 'jane.doe@example.com', '0987654321', 'Jane Doe');
+
+
+-- Insert dummy data into the items table
+INSERT INTO items (item_name, serial_no)
+VALUES ('Laptop', 'SN12345'),
+       ('Printer', 'SN67890');
+
+-- Insert dummy data into the jobs table
+-- INSERT INTO jobs (job_no, fault_description, approved_date, submitted_date, created_person_id, item_serial_no)
+-- VALUES (1001, 'Laptop not booting up', '2024-10-01 10:00:00', '2024-10-01 09:00:00', 1, 'SN12345'),
+--        (1002, 'Printer jammed', '2024-10-02 12:00:00', '2024-10-02 11:30:00', 2, 'SN67890');
+
+select * from jobs
+select * from users
+select * from items

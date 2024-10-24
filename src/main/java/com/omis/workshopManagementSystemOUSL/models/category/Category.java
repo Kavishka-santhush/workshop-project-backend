@@ -8,6 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @MappedSuperclass
+@Table(name = "category")
 public class Category extends AuditorEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,0 +1,9 @@
+package com.omis.workshopManagementSystemOUSL.service.user;
+
+import com.omis.workshopManagementSystemOUSL.models.user.User;
+
+import java.util.List;
+
+public interface UserService {
+    List<User> findByFullNameContainingIgnoreCase(String fullName);
+}
