@@ -1,7 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
-import com.omis.workshopManagementSystemOUSL.models.category.*;
-import com.omis.workshopManagementSystemOUSL.repository.category.*;
+import com.omis.workshopManagementSystemOUSL.models.type.*;
+import com.omis.workshopManagementSystemOUSL.repository.type.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -13,15 +13,15 @@ import java.util.Map;
 @Component
 public class CategoryDataLoader implements CommandLineRunner {
 
-    private final ItemSubTypeRepository itemSubTypeRepository;
-    private final ItemTypeRepository itemTypeRepository;
+    private final TypeSubTypeRepository itemSubTypeRepository;
+    private final TypeTypeRepository itemTypeRepository;
     private final InvoiceTypeRepository invoiceTypeRepository;
     private final RoleTypeRepository roleTypeRepository;
     private final SpecComponentTypeRepository specComponentTypeRepository;
 
     public CategoryDataLoader(
-            ItemSubTypeRepository itemSubTypeRepository,
-            ItemTypeRepository itemTypeRepository,
+            TypeSubTypeRepository itemSubTypeRepository,
+            TypeTypeRepository itemTypeRepository,
             InvoiceTypeRepository invoiceTypeRepository,
             RoleTypeRepository roleTypeRepository,
             SpecComponentTypeRepository specComponentTypeRepository) {
@@ -34,14 +34,14 @@ public class CategoryDataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Define an array of item types
+        // Define an array of type types
         String[] itemTypes = {"Electronic", "Computer"};
 
-        // Define the item subtypes associated with each item type
-        Map<String, List<ItemSubType>> subTypeMap = new HashMap<>();
+        // Define the type subtypes associated with each type type
+        Map<String, List<TypeSubType>> subTypeMap = new HashMap<>();
 
-        // Item sub types dataset for Computer
-        List<ItemSubType> computerSubTypes = new ArrayList<>();
+        // Type sub types dataset for Computer
+        List<TypeSubType> computerSubTypes = new ArrayList<>();
         computerSubTypes.add(createSubType("Computer"));
         computerSubTypes.add(createSubType("Laptop"));
         computerSubTypes.add(createSubType("RAM"));
@@ -58,8 +58,8 @@ public class CategoryDataLoader implements CommandLineRunner {
         computerSubTypes.add(createSubType("CPU"));
         computerSubTypes.add(createSubType("Network Card"));
 
-        // Item sub types dataset for Electronic
-        List<ItemSubType> electronicSubTypes = new ArrayList<>();
+        // Type sub types dataset for Electronic
+        List<TypeSubType> electronicSubTypes = new ArrayList<>();
         electronicSubTypes.add(createSubType("Printer"));
         electronicSubTypes.add(createSubType("Oscilloscope"));
 
@@ -67,15 +67,15 @@ public class CategoryDataLoader implements CommandLineRunner {
         subTypeMap.put("Computer", computerSubTypes);
         subTypeMap.put("Electronic", electronicSubTypes);
 
-        // Save item types and their associated subtypes
+        // Save type types and their associated subtypes
         for (String itemTypeName : itemTypes) {
-            ItemType itemType = new ItemType();
-            itemType.setCategoryName(itemTypeName);
+            TypeType itemType = new TypeType();
+            itemType.setTypeName(itemTypeName);
 
-            List<ItemSubType> subTypes = subTypeMap.get(itemTypeName);
+            List<TypeSubType> subTypes = subTypeMap.get(itemTypeName);
 
             // Set the itemType in each subType before saving
-            for (ItemSubType subType : subTypes) {
+            for (TypeSubType subType : subTypes) {
                 subType.setItemType(itemType);  // This sets the foreign key relation
             }
 
@@ -88,9 +88,9 @@ public class CategoryDataLoader implements CommandLineRunner {
         createSpecComponentType();
     }
 
-    private ItemSubType createSubType(String name) {
-        ItemSubType subType = new ItemSubType();
-        subType.setCategoryName(name);
+    private TypeSubType createSubType(String name) {
+        TypeSubType subType = new TypeSubType();
+        subType.setTypeName(name);
         return subType;
     }
 
@@ -98,7 +98,7 @@ public class CategoryDataLoader implements CommandLineRunner {
         String[] invoiceTypes = {"Inventory", "Non-Inventory"};
         for (int i = 0; i < invoiceTypes.length; i++) {
             InvoiceType invoiceType = new InvoiceType();
-            invoiceType.setCategoryName(invoiceTypes[i]);
+            invoiceType.setTypeName(invoiceTypes[i]);
             invoiceTypeRepository.save(invoiceType);
         }
     }
@@ -107,7 +107,7 @@ public class CategoryDataLoader implements CommandLineRunner {
         String[] roleTypes = {"Technician", "Manager", "Staff", "Department Head"};
         for (int i = 0; i < roleTypes.length; i++) {
             RoleType roleType = new RoleType();
-            roleType.setCategoryName(roleTypes[i]);
+            roleType.setTypeName(roleTypes[i]);
             roleTypeRepository.save(roleType);
         }
     }
@@ -126,7 +126,7 @@ public class CategoryDataLoader implements CommandLineRunner {
 
         for (String typeName : specComponentTypes) {
             SpecComponentType specComponentType = new SpecComponentType();
-            specComponentType.setCategoryName(typeName);
+            specComponentType.setTypeName(typeName);
             specComponentTypeRepository.save(specComponentType);
         }
     }
