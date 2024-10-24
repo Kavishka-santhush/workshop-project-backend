@@ -38,10 +38,10 @@ public class CategoryDataLoader implements CommandLineRunner {
         String[] itemTypes = {"Electronic", "Computer"};
 
         // Define the type subtypes associated with each type type
-        Map<String, List<TypeSubType>> subTypeMap = new HashMap<>();
+        Map<String, List<ItemSubType>> subTypeMap = new HashMap<>();
 
         // Type sub types dataset for Computer
-        List<TypeSubType> computerSubTypes = new ArrayList<>();
+        List<ItemSubType> computerSubTypes = new ArrayList<>();
         computerSubTypes.add(createSubType("Computer"));
         computerSubTypes.add(createSubType("Laptop"));
         computerSubTypes.add(createSubType("RAM"));
@@ -59,7 +59,7 @@ public class CategoryDataLoader implements CommandLineRunner {
         computerSubTypes.add(createSubType("Network Card"));
 
         // Type sub types dataset for Electronic
-        List<TypeSubType> electronicSubTypes = new ArrayList<>();
+        List<ItemSubType> electronicSubTypes = new ArrayList<>();
         electronicSubTypes.add(createSubType("Printer"));
         electronicSubTypes.add(createSubType("Oscilloscope"));
 
@@ -69,13 +69,13 @@ public class CategoryDataLoader implements CommandLineRunner {
 
         // Save type types and their associated subtypes
         for (String itemTypeName : itemTypes) {
-            TypeType itemType = new TypeType();
+            ItemType itemType = new ItemType();
             itemType.setTypeName(itemTypeName);
 
-            List<TypeSubType> subTypes = subTypeMap.get(itemTypeName);
+            List<ItemSubType> subTypes = subTypeMap.get(itemTypeName);
 
             // Set the itemType in each subType before saving
-            for (TypeSubType subType : subTypes) {
+            for (ItemSubType subType : subTypes) {
                 subType.setItemType(itemType);  // This sets the foreign key relation
             }
 
@@ -88,8 +88,8 @@ public class CategoryDataLoader implements CommandLineRunner {
         createSpecComponentType();
     }
 
-    private TypeSubType createSubType(String name) {
-        TypeSubType subType = new TypeSubType();
+    private ItemSubType createSubType(String name) {
+        ItemSubType subType = new ItemSubType();
         subType.setTypeName(name);
         return subType;
     }

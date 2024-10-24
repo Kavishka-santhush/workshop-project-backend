@@ -19,6 +19,6 @@ public class SpecComponentType extends Type {
             joinColumns = @JoinColumn(name = "spec_component_type_id"),  // Foreign key in join table
             inverseJoinColumns = @JoinColumn(name = "item_sub_type_id")  // Foreign key for the other entity
     )
-    private Set<TypeSubType> itemSubTypes = new HashSet<>();
+    private Set<ItemSubType> itemSubTypes = new HashSet<>();
 }
 

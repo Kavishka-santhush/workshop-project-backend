@@ -10,8 +10,8 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "item_type")
-public class TypeType extends Type {
+public class ItemType extends Type {
 
     @OneToMany(mappedBy = "itemType", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<TypeSubType> itemSubTypes;
+    private List<ItemSubType> itemSubTypes;
 }

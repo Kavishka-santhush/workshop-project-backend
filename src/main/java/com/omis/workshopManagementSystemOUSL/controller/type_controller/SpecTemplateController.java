@@ -18,14 +18,14 @@ public class SpecTemplateController {
     @Autowired
     SpecTemplateService specTemplateService;
 
-    // Get all SpecComponentTypes for a specific TypeSubType
+    // Get all SpecComponentTypes for a specific ItemSubType
     @GetMapping("/get")
     public ResponseEntity<?> getSpecComponentTypes(@RequestParam Long item_sub_type_id) {
         List<TypeResponseDTO> specComponentTypes = specTemplateService.getSpecComponentTypesForItemSubType(item_sub_type_id);
         return ResponseEntity.ok().body(specComponentTypes);
     }
 
-    // Add a SpecComponentType to an TypeSubType
+    // Add a SpecComponentType to an ItemSubType
     @PostMapping("/add")
     public ResponseEntity<?> addSpecComponentTypes(@RequestBody Map<String, Object> body) {
         Long itemSubTypeId = Long.valueOf(body.get("item_sub_type_id").toString());
@@ -44,14 +44,14 @@ public class SpecTemplateController {
 
 
 
-    // Remove SpecComponentTypes from an TypeSubType
+    // Remove SpecComponentTypes from an ItemSubType
     @DeleteMapping("/item_sub_type/{itemSubTypeId}/remove_spec_component_type")
     public ResponseEntity<?> removeSpecComponentTypes(@PathVariable Long itemSubTypeId, @RequestParam List<Long> specComponentTypeIds) {
         specTemplateService.removeSpecComponentTypesFromItemSubType(itemSubTypeId, specComponentTypeIds);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    // Remove all SpecComponentTypes from an TypeSubType
+    // Remove all SpecComponentTypes from an ItemSubType
 //    @DeleteMapping("/item_sub_type/{itemSubTypeId}/remove_spec_component_type")
 //    public ResponseEntity<?> removeAllSpecComponentTypes(@PathVariable Long itemSubTypeId) {
 //        specTemplateService.removeAllSpecComponentTypesFromItemSubType(itemSubTypeId);

@@ -1,11 +1,14 @@
 package com.omis.workshopManagementSystemOUSL.controller.type_controller;
 
+import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.type.TypeTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/category/item_type")
@@ -16,7 +19,12 @@ public class ItemTypeController {
 
     @GetMapping("/get_all")
     public ResponseEntity<?> getItemTypes() {
-        return ResponseEntity.ok().body(itemTypeService.getAllCategories());
+        List<TypeResponseDTO> itemTypes = itemTypeService.getAllCategories();
+        ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
+                itemTypes,
+                "Item Subtype Added Successfully"
+        );
+        return ResponseEntity.ok().body(response);
     }
 
     @PostMapping("/add")

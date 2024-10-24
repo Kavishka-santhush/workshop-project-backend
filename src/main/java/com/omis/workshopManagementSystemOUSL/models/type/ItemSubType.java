@@ -11,11 +11,11 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "item_sub_type")
-public class TypeSubType extends Type {
+public class ItemSubType extends Type {
 
     @ManyToOne
     @JoinColumn(name = "item_type_id")
-    private TypeType itemType;
+    private ItemType itemType;
 
     @ManyToMany(mappedBy = "itemSubTypes")  // Specify the owning side
     private Set<SpecComponentType> specComponentTypes = new HashSet<>();

@@ -1,6 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
-import com.omis.workshopManagementSystemOUSL.models.type.TypeSubType;
+import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.TypeSubTypeRepository;
@@ -24,9 +24,9 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
     @Override
     public void addSpecComponentTypesToItemSubType(Long itemSubTypeId, List<Long> specComponentTypeIds) {
-        // Find the TypeSubType by ID
-        TypeSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
-                .orElseThrow(() -> new ResourceNotFoundException("TypeSubType not found"));
+        // Find the ItemSubType by ID
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
+                .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found"));
 
         // Initialize the collection if it's null (important for lazy loading)
         if (itemSubType.getSpecComponentTypes() == null) {
@@ -36,35 +36,35 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
         // Find the SpecComponentTypes by their IDs
         List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
 
-        // Associate SpecComponentTypes with the TypeSubType
+        // Associate SpecComponentTypes with the ItemSubType
         itemSubType.getSpecComponentTypes().addAll(specComponentTypes);
 
-        // Save the updated TypeSubType
+        // Save the updated ItemSubType
         itemSubTypeRepository.save(itemSubType);
     }
 
 
     @Override
     public void removeSpecComponentTypesFromItemSubType(Long itemSubTypeId, List<Long> specComponentTypeIds) {
-        // Find the TypeSubType by ID
-        TypeSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
-                .orElseThrow(() -> new ResourceNotFoundException("TypeSubType not found"));
+        // Find the ItemSubType by ID
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
+                .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found"));
 
         // Find the SpecComponentTypes by their IDs
         List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
 
-        // Remove the associations between the TypeSubType and the SpecComponentTypes
+        // Remove the associations between the ItemSubType and the SpecComponentTypes
         specComponentTypes.forEach(itemSubType.getSpecComponentTypes()::remove);
 
-        // Save the updated TypeSubType
+        // Save the updated ItemSubType
         itemSubTypeRepository.save(itemSubType);
     }
 
     @Override
     public List<TypeResponseDTO> getSpecComponentTypesForItemSubType(Long itemSubTypeId) {
-        // Find the TypeSubType by ID
-        TypeSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
-                .orElseThrow(() -> new ResourceNotFoundException("TypeSubType not found"));
+        // Find the ItemSubType by ID
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
+                .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found"));
 
         // Map the SpecComponentTypes to DTOs
         List<TypeResponseDTO> specComponentTypeDTOs = new ArrayList<>();
@@ -83,14 +83,14 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
     @Override
     public void removeAllSpecComponentTypesFromItemSubType(Long itemSubTypeId) {
-        // Find the TypeSubType by ID
-        TypeSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
-                .orElseThrow(() -> new ResourceNotFoundException("TypeSubType not found"));
+        // Find the ItemSubType by ID
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
+                .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found"));
 
         // Clear all associated SpecComponentTypes
         itemSubType.getSpecComponentTypes().clear();
 
-        // Save the updated TypeSubType
+        // Save the updated ItemSubType
         itemSubTypeRepository.save(itemSubType);
     }
 
