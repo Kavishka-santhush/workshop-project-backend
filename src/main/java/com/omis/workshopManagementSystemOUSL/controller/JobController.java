@@ -2,7 +2,9 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.request.supplier_request.SupplierRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.service.job.JobService;
 import com.omis.workshopManagementSystemOUSL.service.job.impl.JobServiceImple;
@@ -63,6 +65,15 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+
+//    @PostMapping("/create")
+//    public ResponseEntity<?> createJob(@RequestBody JobCreationDTO jobCreationDTO) {
+//        JobResponseDTO job = jobService.createJob(jobCreationDTO);
+//        ApiResponse<JobResponseDTO> response = new ApiResponse<>(
+//                job, "Supplier Added Successfully."
+//        );
+//        return ResponseEntity.ok(response);
+//    }
 
 //    @PostMapping
 //    public Job createJob(@RequestBody JobCreationDTO jobCreationDTO) {

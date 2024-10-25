@@ -1,6 +1,6 @@
-INSERT INTO users (user_name, email, phone_number, full_name)
-VALUES ('Kauhsika', 'kaushika.abc@example.com', '078555', 'Kauhsika Weerakoon'),
-       ('janedoe', 'jane.doe@example.com', '0987654321', 'Jane Doe');
+INSERT INTO users (user_name, email, phone_number,extension_number, full_name)
+VALUES ('Kauhsika', 'kaushika.abc@example.com', '078555', '455', 'Kauhsika Weerakoon'),
+       ('janedoe', 'jane.doe@example.com', '0987654321', '555', 'Jane Doe');
 
 
 -- Insert dummy data into the items table

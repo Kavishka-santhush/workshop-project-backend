@@ -22,7 +22,10 @@ public class User {
     private String email;
 
     @Column(name = "phone_number")
-    private String phoneNumber;
+    private String contactNumber;
+
+    @Column(name = "extension_number")
+    private String extensionNumber;
 
     @Column(name = "full_name")
     private String fullName;
