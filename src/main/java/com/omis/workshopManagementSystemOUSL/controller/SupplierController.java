@@ -28,7 +28,7 @@ public class SupplierController {
         return ResponseEntity.ok(response);
     }
 
-    @PutMapping("/updatesupplier/{id}")
+    @PatchMapping("/updatesupplier/{id}")
     public ResponseEntity<?> updateSupplier(@PathVariable Long id, @RequestBody SupplierRequestDTO supplierRequestDTO) {
         ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
                 supplierService.updateSupplier(id, supplierRequestDTO), "Supplier Updated Successfully."
