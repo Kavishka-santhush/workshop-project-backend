@@ -18,10 +18,22 @@ public class SubCategoryTypeController {
 
     @PostMapping("/get")
     public ResponseEntity<?> getSubCategoryTypes(@RequestParam Long spec_component_id) {
-        List<TypeResponseDTO> itemSubTypes = subCategoryTypeService.getSubCategoryTypes(spec_component_id);
+        List<TypeResponseDTO> SubCategoryTypes = subCategoryTypeService.getSubCategoryTypes(spec_component_id);
 
         ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
-                itemSubTypes,
+                SubCategoryTypes,
+                ""
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/find")
+    public ResponseEntity<?> getSubCategoryTypesByName(@RequestParam Long spec_conponent_type_id, @RequestParam String user_input) {
+        List<TypeResponseDTO> responseDTO = subCategoryTypeService.findCategoryByName(spec_conponent_type_id, user_input);
+
+        ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
+                responseDTO,
                 ""
         );
 

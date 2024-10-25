@@ -9,6 +9,8 @@ import com.omis.workshopManagementSystemOUSL.service.type.SpecComponentTypeServi
 import com.omis.workshopManagementSystemOUSL.service.type.SubCategoryTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -99,4 +101,16 @@ public class SubCategoryTypeServiceImple implements SubCategoryTypeService {
         // Return the response DTO
         return new TypeResponseDTO(savedCategory.getId(), savedCategory.getTypeName());
     }
+
+    @Override
+    public List<TypeResponseDTO> findCategoryByName(Long specComponentTypeId, String userInput) {
+        Pageable pageable = PageRequest.of(0, 5); // Page 0, max 5 results
+        List<SubCategoryType> subCategoryTypes = subCategoryTypeRepository.findBySpecComponentTypeIdAndTypeNameIgnoreCaseContaining(specComponentTypeId, userInput, pageable);
+
+        return subCategoryTypes.stream()
+                .map(subCategoryType -> new TypeResponseDTO(subCategoryType.getId(), subCategoryType.getTypeName()))
+                .collect(Collectors.toList());
+    }
+
+
 }
