@@ -35,7 +35,6 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
         // Find the SpecComponentTypes by their IDs
         List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
-
         // Associate SpecComponentTypes with the ItemSubType
         itemSubType.getSpecComponentTypes().addAll(specComponentTypes);
 

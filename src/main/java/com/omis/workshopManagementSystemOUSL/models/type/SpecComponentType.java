@@ -13,7 +13,7 @@ import java.util.Set;
 @Table(name = "spec_component_type")
 public class SpecComponentType extends Type {
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
     @JoinTable(
             name = "spec_template",  // Join table name
             joinColumns = @JoinColumn(name = "spec_component_type_id"),  // Foreign key in join table
