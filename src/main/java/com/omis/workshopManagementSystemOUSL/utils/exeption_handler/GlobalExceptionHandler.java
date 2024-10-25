@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.utils.exeption_handler;
 
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ErrorResponse;
+import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.CustomException;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -23,18 +24,20 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException ex, HttpServletRequest request) {
-//        ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
-//        problemDetail.setDetail(ex.getMessage());
 
-        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage(), HttpStatus.CONFLICT, request);
+        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND, request);
 
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(errorResponse);
+    }
 
-//        return ResponseEntity
-//                .status(HttpStatus.NOT_FOUND)
-//                .body(problemDetail);
+    @ExceptionHandler(CustomException.class)
+    public ResponseEntity<ErrorResponse> handleCustomException(CustomException ex,  HttpServletRequest request) {
+        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage(), ex.getStatus(), request);
+        return ResponseEntity
+                .status(ex.getStatus())
+                .body(errorResponse);
     }
 }
 

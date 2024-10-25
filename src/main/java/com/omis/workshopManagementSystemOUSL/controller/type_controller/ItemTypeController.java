@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/category/item_type")
+@RequestMapping("/api/v1/type/item_type")
 public class ItemTypeController {
 
     @Autowired

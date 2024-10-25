@@ -6,8 +6,11 @@ import com.omis.workshopManagementSystemOUSL.payload.response.type_response.Type
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
+import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.CustomException;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import org.modelmapper.internal.bytebuddy.implementation.bytecode.Throw;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -30,7 +33,7 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
         // Initialize the collection if it's null (important for lazy loading)
         if (itemSubType.getSpecComponentTypes() == null) {
-            itemSubType.setSpecComponentTypes(new HashSet<>());
+            itemSubType.setSpecComponentTypes(new ArrayList<>());
         }
 
         // Find the SpecComponentTypes by their IDs
@@ -51,6 +54,12 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
         // Find the SpecComponentTypes by their IDs
         List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
+
+        for (SpecComponentType specComponentType : specComponentTypes) {
+            if (!itemSubType.getSpecComponentTypes().contains(specComponentType)) {
+                throw new CustomException("Some components are not in " + itemSubType.getTypeName(), HttpStatus.NOT_FOUND);
+            }
+        }
 
         // Remove the associations between the ItemSubType and the SpecComponentTypes
         specComponentTypes.forEach(itemSubType.getSpecComponentTypes()::remove);
@@ -85,6 +94,10 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
         // Find the ItemSubType by ID
         ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId)
                 .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found"));
+
+        if (itemSubType.getSpecComponentTypes().isEmpty()) {
+            throw new CustomException("Components don't exists in " + itemSubType.getTypeName(), HttpStatus.NOT_FOUND);
+        }
 
         // Clear all associated SpecComponentTypes
         itemSubType.getSpecComponentTypes().clear();

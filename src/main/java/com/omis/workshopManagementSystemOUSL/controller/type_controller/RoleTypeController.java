@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/category/role_type")
+@RequestMapping("/api/v1/type/role_type")
 public class RoleTypeController extends Type {
     @Autowired
     RoleTypeService roleTypeService;

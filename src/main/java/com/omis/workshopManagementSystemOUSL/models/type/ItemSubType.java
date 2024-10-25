@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -24,6 +26,6 @@ public class ItemSubType extends Type {
             inverseJoinColumns = @JoinColumn(name = "spec_component_type_id")  // Foreign key for the other entity
     )
     // Specify the owning side
-    private Set<SpecComponentType> specComponentTypes = new HashSet<>();
+    private List<SpecComponentType> specComponentTypes = new ArrayList<>();
 }
 
