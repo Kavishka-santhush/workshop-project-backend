@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.models.category;
+package com.omis.workshopManagementSystemOUSL.models.type;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -10,7 +10,7 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "item_type")
-public class ItemType extends Category {
+public class ItemType extends Type {
 
     @OneToMany(mappedBy = "itemType", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<ItemSubType> itemSubTypes;
