@@ -1,7 +1,9 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.payload.request.supplier_request.SupplierRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.supplier.SupplierService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,28 +20,44 @@ public class SupplierController {
     private SupplierService supplierService;
 
     @PostMapping("/addsupplier")
-    public ResponseEntity<SupplierResponseDTO> createSupplier(@RequestBody SupplierRequestDTO supplierRequestDTO) {
-        return ResponseEntity.ok(supplierService.createSupplier(supplierRequestDTO));
+    public ResponseEntity<?> createSupplier(@RequestBody SupplierRequestDTO supplierRequestDTO) {
+        SupplierResponseDTO supplier = supplierService.createSupplier(supplierRequestDTO);
+        ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
+                supplier, "Supplier Added Successfully."
+        );
+        return ResponseEntity.ok(response);
     }
 
     @PutMapping("/updatesupplier/{id}")
-    public ResponseEntity<SupplierResponseDTO> updateSupplier(@PathVariable Long id, @RequestBody SupplierRequestDTO supplierRequestDTO) {
-        return ResponseEntity.ok(supplierService.updateSupplier(id, supplierRequestDTO));
+    public ResponseEntity<?> updateSupplier(@PathVariable Long id, @RequestBody SupplierRequestDTO supplierRequestDTO) {
+        ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
+                supplierService.updateSupplier(id, supplierRequestDTO), "Supplier Updated Successfully."
+        );
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/supplier/{id}")
-    public ResponseEntity<SupplierResponseDTO> getSupplierById(@PathVariable Long id) {
-        return ResponseEntity.ok(supplierService.getSupplierById(id));
+    public ResponseEntity<?> getSupplierById(@PathVariable Long id) {
+        ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
+                supplierService.getSupplierById(id), ""
+        );
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/suppliers")
-    public ResponseEntity<List<SupplierResponseDTO>> getAllSuppliers() {
-        return ResponseEntity.ok(supplierService.getAllSuppliers());
+    public ResponseEntity<?> getAllSuppliers() {
+        ApiResponse<List<SupplierResponseDTO>> response = new ApiResponse<>(
+                supplierService.getAllSuppliers(), ""
+        );
+        return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/deleteSupplier/{id}")
-    public ResponseEntity<Void> deleteSupplier(@PathVariable Long id) {
+    public ResponseEntity<?> deleteSupplier(@PathVariable Long id) {
         supplierService.deleteSupplier(id);
-        return ResponseEntity.noContent().build();
+        ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
+                null, "Supplier Deleted Successfully."
+        );
+        return ResponseEntity.ok(response);
     }
 }
