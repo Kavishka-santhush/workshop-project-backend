@@ -16,3 +16,19 @@ VALUES ('Laptop', 'SN12345'),
 select * from jobs
 select * from users
 select * from items
+
+
+-- insert roles
+INSERT INTO roles (name) VALUES ('ROLE_ADMIN');
+INSERT INTO roles (name) VALUES ('ROLE_USER');
+INSERT INTO roles (name) VALUES ('ROLE_MODERATOR');
+--
+
+-- get the role for specific user
+SELECT roles.name AS role
+FROM user_roles
+         JOIN roles ON user_roles.role_id = roles.id
+WHERE user_roles.user_id = 1;
+
+-- get notes by userid
+

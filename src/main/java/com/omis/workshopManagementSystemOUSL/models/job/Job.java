@@ -59,6 +59,14 @@ public class Job {
     @OneToMany(mappedBy = "jobId", fetch = FetchType.LAZY)
     List<JobStatus> status = new ArrayList();
 
+    @Column(name = "is_deleted")
+    private String isDeleted;
+
+    @Column(name = "extentsion_no")
+    private String extensionNo;
+
+
+
 //    @OneToMany(fetch = FetchType.LAZY)
 //    @JoinTable(
 //            name = "item_spare_parts",
