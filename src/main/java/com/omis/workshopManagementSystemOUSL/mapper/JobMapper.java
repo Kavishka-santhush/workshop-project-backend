@@ -32,7 +32,7 @@ public class JobMapper {
 
         // Fetch the item from the db
         Item item = itemRepository.findBySerialNo(dto.getItemSerialNo())
-                .orElseThrow(() -> new RuntimeException("Item not found!"));
+                .orElseThrow(() -> new RuntimeException("Item not found.!"));
         job.setItem(item);
 
         //Fetch the created Person
