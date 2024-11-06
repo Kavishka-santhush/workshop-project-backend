@@ -17,8 +17,8 @@ public class SubCategoryTypeController {
     private SubCategoryTypeService subCategoryTypeService;
 
     @PostMapping("/get")
-    public ResponseEntity<?> getSubCategoryTypes(@RequestParam Long spec_component_id) {
-        List<TypeResponseDTO> SubCategoryTypes = subCategoryTypeService.getSubCategoryTypes(spec_component_id);
+    public ResponseEntity<?> getSubCategoryTypes(@RequestParam Long spec_conponent_type_id) {
+        List<TypeResponseDTO> SubCategoryTypes = subCategoryTypeService.getSubCategoryTypes(spec_conponent_type_id);
 
         ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
                 SubCategoryTypes,
@@ -41,9 +41,9 @@ public class SubCategoryTypeController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<?> setSubCategoryType(@RequestParam Long spec_component_id, @RequestParam String category_name) {
+    public ResponseEntity<?> setSubCategoryType(@RequestParam Long spec_conponent_type_id, @RequestParam String category_name) {
         // Set the type using the service method
-        TypeResponseDTO responseDTO = subCategoryTypeService.setCategory(spec_component_id, category_name);
+        TypeResponseDTO responseDTO = subCategoryTypeService.setCategory(spec_conponent_type_id, category_name);
         ApiResponse<TypeResponseDTO> response = new ApiResponse<>(
                 responseDTO,
                 "Sub Category Type Added Successfully"
