@@ -2,13 +2,22 @@ package com.omis.workshopManagementSystemOUSL.mapper;
 
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
+import com.omis.workshopManagementSystemOUSL.repository.job.JobStatusRepository;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
+import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 
 @Service
 public class JobMapper {
@@ -19,14 +28,24 @@ public class JobMapper {
 
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    private JobStatusRepository jobStatusRepository;
 
     public Job toJob(JobCreationDTO dto) {
         var job = new Job();
         job.setFaultDescription(dto.getFaultDescription());
 
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+        System.out.println(userDetails.getId());
+        System.out.println(userDetails.getEmail());
+
+
         // Fetch the user from the db
-        User user = userRepository.findById(dto.getCreatedPersonId())
+        User user = userRepository.findById(userDetails.getId())
                 .orElseThrow(() -> new RuntimeException("User not found!"));
+
         job.setCreatedPerson(user);
 
 
@@ -57,4 +76,54 @@ public class JobMapper {
 
         return jobResponseDTO;
     }
+
+    public JobResponseShortDTO jobResponseShortDTO(Job job) {
+        var dto = new JobResponseShortDTO();
+
+        dto.setJobId(job.getJobId());
+        dto.setJobNo(job.getJobNo());
+
+        //retrieve and set latest status of the job
+
+        JobStatus jobStatus = jobStatusRepository.findTopByJobIdJobIdOrderByDateDesc(job.getJobId());
+        dto.setStatus(jobStatus.getStatus());
+
+        if (job.getItem() != null) {
+            dto.setItemSerialNo(job.getItem().getSerialNo() != null ? job.getItem().getSerialNo() : "--");
+            dto.setItemName(job.getItem().getItemName() != null ? job.getItem().getItemName() : "--");
+        } else {
+            dto.setItemSerialNo("--");
+            dto.setItemName("--");
+        }
+
+        if (job.getTechnician() != null) {
+            dto.setTechnicianName(job.getTechnician().getUserName() != null ? job.getTechnician().getUserName() : "--");
+        } else {
+            dto.setTechnicianName("--");
+        }
+
+
+
+// Define the date format you want to use for LocalDateTime
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("MMM dd, hh:mm a");
+
+        // Format the createdDate if it's not null
+        if (job.getCreatedDate() != null) {
+            dto.setCreatedDate(job.getCreatedDate().format(dateTimeFormatter));
+        } else {
+            dto.setCreatedDate("--");
+        }
+
+        // Format the dueDate if it's not null
+        if (job.getJobDueDate() != null) {
+            dto.setDueDate(job.getJobDueDate().format(dateTimeFormatter));
+        } else {
+            dto.setDueDate("--");
+        }
+
+
+
+        return dto;
+    }
+
 }

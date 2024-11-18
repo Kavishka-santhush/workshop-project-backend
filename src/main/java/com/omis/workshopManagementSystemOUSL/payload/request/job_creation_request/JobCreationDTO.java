@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 @Setter
 public class JobCreationDTO {
     private String faultDescription;
-    private Long createdPersonId;
     private String itemSerialNo;
     private Long itemOwnerId;
 }

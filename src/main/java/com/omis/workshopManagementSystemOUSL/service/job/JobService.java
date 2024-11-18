@@ -1,8 +1,10 @@
 package com.omis.workshopManagementSystemOUSL.service.job;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,5 +16,11 @@ public interface JobService {
     JobResponseDTO createJob(JobCreationDTO dto);
 
     Job createJobTest(JobCreationDTO dto);
+
+    List<JobResponseShortDTO> getAllJobsByCreatedPerson();
+
+    List<JobResponseShortDTO> getAllJobsByDepartmentId();
+
+    String changeJobStatusByJobRefNo(Long jobRefNo, String status);
 
 }

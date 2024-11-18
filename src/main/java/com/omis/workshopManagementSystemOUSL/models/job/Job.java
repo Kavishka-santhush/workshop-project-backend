@@ -36,6 +36,9 @@ public class Job {
     @Column(name = "submitted_date")
     private LocalDateTime submittedDate;
 
+    @Column(name = "created_date")
+    private LocalDateTime createdDate;
+
     @Column(name = "job_due_date")
     private LocalDateTime JobDueDate;
 
@@ -65,6 +68,10 @@ public class Job {
     @Column(name = "extentsion_no")
     private String extensionNo;
 
+    @PrePersist
+    protected void onCreate() {
+        this.createdDate = LocalDateTime.now();
+    }
 
 
 //    @OneToMany(fetch = FetchType.LAZY)

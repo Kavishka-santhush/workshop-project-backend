@@ -1,7 +1,13 @@
 package com.omis.workshopManagementSystemOUSL.models.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.omis.workshopManagementSystemOUSL.models.department.Department;
 import com.omis.workshopManagementSystemOUSL.models.role.Role;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.util.HashSet;
@@ -33,6 +39,11 @@ public class User {
     @Column(name = "email")
     private String email;
 
+    @NonNull
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
     @Column(name = "phone_number")
     private String phoneNumber;
 
@@ -40,9 +51,10 @@ public class User {
     private String fullName;
 
     @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(  name = "user_roles",
+    @JoinTable(name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
+
 
 }

@@ -40,4 +40,9 @@ public class JobStatus {
     @JoinColumn(name = "job_id",referencedColumnName = "job_id")
     @JsonBackReference
     private Job jobId;
+
+    @PrePersist
+    protected void onCreate() {
+        this.date = LocalDateTime.now();
+    }
 }

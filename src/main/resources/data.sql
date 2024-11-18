@@ -19,9 +19,11 @@ select * from items
 
 
 -- insert roles
-INSERT INTO roles (name) VALUES ('ROLE_ADMIN');
-INSERT INTO roles (name) VALUES ('ROLE_USER');
-INSERT INTO roles (name) VALUES ('ROLE_MODERATOR');
+INSERT INTO roles (name) VALUES ('ROLE_MANAGER');
+INSERT INTO roles (name) VALUES ('ROLE_TECHNICIAN');
+INSERT INTO roles (name) VALUES ('ROLE_HEAD_STAFF');
+INSERT INTO roles (name) VALUES ('ROLE_NORMAL_STAFF');
+
 --
 
 -- get the role for specific user
