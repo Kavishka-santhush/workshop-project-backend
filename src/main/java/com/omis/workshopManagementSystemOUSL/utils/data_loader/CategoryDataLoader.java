@@ -1,37 +1,43 @@
 package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
-import com.omis.workshopManagementSystemOUSL.models.category.ItemSubType;
-import com.omis.workshopManagementSystemOUSL.models.category.ItemType;
-import com.omis.workshopManagementSystemOUSL.repository.category.ItemSubTypeRepository;
-import com.omis.workshopManagementSystemOUSL.repository.category.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.models.type.*;
+import com.omis.workshopManagementSystemOUSL.repository.type.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Component
 public class CategoryDataLoader implements CommandLineRunner {
 
     private final ItemSubTypeRepository itemSubTypeRepository;
     private final ItemTypeRepository itemTypeRepository;
+    private final InvoiceTypeRepository invoiceTypeRepository;
+    private final RoleTypeRepository roleTypeRepository;
+    private final SpecComponentTypeRepository specComponentTypeRepository;
 
-    public CategoryDataLoader(ItemSubTypeRepository itemSubTypeRepository, ItemTypeRepository itemTypeRepository) {
+    public CategoryDataLoader(
+            ItemSubTypeRepository itemSubTypeRepository,
+            ItemTypeRepository itemTypeRepository,
+            InvoiceTypeRepository invoiceTypeRepository,
+            RoleTypeRepository roleTypeRepository,
+            SpecComponentTypeRepository specComponentTypeRepository) {
         this.itemSubTypeRepository = itemSubTypeRepository;
         this.itemTypeRepository = itemTypeRepository;
+        this.invoiceTypeRepository = invoiceTypeRepository;
+        this.roleTypeRepository = roleTypeRepository;
+        this.specComponentTypeRepository = specComponentTypeRepository;
     }
 
     @Override
     public void run(String... args) throws Exception {
-        // Define an array of item types
+        // Define an array of type types
         String[] itemTypes = {"Electronic", "Computer"};
 
-        // Define the item subtypes associated with each item type
+        // Define the type subtypes associated with each type type
         Map<String, List<ItemSubType>> subTypeMap = new HashMap<>();
 
-        // Item sub types dataset for Computer
+        // Type sub types dataset for Computer
         List<ItemSubType> computerSubTypes = new ArrayList<>();
         computerSubTypes.add(createSubType("Computer"));
         computerSubTypes.add(createSubType("Laptop"));
@@ -49,7 +55,7 @@ public class CategoryDataLoader implements CommandLineRunner {
         computerSubTypes.add(createSubType("CPU"));
         computerSubTypes.add(createSubType("Network Card"));
 
-        // Item sub types dataset for Electronic
+        // Type sub types dataset for Electronic
         List<ItemSubType> electronicSubTypes = new ArrayList<>();
         electronicSubTypes.add(createSubType("Printer"));
         electronicSubTypes.add(createSubType("Oscilloscope"));
@@ -58,10 +64,10 @@ public class CategoryDataLoader implements CommandLineRunner {
         subTypeMap.put("Computer", computerSubTypes);
         subTypeMap.put("Electronic", electronicSubTypes);
 
-        // Save item types and their associated subtypes
+        // Save type types and their associated subtypes
         for (String itemTypeName : itemTypes) {
             ItemType itemType = new ItemType();
-            itemType.setCategoryName(itemTypeName);
+            itemType.setTypeName(itemTypeName);
 
             List<ItemSubType> subTypes = subTypeMap.get(itemTypeName);
 
@@ -73,11 +79,77 @@ public class CategoryDataLoader implements CommandLineRunner {
             itemType.setItemSubTypes(subTypes);
             itemTypeRepository.save(itemType);
         }
+
+        createInvoiceType();
+        createRoleType();
+        createSpecComponentType();
+        List<Long> specComponentTypeIds = List.of(1L, 2L, 3L);
+//        associateSpecComponentTypesToSpecificSubTypeById(3L, specComponentTypeIds);
     }
 
     private ItemSubType createSubType(String name) {
         ItemSubType subType = new ItemSubType();
-        subType.setCategoryName(name);
+        subType.setTypeName(name);
         return subType;
     }
+
+    private void createInvoiceType() {
+        String[] invoiceTypes = {"Inventory", "Non-Inventory"};
+        for (int i = 0; i < invoiceTypes.length; i++) {
+            InvoiceType invoiceType = new InvoiceType();
+            invoiceType.setTypeName(invoiceTypes[i]);
+            invoiceTypeRepository.save(invoiceType);
+        }
+    }
+
+    private void createRoleType() {
+        String[] roleTypes = {"Technician", "Manager", "Staff", "Department Head"};
+        for (int i = 0; i < roleTypes.length; i++) {
+            RoleType roleType = new RoleType();
+            roleType.setTypeName(roleTypes[i]);
+            roleTypeRepository.save(roleType);
+        }
+    }
+
+    private void createSpecComponentType() {
+        String[] specComponentTypes = {
+                "Brand", "Model",
+                "CPU Gen", "CPU Type",
+                "HDD Storage", "SSD Storage", "SSD Type",
+                "RAM Type", "RAM Bus Speed", "RAM Size",
+                "GPU Memory Size",
+                "Operating System", "Screen Size", "Battery Capacity",
+                "Power Supply Wattage", "Motherboard Chipset", "Network Card Type", "USB Ports",
+                "Resolution", "Speed", "Color"
+        };
+
+        for (String typeName : specComponentTypes) {
+            SpecComponentType specComponentType = new SpecComponentType();
+            specComponentType.setTypeName(typeName);
+            specComponentTypeRepository.save(specComponentType);
+        }
+    }
+
+//    private void associateSpecComponentTypesToSpecificSubTypeById(Long subTypeId, List<Long> specComponentTypeIds) {
+//        // Fetch the specific ItemSubType by its ID
+//        ItemSubType subType = itemSubTypeRepository.findById(subTypeId).orElse(null);
+//
+//        if (subType != null) {
+//            // Force initialization of the lazy collection
+//            subType.getSpecComponentTypes().size();  // Access the collection
+//
+//            // Fetch the SpecComponentType entities by their IDs
+//            List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
+//
+//            // Associate the specific SpecComponentTypes with the specific ItemSubType
+//            subType.getSpecComponentTypes().addAll(specComponentTypes);
+//
+//            // Save the updated subtype to persist the relationship
+//            itemSubTypeRepository.save(subType);
+//        } else {
+//            System.out.println("ItemSubType with ID '" + subTypeId + "' not found.");
+//        }
+//    }
+
+
 }

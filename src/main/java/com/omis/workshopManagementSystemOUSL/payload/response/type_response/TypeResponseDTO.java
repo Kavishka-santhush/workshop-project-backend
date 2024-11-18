@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.payload.response.category_response;
+package com.omis.workshopManagementSystemOUSL.payload.response.type_response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class CategoryResponseDTO {
+public class TypeResponseDTO {
     private Long id;
-    private String categoryName;
+    private String typeName;
 }

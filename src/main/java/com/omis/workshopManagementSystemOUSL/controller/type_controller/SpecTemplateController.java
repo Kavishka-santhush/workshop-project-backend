@@ -1,0 +1,64 @@
+package com.omis.workshopManagementSystemOUSL.controller.type_controller;
+
+import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
+import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+    @RequestMapping("/api/v1/category/spec_template")
+public class SpecTemplateController {
+
+    @Autowired
+    SpecTemplateService specTemplateService;
+
+    // Get all SpecComponentTypes for a specific ItemSubType
+    @PostMapping("/get")
+    public ResponseEntity<?> getSpecComponentTypes(@RequestParam Long item_sub_type_id) {
+        List<TypeResponseDTO> specComponentTypes = specTemplateService.getSpecComponentTypesForItemSubType(item_sub_type_id);
+        ApiResponse<List<TypeResponseDTO>> response = new ApiResponse<>(
+                specComponentTypes, ""
+        );
+        return ResponseEntity.ok().body(response);
+    }
+
+    // Add a SpecComponentType to an ItemSubType
+    @PostMapping("/add")
+    public ResponseEntity<?> addSpecComponentTypes(@RequestBody Map<String, Object> body) {
+        Long itemSubTypeId = Long.valueOf(body.get("item_sub_type_id").toString());
+
+        // Ensure the object is a list and cast it safely
+        List<?> specComponentTypeIdsRaw = (List<?>) body.get("spec_component_type_ids");
+        List<Long> specComponentTypeIds = new ArrayList<>();
+
+        for (Object id : specComponentTypeIdsRaw) {
+            specComponentTypeIds.add(Long.valueOf(id.toString()));  // Convert each element to Long
+        }
+
+        specTemplateService.addSpecComponentTypesToItemSubType(itemSubTypeId, specComponentTypeIds);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+
+
+    // Remove SpecComponentTypes from an ItemSubType
+    @DeleteMapping("/item_sub_type/{itemSubTypeId}/remove_spec_component_type")
+    public ResponseEntity<?> removeSpecComponentTypes(@PathVariable Long itemSubTypeId, @RequestParam List<Long> specComponentTypeIds) {
+        specTemplateService.removeSpecComponentTypesFromItemSubType(itemSubTypeId, specComponentTypeIds);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    // Remove all SpecComponentTypes from an ItemSubType
+//    @DeleteMapping("/item_sub_type/{itemSubTypeId}/remove_spec_component_type")
+//    public ResponseEntity<?> removeAllSpecComponentTypes(@PathVariable Long itemSubTypeId) {
+//        specTemplateService.removeAllSpecComponentTypesFromItemSubType(itemSubTypeId);
+//        return new ResponseEntity<>(HttpStatus.OK);
+//    }
+}
