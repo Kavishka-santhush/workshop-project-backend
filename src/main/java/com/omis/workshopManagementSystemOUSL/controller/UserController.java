@@ -24,4 +24,12 @@ public class UserController {
         ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+    @GetMapping("/{roleId}")
+    public ResponseEntity<ApiResponse<List<User>>> getUserByRoleId(@PathVariable int roleId, @RequestParam String username) {
+        List<User> users = userService.searchUserByUserNameAndRoleId(username, roleId);
+        ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+
+    }
 }

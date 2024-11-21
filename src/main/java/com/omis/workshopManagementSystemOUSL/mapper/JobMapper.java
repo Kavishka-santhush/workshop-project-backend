@@ -16,7 +16,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
-import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 
 @Service
@@ -59,6 +58,10 @@ public class JobMapper {
                 .orElseThrow(() -> new RuntimeException("Item owner not found!"));
         job.setItemOwner(itemOwner);
 
+        //set current status of the job
+        //for newly created job : current status is Pending
+        job.setCurrentStatus("Pending");
+
 
         return job;
     }
@@ -96,10 +99,12 @@ public class JobMapper {
             dto.setItemName("--");
         }
 
+        //set technician informations
         if (job.getTechnician() != null) {
-            dto.setTechnicianName(job.getTechnician().getUserName() != null ? job.getTechnician().getUserName() : "--");
+            dto.setTechnicianUserName(job.getTechnician().getUserName());
+            dto.setTechnicianId(job.getTechnician().getUserId());
         } else {
-            dto.setTechnicianName("--");
+            dto.setTechnicianUserName("--");
         }
 
 

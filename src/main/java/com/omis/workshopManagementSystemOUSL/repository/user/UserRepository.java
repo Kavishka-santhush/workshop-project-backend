@@ -27,6 +27,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query("SELECT u FROM User u INNER JOIN u.roles r WHERE r.id = 2 AND u.userName LIKE %:searchTerm%")
     List<User> findUsersByRoleAndUsername(@Param("searchTerm") String searchTerm);
+
+    @Query("SELECT u FROM User u INNER JOIN u.roles r WHERE r.id = :roleId AND u.userName LIKE %:searchTerm%")
+    List<User> findUsersByRoleIdAndUsername(@Param("roleId") int roleId, @Param("searchTerm") String searchTerm);
+
 }
 
 

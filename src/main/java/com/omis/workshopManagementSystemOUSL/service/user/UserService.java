@@ -8,4 +8,6 @@ public interface UserService {
     List<User> findByFullNameContainingIgnoreCase(String fullName);
 
     String getUserRole();
+
+    List<User> searchUserByUserNameAndRoleId(String userName, int roleId);
 }

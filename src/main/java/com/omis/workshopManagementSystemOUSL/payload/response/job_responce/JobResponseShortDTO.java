@@ -2,8 +2,6 @@ package com.omis.workshopManagementSystemOUSL.payload.response.job_responce;
 
 import lombok.*;
 
-import java.time.LocalDateTime;
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -14,7 +12,8 @@ public class JobResponseShortDTO {
     private Long jobNo;
     private String ItemSerialNo;
     private String ItemName;
-    private String technicianName;
+    private String technicianUserName;
+    private Long technicianId;
     private String status;
     private String createdDate;
     private String dueDate;

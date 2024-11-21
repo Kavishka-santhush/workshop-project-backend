@@ -23,4 +23,14 @@ public interface JobService {
 
     String changeJobStatusByJobRefNo(Long jobRefNo, String status);
 
+    List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status);
+
+    String assignTechnicianToJob(Long jobRefNo, Long technicianId);
+
+    String unassignTechnicianFromJob(Long jobRefNo);
+
+    List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses);
+
+    List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status);
+
 }

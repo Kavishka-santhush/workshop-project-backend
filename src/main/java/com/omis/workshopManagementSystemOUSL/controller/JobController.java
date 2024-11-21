@@ -47,26 +47,65 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/byDepartmentAndCurrentStatus")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByDepartmentIdAndCurrentStatus(@RequestParam String status) {
+        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatusesAndDepartmentId(status);
+        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
 
+    @GetMapping("/byStatus")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatus(@RequestParam String status) {
+        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatus(status);
+        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
+
+    @GetMapping("/byStatuses")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatuses(@RequestParam List<String> statuses) {
+        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatuses(statuses);
+        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
 
 
     @PostMapping
     public ResponseEntity<ApiResponse<String>> createJob(@RequestBody JobCreationDTO jobCreationDTO) {
         JobResponseDTO job = jobService.createJob(jobCreationDTO);
-        ApiResponse<String> response = new ApiResponse<>(HttpStatus.CREATED.value(), "Job id : "+job.getJobId()+" created successfully", null); // No job data, just a message
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.CREATED.value(), "Job id : " + job.getJobId() + " created successfully", null); // No job data, just a message
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    @PostMapping("/changeStatus")
+    public ResponseEntity<ApiResponse<String>> changeJobStatus(@RequestParam Long jobId, @RequestParam String status) {
+        String message = jobService.changeJobStatusByJobRefNo(jobId, status);
 
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
 
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
 
-//    @PostMapping
-//    public Job createJob(@RequestBody JobCreationDTO jobCreationDTO) {
-//        return jobService.createJobTest(jobCreationDTO);
-//    }
-    //    @PostMapping
-////    public JobResponseDTO createJob(@RequestBody JobCreationDTO jobCreationDTO) {
-////        return jobService.createJob(jobCreationDTO);
-////    }
+    @PostMapping("/assignTechnician")
+    public ResponseEntity<ApiResponse<String>> assignTechnicianToJob(@RequestParam Long jobId, @RequestParam Long technicianId) {
+        String result = jobService.assignTechnicianToJob(jobId, technicianId);
+
+        String message = "technician " + result + " assigned successfully";
+
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, result);
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @PostMapping("/unAssignTechnician")
+    public ResponseEntity<ApiResponse<String>> assignTechnicianToJob(@RequestParam Long jobId) {
+        String message = jobService.unassignTechnicianFromJob(jobId);
+
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 
 }

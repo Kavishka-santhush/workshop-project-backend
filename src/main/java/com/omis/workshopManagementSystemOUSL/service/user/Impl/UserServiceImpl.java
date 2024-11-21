@@ -29,5 +29,10 @@ public class UserServiceImpl implements UserService {
         return userDetails.getAuthorities().toString();
     }
 
+    @Override
+    public List<User> searchUserByUserNameAndRoleId(String userName, int roleId) {
+       return userRepository.findUsersByRoleIdAndUsername(roleId, userName);
+    }
+
 
 }
