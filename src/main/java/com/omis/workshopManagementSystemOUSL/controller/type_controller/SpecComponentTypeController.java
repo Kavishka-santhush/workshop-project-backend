@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/category/spec_component_type")
+@RequestMapping("/api/v1/type/spec_component_type")
 public class SpecComponentTypeController {
     @Autowired
     SpecComponentTypeService specComponentTypeService;

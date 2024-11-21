@@ -83,7 +83,8 @@ public class CategoryDataLoader implements CommandLineRunner {
         createInvoiceType();
         createRoleType();
         createSpecComponentType();
-        List<Long> specComponentTypeIds = List.of(1L, 2L, 3L);
+
+//        List<Long> specComponentTypeIds = List.of(1L, 2L, 3L);
 //        associateSpecComponentTypesToSpecificSubTypeById(3L, specComponentTypeIds);
     }
 
@@ -130,14 +131,16 @@ public class CategoryDataLoader implements CommandLineRunner {
         }
     }
 
+
 //    private void associateSpecComponentTypesToSpecificSubTypeById(Long subTypeId, List<Long> specComponentTypeIds) {
 //        // Fetch the specific ItemSubType by its ID
 //        ItemSubType subType = itemSubTypeRepository.findById(subTypeId).orElse(null);
 //
 //        if (subType != null) {
-//            // Force initialization of the lazy collection
-//            subType.getSpecComponentTypes().size();  // Access the collection
-//
+//            // Initialize the collection if it's null (important for lazy loading)
+//            if (subType.getSpecComponentTypes() == null) {
+//                subType.setSpecComponentTypes(new HashSet<>());
+//            }
 //            // Fetch the SpecComponentType entities by their IDs
 //            List<SpecComponentType> specComponentTypes = specComponentTypeRepository.findAllById(specComponentTypeIds);
 //
