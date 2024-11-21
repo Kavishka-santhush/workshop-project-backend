@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/category/invoice_type")
+@RequestMapping("/api/v1/type/invoice_type")
 public class InvoiceTypeController {
     @Autowired
     InvoiceTypeService invoiceTypeService;

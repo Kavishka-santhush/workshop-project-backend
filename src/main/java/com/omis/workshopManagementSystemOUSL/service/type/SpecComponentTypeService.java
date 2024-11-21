@@ -5,4 +5,5 @@ import com.omis.workshopManagementSystemOUSL.payload.response.type_response.Type
 
 public interface SpecComponentTypeService extends TypeService<SpecComponentType> {
     TypeResponseDTO setCategory(String categoryName);
+    SpecComponentType getCategory(Long specComponentTypeId);
 }
