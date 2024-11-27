@@ -47,7 +47,7 @@ public abstract class AuditorEntity {
     public void beforeAnyUpdate() {
         if (isDeleted != null && isDeleted) {
             if (deletedBy == null) {
-                deletedBy = "System";
+                deletedBy = "system";
             }
             if (getDeletedOn() == null) {
                 deletedOn = LocalDateTime.now();
@@ -56,13 +56,13 @@ public abstract class AuditorEntity {
 
         if (createdOn != null) {
             if (createdBy == null) {
-                createdBy = "System";
+                createdBy = "system";
             }
         }
 
         if (updatedOn != null) {
             if (updatedBy == null) {
-                updatedBy = "System";
+                updatedBy = "system";
             }
         }
     }
