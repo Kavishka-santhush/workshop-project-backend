@@ -1,7 +1,10 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
@@ -27,7 +30,7 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
     ItemTypeService itemTypeService;
 
     @Override
-    public List<TypeResponseDTO> getItemSubTypes(Long id) {
+    public List<SubTypeResponseDTO> getItemSubTypes(Long id) {
         // Fetch the itemType by its ID
         ItemType itemType = itemTypeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
@@ -37,7 +40,13 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
         // Convert the list of ItemSubType to TypeResponseDTO
         return itemSubTypes.stream()
-                .map(subType -> new TypeResponseDTO(subType.getId(), subType.getTypeName()))
+                .map(subType -> {
+                    try {
+                        return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());
+                    } catch (JsonProcessingException e) {
+                        throw new RuntimeException(e);
+                    }
+                })
                 .collect(Collectors.toList());
     }
 
