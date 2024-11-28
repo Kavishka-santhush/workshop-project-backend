@@ -29,7 +29,7 @@ public class ItemController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ItemResponseDTO> saveItem(@RequestParam ItemRequestDTO itemRequestDTO) {
+    public ResponseEntity<ItemResponseDTO> saveItem(@RequestBody ItemRequestDTO itemRequestDTO) {
 
         return itemService.saveItem(itemRequestDTO);
 
