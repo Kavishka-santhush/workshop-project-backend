@@ -111,3 +111,7 @@ INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES
 (6, 1), (6, 2), (6, 3), (6, 4), (6, 5),
 (7, 1), (7, 2), (7, 3), (7, 4), (7, 5);
 
+INSERT INTO sub_category_type (id, type, spec_component_type_id, is_deleted, created_on, created_by, updated_on, updated_by)
+VALUES
+    (1, 'Samsung', 1, false, NOW(), 'system', NOW(), 'system'),
+    (2, 'Dell', 1, false, NOW(), 'system', NOW(), 'system');
