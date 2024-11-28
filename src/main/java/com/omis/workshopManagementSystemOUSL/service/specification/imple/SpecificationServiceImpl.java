@@ -52,7 +52,7 @@ public class SpecificationServiceImpl implements SpecificationService {
 
     public ResponseEntity<SpecificationResponseDTO> saveSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
-        Specification specification = convertSpecificationDTOToSpecification(specificationRequestDTO);
+        Specification specification = convertSpecificationRequestDTOToSpecification(specificationRequestDTO);
         Specification specificationObj = specificationRepository.save(specification);
         SpecificationResponseDTO responseDTO = new SpecificationResponseDTO(specificationObj.getId(), specificationObj.getItemname(), specificationObj.getSpecification(), specificationObj.isIsserialnumberavailable(), specificationObj.getItemSubType().getId());
         return ResponseEntity.ok(responseDTO);
@@ -105,7 +105,7 @@ public class SpecificationServiceImpl implements SpecificationService {
     }
 
 
-    private Specification convertSpecificationDTOToSpecification(SpecificationRequestDTO specificationRequestDTO) {
+    private Specification convertSpecificationRequestDTOToSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
         Long itemSubTypeId = specificationRequestDTO.getItemsubtypeid();
         ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);

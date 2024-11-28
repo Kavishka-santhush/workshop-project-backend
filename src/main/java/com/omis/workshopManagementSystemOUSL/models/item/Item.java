@@ -1,14 +1,11 @@
 package com.omis.workshopManagementSystemOUSL.models.item;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
+import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
 
 @Data
 @NoArgsConstructor
@@ -27,4 +24,9 @@ public class Item {
 
     @Column(name = "serial_no", unique = true) // Ensure serial number is unique
     private String serialNo;
+
+    @NonNull
+    @ManyToOne
+    @JoinColumn(name = "specification_id")
+    private Specification specification;
 }
