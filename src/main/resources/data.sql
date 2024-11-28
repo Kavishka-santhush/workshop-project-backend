@@ -24,8 +24,6 @@ INSERT INTO roles (name) VALUES ('ROLE_TECHNICIAN');
 INSERT INTO roles (name) VALUES ('ROLE_HEAD_STAFF');
 INSERT INTO roles (name) VALUES ('ROLE_NORMAL_STAFF');
 
-INSERT INTO departments (departmentid, depratment_name) VALUES ('1', 'Sukaputi');
-
 --
 
 -- get the role for specific user
