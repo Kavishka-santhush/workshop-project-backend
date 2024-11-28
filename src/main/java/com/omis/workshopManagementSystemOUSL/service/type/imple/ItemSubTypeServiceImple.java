@@ -103,4 +103,10 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
     }
 
 
+    public ItemSubType getTypeSubTypeByTypeName(String typeName) {
+
+        return itemSubTypeRepository.findByTypeNameIgnoreCase(typeName)
+                .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found with name: " + typeName));
+    }
+
 }
