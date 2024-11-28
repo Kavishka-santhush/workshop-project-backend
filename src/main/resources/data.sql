@@ -76,12 +76,6 @@ INSERT INTO invoice_type (id, type, is_deleted, created_on, created_by, updated_
     (1, 'Inventory', false, NOW(), 'system', NOW(), 'system'),
     (2, 'Non-Inventory', false, NOW(), 'system', NOW(), 'system');
 
-INSERT INTO role_type (id, type, is_deleted, created_on, created_by, updated_on, updated_by)
-VALUES  (1, 'Technician', false, NOW(), 'system', NOW(), 'system'),
-        (2, 'Manager', false, NOW(), 'system', NOW(), 'system'),
-        (3, 'Staff', false, NOW(), 'system', NOW(), 'system'),
-        (4, 'Department Head', false, NOW(), 'system', NOW(), 'system');
-
 INSERT INTO spec_component_type (id, type, is_deleted, created_on, created_by, updated_on, updated_by)
 VALUES (1, 'Brand', false, NOW(), 'system', NOW(), 'system'),
        (2, 'Model', false, NOW(), 'system', NOW(), 'system'),
@@ -107,14 +101,14 @@ VALUES (1, 'Brand', false, NOW(), 'system', NOW(), 'system'),
 
 
 INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES
--- Computer SubTypes (ID 3-17) with SpecComponentTypes (IDs 1-21)
 (3, 1), (3, 2), (3, 3), (3, 4), (3, 5),
 (3, 6), (3, 7), (3, 8), (3, 9), (3, 10),
 (3, 11), (3, 12), (3, 13), (3, 14), (3, 15),
-(3, 16), (3, 17), (3, 18), (3, 19), (3, 20), (3, 21),
+(3, 16), (3, 17), (3, 18),
+
 (4, 1), (4, 2), (4, 3), (4, 4), (4, 5),
 (4, 6), (4, 7), (4, 8), (4, 9), (4, 10),
--- Repeat for other `ItemSubType` IDs
+
 (5, 1), (5, 2), (5, 3), (5, 4), (5, 5),
 (6, 1), (6, 2), (6, 3), (6, 4), (6, 5),
 (7, 1), (7, 2), (7, 3), (7, 4), (7, 5);
