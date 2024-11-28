@@ -51,24 +51,24 @@ INSERT INTO item_type (id, type, is_deleted, created_on, created_by, updated_on,
 VALUES  (1, 'Electronic', false, NOW(), 'system', NOW(), 'system'),
         (2, 'Computer', false, NOW(), 'system', NOW(), 'system');
 
-INSERT INTO item_sub_type (id, type, item_type_id, is_deleted, created_on, created_by, updated_on, updated_by) VALUES
-       (1, 'Printer', 1, false, NOW(), 'system', NOW(), 'system'),
-       (2, 'Oscilloscope', 1, false, NOW(), 'system', NOW(), 'system'),
-       (3, 'Computer', 2, false, NOW(), 'system', NOW(), 'system'),
-       (4, 'Laptop', 2, false, NOW(), 'system', NOW(), 'system'),
-       (5, 'RAM', 2, false, NOW(), 'system', NOW(), 'system'),
-       (6, 'Monitor', 2, false, NOW(), 'system', NOW(), 'system'),
-       (7, 'Keyboard', 2, false, NOW(), 'system', NOW(), 'system'),
-       (8, 'Mouse', 2, false, NOW(), 'system', NOW(), 'system'),
-       (9, 'Motherboard', 2, false, NOW(), 'system', NOW(), 'system'),
-       (10, 'Graphics Card', 2, false, NOW(), 'system', NOW(), 'system'),
-       (11, 'Power Supply', 2, false, NOW(), 'system', NOW(), 'system'),
-       (12, 'SSD', 2, false, NOW(), 'system', NOW(), 'system'),
-       (13, 'HDD', 2, false, NOW(), 'system', NOW(), 'system'),
-       (14, 'Cooling Fan', 2, false, NOW(), 'system', NOW(), 'system'),
-       (15, 'Optical Drive', 2, false, NOW(), 'system', NOW(), 'system'),
-       (16, 'CPU', 2, false, NOW(), 'system', NOW(), 'system'),
-       (17, 'Network Card', 2, false, NOW(), 'system', NOW(), 'system');
+INSERT INTO item_sub_type (id, type, naming_logic, item_type_id, is_deleted, created_on, created_by, updated_on, updated_by) VALUES
+       (1, 'Printer', '[1,2]', 1, false, NOW(), 'system', NOW(), 'system'),
+       (2, 'Oscilloscope', '[1,2]', 1, false, NOW(), 'system', NOW(), 'system'),
+       (3, 'Computer', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (4, 'Laptop', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (5, 'RAM', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (6, 'Monitor', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (7, 'Keyboard', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (8, 'Mouse', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (9, 'Motherboard', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (10, 'Graphics Card', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (11, 'Power Supply', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (12, 'SSD', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (13, 'HDD', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (14, 'Cooling Fan', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (15, 'Optical Drive', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (16, 'CPU', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
+       (17, 'Network Card', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system');
 
 INSERT INTO invoice_type (id, type, is_deleted, created_on, created_by, updated_on, updated_by) VALUES
     (1, 'Inventory', false, NOW(), 'system', NOW(), 'system'),
