@@ -25,5 +25,8 @@ public class SpecComponentType extends Type {
             inverseJoinColumns = @JoinColumn(name = "item_sub_type_id")  // Foreign key for the other entity
     )
     private List<ItemSubType> itemSubTypes = new ArrayList<>();
+
+    @Column(name = "naming_postfix")
+    private String namingPostfix;
 }
 

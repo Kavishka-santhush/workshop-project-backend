@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SpecComponentTypeResposeDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
@@ -26,7 +27,7 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
 
         // Convert to a list of TypeResponseDTO
         return SpecComponentTypes.stream()
-                .map(SpecComponentType -> new TypeResponseDTO(SpecComponentType.getId(), SpecComponentType.getTypeName()))
+                .map(SpecComponentType -> new SpecComponentTypeResposeDTO(SpecComponentType.getId(), SpecComponentType.getTypeName(), SpecComponentType.getNamingPostfix()))
                 .collect(Collectors.toList());
     }
 

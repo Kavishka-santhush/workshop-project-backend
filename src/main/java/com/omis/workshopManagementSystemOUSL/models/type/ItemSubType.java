@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.models.type;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.omis.workshopManagementSystemOUSL.utils.converters.JsonConverter;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,14 +30,9 @@ public class ItemSubType extends Type {
     )
     private List<SpecComponentType> specComponentTypes = new ArrayList<>();
 
-    @Lob // Use Lob for large JSON data
-    @Column(name = "naming_logic", columnDefinition = "json") // Specify column as JSON
-    private String namingLogic; // Store JSON as a String
+    @Column(name = "naming_logic", columnDefinition = "json")
+    @Convert(converter = JsonConverter.class)
+    private List<Integer> namingLogic;
 
-    public List<Number> getNamingLogic() throws JsonProcessingException {
-        ObjectMapper objectMapper = new ObjectMapper();
-        List<Number> namingLogicList = objectMapper.readValue(namingLogic, List.class);
-        return namingLogicList;
-    }
 }
 

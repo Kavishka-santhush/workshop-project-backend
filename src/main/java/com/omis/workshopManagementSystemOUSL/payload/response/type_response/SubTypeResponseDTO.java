@@ -14,10 +14,10 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SubTypeResponseDTO extends TypeResponseDTO{
-    @JsonProperty("naming_logic")
-    private List<Number> namingLogic;
+    @JsonProperty("namingLogic")
+    private List<Integer> namingLogic;
 
-    public SubTypeResponseDTO(Long id, String typeName, List<Number> namingLogic) {
+    public SubTypeResponseDTO(Long id, String typeName, List<Integer> namingLogic) {
         super(id, typeName);
         this.namingLogic = namingLogic;
     }

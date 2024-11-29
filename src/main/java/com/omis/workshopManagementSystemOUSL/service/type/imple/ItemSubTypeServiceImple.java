@@ -40,13 +40,7 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
         // Convert the list of ItemSubType to TypeResponseDTO
         return itemSubTypes.stream()
-                .map(subType -> {
-                    try {
-                        return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());
-                    } catch (JsonProcessingException e) {
-                        throw new RuntimeException(e);
-                    }
-                })
+                .map(subType -> {return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());})
                 .collect(Collectors.toList());
     }
 

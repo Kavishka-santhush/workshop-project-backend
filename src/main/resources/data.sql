@@ -74,28 +74,28 @@ INSERT INTO invoice_type (id, type, is_deleted, created_on, created_by, updated_
     (1, 'Inventory', false, NOW(), 'system', NOW(), 'system'),
     (2, 'Non-Inventory', false, NOW(), 'system', NOW(), 'system');
 
-INSERT INTO spec_component_type (id, type, is_deleted, created_on, created_by, updated_on, updated_by)
-VALUES (1, 'Brand', false, NOW(), 'system', NOW(), 'system'),
-       (2, 'Model', false, NOW(), 'system', NOW(), 'system'),
-       (3, 'CPU Gen', false, NOW(), 'system', NOW(), 'system'),
-       (4, 'CPU Type', false, NOW(), 'system', NOW(), 'system'),
-       (5, 'HDD Storage', false, NOW(), 'system', NOW(), 'system'),
-       (6, 'SSD Storage', false, NOW(), 'system', NOW(), 'system'),
-       (7, 'SSD Type', false, NOW(), 'system', NOW(), 'system'),
-       (8, 'RAM Type', false, NOW(), 'system', NOW(), 'system'),
-       (9, 'RAM Bus Speed', false, NOW(), 'system', NOW(), 'system'),
-       (10, 'RAM Size', false, NOW(), 'system', NOW(), 'system'),
-       (11, 'GPU Memory Size', false, NOW(), 'system', NOW(), 'system'),
-       (12, 'Operating System', false, NOW(), 'system', NOW(), 'system'),
-       (13, 'Screen Size', false, NOW(), 'system', NOW(), 'system'),
-       (14, 'Battery Capacity', false, NOW(), 'system', NOW(), 'system'),
-       (15, 'Power Supply Wattage', false, NOW(), 'system', NOW(), 'system'),
-       (16, 'Motherboard Chipset', false, NOW(), 'system', NOW(), 'system'),
-       (17, 'Network Card Type', false, NOW(), 'system', NOW(), 'system'),
-       (18, 'USB Ports', false, NOW(), 'system', NOW(), 'system'),
-       (19, 'Resolution', false, NOW(), 'system', NOW(), 'system'),
-       (20, 'Speed', false, NOW(), 'system', NOW(), 'system'),
-       (21, 'Color', false, NOW(), 'system', NOW(), 'system');
+INSERT INTO spec_component_type (id, type, naming_postfix, is_deleted, created_on, created_by, updated_on, updated_by)
+VALUES (1, 'Brand', null, false, NOW(), 'system', NOW(), 'system'),
+       (2, 'Model', null, false, NOW(), 'system', NOW(), 'system'),
+       (3, 'CPU Gen', null, false, NOW(), 'system', NOW(), 'system'),
+       (4, 'CPU Type', null, false, NOW(), 'system', NOW(), 'system'),
+       (5, 'HDD Storage', 'HDD', false, NOW(), 'system', NOW(), 'system'),
+       (6, 'SSD Storage', 'SDD', false, NOW(), 'system', NOW(), 'system'),
+       (7, 'SSD Type', null, false, NOW(), 'system', NOW(), 'system'),
+       (8, 'RAM Type', null, false, NOW(), 'system', NOW(), 'system'),
+       (9, 'RAM Bus Speed', null, false, NOW(), 'system', NOW(), 'system'),
+       (10, 'RAM Size', null, false, NOW(), 'system', NOW(), 'system'),
+       (11, 'GPU Memory Size', null, false, NOW(), 'system', NOW(), 'system'),
+       (12, 'Operating System', null, false, NOW(), 'system', NOW(), 'system'),
+       (13, 'Screen Size', null, false, NOW(), 'system', NOW(), 'system'),
+       (14, 'Battery Capacity', null, false, NOW(), 'system', NOW(), 'system'),
+       (15, 'Power Supply Wattage', null, false, NOW(), 'system', NOW(), 'system'),
+       (16, 'Motherboard Chipset', null, false, NOW(), 'system', NOW(), 'system'),
+       (17, 'Network Card Type', null, false, NOW(), 'system', NOW(), 'system'),
+       (18, 'USB Ports', null, false, NOW(), 'system', NOW(), 'system'),
+       (19, 'Resolution', null, false, NOW(), 'system', NOW(), 'system'),
+       (20, 'Speed', null, false, NOW(), 'system', NOW(), 'system'),
+       (21, 'Color', null, false, NOW(), 'system', NOW(), 'system');
 
 
 INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES
