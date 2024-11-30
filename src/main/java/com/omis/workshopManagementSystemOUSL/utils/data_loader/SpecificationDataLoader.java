@@ -1,10 +1,14 @@
 package com.omis.workshopManagementSystemOUSL.utils.data_loader;
 
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
+import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
+import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.service.supplier.imple.SupplierServiceImpl;
 import com.omis.workshopManagementSystemOUSL.service.type.imple.ItemSubTypeServiceImple;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +17,10 @@ public class SpecificationDataLoader implements CommandLineRunner {
 
     private final SpecificationRepository specificationRepository;
     private final ItemSubTypeServiceImple itemSubTypeServiceImple;
+
+
+    @Autowired
+    SupplierRepository supplierRepository;
 
 
     public SpecificationDataLoader(SpecificationRepository specificationRepository, ItemSubTypeServiceImple itemSubTypeServiceImple) {
@@ -30,6 +38,11 @@ public class SpecificationDataLoader implements CommandLineRunner {
             ItemSubType computer = itemSubTypeServiceImple.getTypeSubTypeByTypeName("Computer");
             ItemSubType laptop = itemSubTypeServiceImple.getTypeSubTypeByTypeName("Laptop");
 
+            Long supplierID = Long.valueOf(1);
+
+            Supplier supplier = new Supplier(supplierID, "ABC", "No 23 Nugegoda", "0771234567", "supplier@gmail.com");
+
+            supplierRepository.save(supplier);
 
             // Create sample specifications using existing ItemSubType
             Specification spec1 = new Specification(null, "Dell XPS 15 9530 13th Gen Core i7-13700H 32GB RAM RTX 4070", "13th Gen Core i7-13700H 32GB RAM RTX 4070", true, laptop);
