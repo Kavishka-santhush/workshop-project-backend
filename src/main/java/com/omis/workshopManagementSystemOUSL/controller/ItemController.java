@@ -29,10 +29,35 @@ public class ItemController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<ItemResponseDTO> saveItem(@RequestBody ItemRequestDTO itemRequestDTO) {
-
-        return itemService.saveItem(itemRequestDTO);
+    public ResponseEntity<ApiResponse<ItemResponseDTO>> saveItem(@RequestBody ItemRequestDTO itemRequestDTO) {
+        ItemResponseDTO itemResponseDTO = itemService.saveItem(itemRequestDTO);
+        ApiResponse<ItemResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Item Added successfully" , itemResponseDTO);
+        return new ResponseEntity<>(response, HttpStatus.OK);
 
     }
+
+    @GetMapping("/getItem/{id}")
+    public ResponseEntity<ApiResponse<ItemResponseDTO>> getItemByID(@PathVariable long id) {
+        ItemResponseDTO itemResponseDTO = itemService.getItemById(id);
+
+        if(itemResponseDTO == null) {
+            ApiResponse<ItemResponseDTO> response = new ApiResponse<>(HttpStatus.NOT_FOUND.value(), "Item does not exits", itemResponseDTO);
+            return  new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+        else {
+            ApiResponse<ItemResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Item fetched Successfully", itemResponseDTO);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        }
+
+    }
+
+    @GetMapping("/getAllItems")
+    public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> getAllItems() {
+
+        List<ItemResponseDTO> itemResponseDTOS = itemService.getAllItems();
+        ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Items fetched Successfully", itemResponseDTOS);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 }
 
