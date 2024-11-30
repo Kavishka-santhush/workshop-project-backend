@@ -9,8 +9,8 @@ import org.springframework.http.ResponseEntity;
 public interface InvoiceService  {
 
 
-//    ResponseEntity<InvoiceResponseDTO> getInvoiceById(Long id);
-    ResponseEntity<InvoiceResponseDTO> saveInvoice(InvoiceRequestDTO invoiceRequestDTO);
+    InvoiceResponseDTO getInvoiceById(Long id);
+    InvoiceResponseDTO saveInvoice(InvoiceRequestDTO invoiceRequestDTO);
 
 //    public ResponseEntity<Invoice> saveInvoice(Invoice invoice);
 //    ResponseEntity<InvoiceResponseDTO> updateInvoice(InvoiceRequestDTO invoiceRequestDTO);

@@ -1,7 +1,14 @@
 package com.omis.workshopManagementSystemOUSL.payload.response.invoice;
 
+import lombok.*;
+
 import java.util.Date;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 public class InvoiceResponseDTO {
 
 
