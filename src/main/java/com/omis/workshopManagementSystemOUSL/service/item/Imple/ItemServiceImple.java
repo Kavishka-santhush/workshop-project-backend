@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.service.item.Imple;
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.payload.request.item_creation_request.ItemRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
+import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.service.item.ItemService;
@@ -23,6 +24,8 @@ public class ItemServiceImple implements ItemService {
     private ItemRepository itemRepository;
     @Autowired
     private SpecificationRepository specificationRepository;
+    @Autowired
+    private InvoiceItemRepository invoiceItemRepository;
 
     @Override
     public List<Item> searchItemByIdSerialNo(String serialNo) {
@@ -33,6 +36,7 @@ public class ItemServiceImple implements ItemService {
     public ItemResponseDTO saveItem(ItemRequestDTO itemRequestDTO) {
         Item item = modelMapper.map(itemRequestDTO, Item.class);
         item.setSpecification(specificationRepository.getReferenceById(itemRequestDTO.getSpecificationId()));
+        item.setInvoiceItem(invoiceItemRepository.getReferenceById(itemRequestDTO.getInvoiceItemId()));
         itemRepository.save(item);
         return modelMapper.map(item, ItemResponseDTO.class);
     }

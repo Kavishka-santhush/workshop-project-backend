@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.models.item;
 
+import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -29,4 +30,11 @@ public class Item {
     @ManyToOne
     @JoinColumn(name = "specification_id")
     private Specification specification;
+
+    @NonNull
+    @ManyToOne
+    @JoinColumn(name = "invoice_item_id")
+    private InvoiceItem invoiceItem;
+
+
 }

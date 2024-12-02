@@ -14,6 +14,7 @@ public class ItemResponseDTO {
     private String itemName;
     private String serialNo;
     private Long specificationId;
+    private Long invoiceItemId;
 
 }
 
