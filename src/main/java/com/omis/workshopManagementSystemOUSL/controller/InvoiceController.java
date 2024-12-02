@@ -1,0 +1,52 @@
+package com.omis.workshopManagementSystemOUSL.controller;
+
+
+import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
+import com.omis.workshopManagementSystemOUSL.service.invoice.impl.InvoiceServiceImpl;
+import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(value = "/api/v1/invoice")
+@CrossOrigin
+public class InvoiceController {
+
+
+    @Autowired
+    InvoiceServiceImpl invoiceServiceImple;
+
+    @Autowired
+    ModelMapper modelMapper;
+
+    @GetMapping("/getInvoice/{id}")
+    public ResponseEntity<ApiResponse<InvoiceResponseDTO>> getInvoiceById(@PathVariable long id) {
+
+        InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.getInvoiceById(id);
+
+        if (invoiceResponseDTO != null) {
+            ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Invoice fetched Successfully", invoiceResponseDTO);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } else {
+            ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(HttpStatus.NOT_FOUND.value(), "Invoice does not exist", invoiceResponseDTO);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+    }
+
+    @PostMapping("/save")
+    public ResponseEntity<ApiResponse<InvoiceResponseDTO>> saveInvoice(@RequestBody InvoiceRequestDTO invoiceRequestDTO) {
+
+        InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.saveInvoice(invoiceRequestDTO);
+        ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Invoice Saved Successfully", invoiceResponseDTO);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+
+
+    }
+
+
+}

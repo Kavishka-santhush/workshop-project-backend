@@ -1,0 +1,73 @@
+package com.omis.workshopManagementSystemOUSL.service.invoice.impl;
+
+
+import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
+import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
+import com.omis.workshopManagementSystemOUSL.models.type.InvoiceType;
+import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
+import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
+import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.InvoiceTypeRepository;
+import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceService;
+import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+@Transactional
+public class InvoiceServiceImpl implements InvoiceService {
+
+    @Autowired
+    ModelMapper modelMapper;
+    @Autowired
+    SupplierRepository supplierRepository;
+    @Autowired
+    InvoiceTypeRepository invoiceTypeRepository;
+    @Autowired
+    private InvoiceRepository invoiceRepository;
+
+
+
+    @Override
+    public InvoiceResponseDTO saveInvoice(InvoiceRequestDTO invoiceRequestDTO) {
+        // Map InvoiceRequestDTO to Invoice using ModelMapper
+        Invoice invoice = modelMapper.map(invoiceRequestDTO, Invoice.class);
+
+        // Resolve and set the Supplier and InvoiceType entities
+        invoice.setSupplier(supplierRepository.findById(invoiceRequestDTO.getSupplierId())
+                .orElseThrow(() -> new RuntimeException("Supplier not found")));
+        invoice.setInvoiceType(invoiceTypeRepository.findById(invoiceRequestDTO.getInvoiceTypeId())
+                .orElseThrow(() -> new RuntimeException("Invoice Type not found")));
+
+        // Save the Invoice entity
+        Invoice savedInvoice = invoiceRepository.save(invoice);
+
+        // Map the saved Invoice entity to InvoiceResponseDTO
+        return modelMapper.map(savedInvoice, InvoiceResponseDTO.class);
+    }
+
+    @Override
+    public InvoiceResponseDTO getInvoiceById(Long id) {
+
+        Optional<Invoice> invoice = invoiceRepository.findById(id);
+
+        InvoiceResponseDTO invoiceResponseDTO = null;
+
+        if (invoice.isPresent()) {
+            invoiceResponseDTO = modelMapper.map(invoice, InvoiceResponseDTO.class);
+            return invoiceResponseDTO;
+        } else {
+            return null;
+        }
+    }
+
+
+
+
+
+
+}

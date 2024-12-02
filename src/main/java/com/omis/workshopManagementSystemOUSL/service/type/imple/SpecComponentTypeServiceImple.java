@@ -88,4 +88,11 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
                 .orElseThrow(() -> new ResourceNotFoundException("Spec component type type not found"));
         return specComponentType;
     }
+
+    @Override
+    public List<Long> getSpecComponentTypeIdsByItemSubTypeId(Long itemSubTypeId) {
+        return specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
+    }
+
+
 }
