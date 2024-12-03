@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "Spec")
+@RequestMapping(value = "/api/v1/Spec")
 @CrossOrigin
 public class SpecificationController {
 

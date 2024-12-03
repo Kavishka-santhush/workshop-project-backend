@@ -54,7 +54,7 @@ public class SpecificationServiceImpl implements SpecificationService {
 
         Specification specification = convertSpecificationRequestDTOToSpecification(specificationRequestDTO);
         Specification specificationObj = specificationRepository.save(specification);
-        SpecificationResponseDTO responseDTO = new SpecificationResponseDTO(specificationObj.getId(), specificationObj.getItemname(), specificationObj.getSpecification(), specificationObj.isIsserialnumberavailable(), specificationObj.getItemSubType().getId());
+        SpecificationResponseDTO responseDTO = new SpecificationResponseDTO(specificationObj.getId(), specificationObj.getItemName(), specificationObj.getSpecification(), specificationObj.isSerialNumberAvailable(), specificationObj.getItemSubType().getId());
         return ResponseEntity.ok(responseDTO);
 
     }
@@ -96,10 +96,10 @@ public class SpecificationServiceImpl implements SpecificationService {
     private SpecificationResponseDTO convertSpecificationToSpecificationResponseDTO(Specification specification) {
         SpecificationResponseDTO specificationResponseDTO = new SpecificationResponseDTO();
         specificationResponseDTO.setId(specification.getId());
-        specificationResponseDTO.setItemname(specification.getItemname());
+        specificationResponseDTO.setItemName(specification.getItemName());
         specificationResponseDTO.setSpecification(specification.getSpecification());
-        specificationResponseDTO.setIsserialnumberavailable(specification.isIsserialnumberavailable());
-        specificationResponseDTO.setItemsubtypeid(specification.getItemSubType().getId());
+        specificationResponseDTO.setSerialNumberAvailable(specification.isSerialNumberAvailable());
+        specificationResponseDTO.setItemSubTypeId(specification.getItemSubType().getId());
 
         return specificationResponseDTO;
     }
@@ -107,14 +107,14 @@ public class SpecificationServiceImpl implements SpecificationService {
 
     private Specification convertSpecificationRequestDTOToSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
-        Long itemSubTypeId = specificationRequestDTO.getItemsubtypeid();
+        Long itemSubTypeId = specificationRequestDTO.getItemSubTypeId();
         ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);
 
         Specification specification = new Specification();
         specification.setId(specificationRequestDTO.getId());
-        specification.setItemname(specificationRequestDTO.getItemname());
+        specification.setItemName(specificationRequestDTO.getItemName());
         specification.setSpecification(specificationRequestDTO.getSpecification());
-        specification.setIsserialnumberavailable(specificationRequestDTO.isIsserialnumberavailable());
+        specification.setSerialNumberAvailable(specificationRequestDTO.isSerialNumberAvailable());
         specification.setItemSubType(itemSubType);
 
         return specification;

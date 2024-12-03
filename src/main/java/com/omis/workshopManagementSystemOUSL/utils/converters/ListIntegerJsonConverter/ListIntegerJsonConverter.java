@@ -1,4 +1,4 @@
-package com.omis.workshopManagementSystemOUSL.utils.converters;
+package com.omis.workshopManagementSystemOUSL.utils.converters.ListIntegerJsonConverter;
 
 import jakarta.persistence.AttributeConverter;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -8,7 +8,7 @@ import jakarta.persistence.Converter;
 import java.util.List;
 
 @Converter
-public class JsonConverter implements AttributeConverter<List<Integer>, String> {
+public class ListIntegerJsonConverter implements AttributeConverter<List<Integer>, String> {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
@@ -29,4 +29,6 @@ public class JsonConverter implements AttributeConverter<List<Integer>, String> 
         }
     }
 }
+
+
 
