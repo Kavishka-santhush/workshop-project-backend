@@ -88,8 +88,8 @@ public class JobMapper {
 
         //retrieve and set latest status of the job
 
-        JobStatus jobStatus = jobStatusRepository.findTopByJobIdJobIdOrderByDateDesc(job.getJobId());
-        dto.setStatus(jobStatus.getStatus());
+//        JobStatus jobStatus = jobStatusRepository.findTopByJobIdJobIdOrderByDateDesc(job.getJobId());
+        dto.setStatus(job.getCurrentStatus());
 
         if (job.getItem() != null) {
             dto.setItemSerialNo(job.getItem().getSerialNo() != null ? job.getItem().getSerialNo() : "--");
