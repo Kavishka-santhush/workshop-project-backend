@@ -10,14 +10,14 @@ import java.util.List;
 public interface SpecificationService {
 
 
-    ResponseEntity<SpecificationResponseDTO> getSpecificationById(Long id);
+    SpecificationResponseDTO getSpecificationById(Long id);
 
-    public ResponseEntity<SpecificationResponseDTO> saveSpecification(SpecificationRequestDTO specificationRequestDTO);
+    SpecificationResponseDTO saveSpecification(SpecificationRequestDTO specificationRequestDTO);
 
-    ResponseEntity<SpecificationResponseDTO> updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO);
+    SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO);
 
     boolean deleteSpecification(Long id);
 
 
-    public ResponseEntity<List<SpecificationResponseDTO>> getAllSpecification();
+    public List<SpecificationResponseDTO> getAllSpecification();
 }

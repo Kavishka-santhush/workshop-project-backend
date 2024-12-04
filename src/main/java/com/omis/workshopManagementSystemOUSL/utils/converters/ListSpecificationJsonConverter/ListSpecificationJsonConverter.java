@@ -15,41 +15,27 @@ public class ListSpecificationJsonConverter implements AttributeConverter<List<S
     @Override
     public String convertToDatabaseColumn(List<SpecificationEntry> attribute) {
         if (attribute == null || attribute.isEmpty()) {
-            return "[]";
+            return "[]"; // Return empty JSON array if attribute is null or empty
         }
-        // Convert List<SpecificationEntry> to custom JSON string format
-        List<String> formattedEntries = new ArrayList<>();
-        for (SpecificationEntry entry : attribute) {
-            formattedEntries.add(entry.toString());
+        try {
+            // Use ObjectMapper to convert list to JSON string
+            return objectMapper.writeValueAsString(attribute);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to serialize attribute to JSON", e);
         }
-        return "[" + String.join(", ", formattedEntries) + "]";
     }
+
 
     @Override
     public List<SpecificationEntry> convertToEntityAttribute(String dbData) {
         if (dbData == null || dbData.isEmpty() || dbData.equals("[]")) {
             return new ArrayList<>();
         }
-
         try {
-            // Try to parse as structured JSON (e.g., [{"key":1,"value":1}, ...])
-            if (dbData.startsWith("[{")) {
-                return objectMapper.readValue(dbData, new TypeReference<List<SpecificationEntry>>() {});
-            }
-
-            // Handle custom format [1:1, 2:1]
-            dbData = dbData.replace("[", "").replace("]", ""); // Remove brackets
-            String[] pairs = dbData.split(",\\s*");
-            List<SpecificationEntry> result = new ArrayList<>();
-            for (String pair : pairs) {
-                String[] keyValue = pair.split(":");
-                int key = Integer.parseInt(keyValue[0]);
-                int value = Integer.parseInt(keyValue[1]);
-                result.add(new SpecificationEntry(key, value));
-            }
-            return result;
+            return objectMapper.readValue(dbData, new TypeReference<List<SpecificationEntry>>() {});
         } catch (Exception e) {
             throw new RuntimeException("Failed to parse JSON: " + dbData, e);
         }
     }
+
 }
