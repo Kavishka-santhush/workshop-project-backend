@@ -85,7 +85,7 @@ public class SubCategoryTypeServiceImple implements SubCategoryTypeService {
         String normalizedCategoryName = categoryName.toLowerCase();
 
         // Check if a type with the same name already exists
-        subCategoryTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName)
+        subCategoryTypeRepository.findByTypeNameIgnoreCaseAndSpecComponentTypeId(normalizedCategoryName, specComponentTypeId)
                 .ifPresent(existingCategory -> {
                     throw new IllegalArgumentException("Sub category type already exists with name: " + normalizedCategoryName);
                 });

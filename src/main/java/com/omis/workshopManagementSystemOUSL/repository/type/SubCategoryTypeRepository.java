@@ -10,5 +10,6 @@ import java.util.Optional;
 public interface SubCategoryTypeRepository extends TypeRepository<SubCategoryType>{
     List<SubCategoryType> findBySpecComponentTypeAndIsDeletedFalse(SpecComponentType specComponentType);
     Optional<Object> findByTypeNameIgnoreCase(String normalizedNewCategoryName);
+    Optional<Object> findByTypeNameIgnoreCaseAndSpecComponentTypeId(String typeName, Long specComponentTypeId);
     List<SubCategoryType> findBySpecComponentTypeIdAndTypeNameIgnoreCaseContaining(Long specComponentTypeId, String userInput, Pageable pageable);
 }

@@ -1,0 +1,101 @@
+package com.omis.workshopManagementSystemOUSL.service.invoice.impl;
+
+import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
+import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
+import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceItemRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceItemResponseDTO;
+import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepository;
+import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
+import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
+import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceItemService;
+import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+
+@Service
+@Transactional
+public class InvoiceItemServiceImpl implements InvoiceItemService {
+
+
+    @Autowired
+    ModelMapper modelMapper;
+
+    @Autowired
+    InvoiceItemRepository invoiceItemRepository;
+
+    @Autowired
+    private InvoiceRepository invoiceRepository;
+
+    @Autowired
+    private SpecificationRepository specificationRepository;
+
+    private Invoice invoice;
+
+
+    @Override
+    public InvoiceItemResponseDTO saveInvoiceItem(InvoiceItemRequestDTO invoiceItemRequestDTO) {
+
+        invoice = invoiceRepository.findById(invoiceItemRequestDTO.getInvoiceId()).orElseThrow(() -> new ResourceNotFoundException("Invoice not found with id: " + invoiceItemRequestDTO.getInvoiceId()));
+
+        InvoiceItem invoiceItem = modelMapper.map(invoiceItemRequestDTO, InvoiceItem.class);
+        invoiceItem.setInvoice(invoice);
+        invoiceItem.setSpecification(specificationRepository.getReferenceById(invoiceItemRequestDTO.getSpecificationId()));
+        invoiceItemRepository.save(invoiceItem);
+        return modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
+
+//        InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
+//        return invoiceItemResponseDTO;
+
+
+    }
+
+
+    public List<InvoiceItemResponseDTO> saveInvoiceItems(List<InvoiceItemRequestDTO> invoiceItemRequestDTOList) {
+
+        // Fetch the invoice based on the provided ID in the first request DTO
+        invoice = invoiceRepository.findById(invoiceItemRequestDTOList.get(0).getInvoiceId()).orElseThrow(() -> new ResourceNotFoundException("Invoice not found with id: " + invoiceItemRequestDTOList.get(0).getInvoiceId()));
+
+        // Iterate through the list of invoice item request DTOs
+        List<InvoiceItem> invoiceItems = invoiceItemRequestDTOList.stream().map(invoiceItemRequestDTO -> {
+            InvoiceItem invoiceItem = modelMapper.map(invoiceItemRequestDTO, InvoiceItem.class);
+            invoiceItem.setInvoice(invoice); // Set the invoice for each item
+            invoiceItem.setSpecification(specificationRepository.getReferenceById(invoiceItemRequestDTO.getSpecificationId()));
+            return invoiceItem;
+        }).collect(Collectors.toList());
+
+        // Save the list of invoice items
+        invoiceItemRepository.saveAll(invoiceItems);
+
+        // Convert the saved invoice items into response DTOs
+        List<InvoiceItemResponseDTO> invoiceItemResponseDTOs = invoiceItems.stream().map(invoiceItem -> modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class)).collect(Collectors.toList());
+
+        return invoiceItemResponseDTOs;
+    }
+
+//DTO
+//    private Long id;
+//    private Long invoiceId;
+//    private String itemDescription;
+//    private int quantity;
+//    private double unitPrice;
+//    private int warrentyPeriod;
+
+
+}
+
+
+//ENTITY
+//    private Long id; // Composite key (invoiceId + invoiceItemId)
+//    private Invoice invoice;
+//    private String itemDescription;
+//    private int quantity;
+//    private double unitPrice;
+//    private int months;
+
+

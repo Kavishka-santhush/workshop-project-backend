@@ -31,6 +31,33 @@ public class UserController {
         List<User> users = userService.searchUserByUserNameAndRoleId(username, roleId);
         ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
         return new ResponseEntity<>(response, HttpStatus.OK);
-
     }
+
+    @GetMapping("/getPhoneNo")
+    public ResponseEntity<ApiResponse<String>> getUserPhoneNo() {
+        String phoneNo = userService.getUserPhoneNumber();
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "phone No fetched successfully", phoneNo);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @PutMapping("/updatePhoneNo")
+    public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam String phoneNo) {
+
+
+        int m = userService.updateUserPhoneNumber(phoneNo);
+
+        String message = "";
+
+        if (m == 1) {
+            message = "Phone number updated successfully";
+        } else if (m == 0) {
+            message = "Error updating phone number";
+        }
+
+
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
 }
