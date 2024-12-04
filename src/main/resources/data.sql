@@ -120,14 +120,3 @@ INSERT INTO specification (item_name, is_serial_number_available, item_sub_type_
 VALUES
     ('Dell XPS 15 9530 13th Gen Core i7-13700H 32GB RAM RTX 4070', true, 3, '[{"key":1,"value":1},{"key":2,"value":1}]', false, NOW(), 'system', NOW(), 'system'),
     ('MacBook Pro 16 (2023) Apple M2 Max 32GB RAM 38-core GPU', false, 3, '[{"key":1,"value":1},{"key":2,"value":1}]',false, NOW(), 'system', NOW(), 'system');
-
--- INSERT INTO specification (specification_id, item_name, is_serial_number_available, item_sub_type_id, is_deleted, created_on, created_by, updated_on, updated_by)
--- VALUES
---     (1, 'Dell XPS 15 9530 13th Gen Core i7-13700H 32GB RAM RTX 4070', true, 3, false, NOW(), 'system', NOW(), 'system'),
---     (2, 'MacBook Pro 16 (2023) Apple M2 Max 32GB RAM 38-core GPU', false, 3, false, NOW(), 'system', NOW(), 'system');
---
--- -- Assuming the specification_id is 1
--- INSERT INTO specification_entry (specification_id, spec_component_type_id, sub_category_type_id)
--- VALUES
---     (1, 1, 1), -- First entry: SpecComponentType ID = 101, SubCategoryType ID = 201
---     (1, 2, 1); -- Second entry: SpecComponentType ID = 102, SubCategoryType ID = 202
