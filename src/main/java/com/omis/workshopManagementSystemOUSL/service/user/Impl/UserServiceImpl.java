@@ -37,18 +37,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public String getUserPhoneNumber() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        return userRepository.findPhoneNoByUserId(userDetails.getId());
+    public String getUserPhoneNumberByUserId(Long userId) {
+        return userRepository.findPhoneNoByUserId(userId);
     }
 
     @Override
-    public int updateUserPhoneNumber(String phoneNumber) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+    public int updateUserPhoneNumber(String phoneNumber,Long UserId) {
         try {
-            userRepository.updatePhoneNoByUserId(phoneNumber, userDetails.getId());
+            userRepository.updatePhoneNoByUserId(phoneNumber, UserId);
             return 1;
         } catch (Exception e) {
             throw new RuntimeException("Failed to update phone number.", e);

@@ -1,7 +1,3 @@
--- Insert dummy data into the items table
-INSERT INTO items (item_name, serial_no)
-VALUES ('Laptop', 'SN12345'),
-       ('Printer', 'SN67890');
 
 
 

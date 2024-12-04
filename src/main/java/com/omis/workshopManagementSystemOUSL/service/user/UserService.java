@@ -12,7 +12,7 @@ public interface UserService {
 
     List<User> searchUserByUserNameAndRoleId(String userName, int roleId);
 
-    String getUserPhoneNumber();
+    String getUserPhoneNumberByUserId(Long userId);
 
-    int updateUserPhoneNumber(String phoneNumber);
+    int updateUserPhoneNumber(String phoneNumber,Long userId);
 }

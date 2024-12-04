@@ -1,6 +1,5 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
-import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
@@ -34,17 +33,17 @@ public class UserController {
     }
 
     @GetMapping("/getPhoneNo")
-    public ResponseEntity<ApiResponse<String>> getUserPhoneNo() {
-        String phoneNo = userService.getUserPhoneNumber();
+    public ResponseEntity<ApiResponse<String>> getUserPhoneNo(@RequestParam Long userId) {
+        String phoneNo = userService.getUserPhoneNumberByUserId(userId);
         ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "phone No fetched successfully", phoneNo);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @PutMapping("/updatePhoneNo")
-    public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam String phoneNo) {
+    public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam Long userId,@RequestParam String phoneNo) {
 
 
-        int m = userService.updateUserPhoneNumber(phoneNo);
+        int m = userService.updateUserPhoneNumber(phoneNo,userId);
 
         String message = "";
 
