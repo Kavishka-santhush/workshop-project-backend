@@ -24,4 +24,6 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     List<Job> findByCurrentStatusIn(@Param("statuses") List<String> statuses);
 
 
+
+
 }
