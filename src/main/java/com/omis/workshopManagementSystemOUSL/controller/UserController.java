@@ -18,7 +18,7 @@ public class UserController {
     @Autowired
     UserService userService;
 
-    @GetMapping("/search")
+    @PostMapping("/search")
     public ResponseEntity<ApiResponse<List<User>>> searchUserByName(@RequestParam String name) {
         List<User> users = userService.findByFullNameContainingIgnoreCase(name);
         ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
