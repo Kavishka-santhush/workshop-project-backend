@@ -1,5 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.utils.converters.ListSpecificationJsonConverter;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
 import com.omis.workshopManagementSystemOUSL.models.type.SubCategoryType;
 import jakarta.persistence.*;

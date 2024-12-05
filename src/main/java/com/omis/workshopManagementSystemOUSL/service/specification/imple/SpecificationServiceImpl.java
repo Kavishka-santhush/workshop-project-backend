@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.service.specification.imple;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
+import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
 import com.omis.workshopManagementSystemOUSL.models.type.SubCategoryType;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
@@ -11,6 +12,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.specification_resp
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SubCategoryTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.specification.SpecificationService;
@@ -43,6 +45,8 @@ public class SpecificationServiceImpl implements SpecificationService {
     SubCategoryTypeRepository subCategoryTypeRepository;
     @Autowired
     ModelMapper modelMapper;
+    @Autowired
+    private ItemTypeRepository itemTypeRepository;
 
     @Override
     public SpecificationResponseDTO getSpecificationById(Long id) {
@@ -59,8 +63,8 @@ public class SpecificationServiceImpl implements SpecificationService {
 
         Specification specification = convertSpecificationRequestDTOToSpecification(specificationRequestDTO);
         Specification specificationObj = specificationRepository.save(specification);
-//        SpecificationResponseDTO responseDTO = new SpecificationResponseDTO(specificationObj.getId(), specificationObj.getItemName(), specificationObj.getSpecification(), specificationObj.isSerialNumberAvailable(), specificationObj.getItemSubType().getId());
-        return null;
+        SpecificationResponseDTO responseDTO = convertSpecificationToSpecificationResponseDTO(specificationObj);
+        return responseDTO;
 
     }
 
@@ -103,6 +107,8 @@ public class SpecificationServiceImpl implements SpecificationService {
         dto.setId(specification.getId());
         dto.setItemName(specification.getItemName());
         dto.setSerialNumberAvailable(specification.isSerialNumberAvailable());
+        dto.setItemSubType(new TypeResponseDTO(specification.getItemSubType().getId(), specification.getItemSubType().getTypeName()));
+        dto.setItemType(new TypeResponseDTO(specification.getItemSubType().getItemType().getId(), specification.getItemSubType().getItemType().getTypeName()));
 
         // Process the specification list
         List<SpecificationEntryDTO> specificationEntries = specification.getSpecification().stream()
@@ -111,13 +117,18 @@ public class SpecificationServiceImpl implements SpecificationService {
                     SpecComponentType specComponentType = specComponentTypeRepository.findById(entry.getKey())
                             .orElseThrow(() -> new RuntimeException("SpecComponentType not found for key: " + entry.getKey()));
 
-                    SubCategoryType subCategoryType = subCategoryTypeRepository.findById(entry.getValue())
-                            .orElseThrow(() -> new RuntimeException("SubCategoryType not found for value: " + entry.getValue()));
-
                     // Map to DTO
                     SpecificationEntryDTO entryDTO = new SpecificationEntryDTO();
+
+                    if (entry.getValue() != null) {
+                        SubCategoryType subCategoryType = subCategoryTypeRepository.findById(entry.getValue())
+                            .orElseThrow(() -> new RuntimeException("SubCategoryType not found for value: " + entry.getValue()));
+                        entryDTO.setSubCategoryType(new TypeResponseDTO(subCategoryType.getId(), subCategoryType.getTypeName()));
+                    } else {
+                        entryDTO.setSubCategoryType(new TypeResponseDTO(null, null));
+                    }
+
                     entryDTO.setSpecComponentType(new TypeResponseDTO(specComponentType.getId(), specComponentType.getTypeName()));
-                    entryDTO.setSubCategoryType(new TypeResponseDTO(subCategoryType.getId(), subCategoryType.getTypeName()));
 
                     return entryDTO;
                 })
