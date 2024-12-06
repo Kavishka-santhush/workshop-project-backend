@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.models.invoice;
 
+import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
 import com.omis.workshopManagementSystemOUSL.models.type.InvoiceType;
@@ -10,31 +11,35 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-public class Invoice {
+public class Invoice extends AuditorEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long invoiceId;
 
-    @Column(name = "invoiceDate")
-    private Date invoiceDate;
+    @Column(name = "invoice_number")
+    private String invoiceNumber;
 
-    @Column(name = "PurchaseOrderNo", unique = true) // Ensure serial number is unique
+    @Column(name = "invoice_date")
+    private LocalDate invoiceDate;
+
+    @Column(name = "purchase_order_no")
     private String purchaseOrderNo;
 
     @NonNull
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 
     @NonNull
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "invoice_type")
     private InvoiceType invoiceType;
 

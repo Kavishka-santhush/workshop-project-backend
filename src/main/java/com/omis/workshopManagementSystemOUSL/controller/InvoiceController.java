@@ -4,12 +4,14 @@ package com.omis.workshopManagementSystemOUSL.controller;
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.invoice.impl.InvoiceServiceImpl;
-import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
+import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/v1/invoice")
@@ -23,16 +25,25 @@ public class InvoiceController {
     @Autowired
     ModelMapper modelMapper;
 
+    @GetMapping("/get_all")
+    public ResponseEntity<?> getAllInvoiceData() {
+        List<InvoiceResponseDTO> invoiceData = invoiceServiceImple.getAllInvoiceData();
+        ApiResponse<List<InvoiceResponseDTO>> response = new ApiResponse<>(
+                invoiceData, ""
+        );
+        return ResponseEntity.ok().body(response);
+    }
+
     @GetMapping("/getInvoice/{id}")
     public ResponseEntity<ApiResponse<InvoiceResponseDTO>> getInvoiceById(@PathVariable long id) {
 
         InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.getInvoiceById(id);
 
         if (invoiceResponseDTO != null) {
-            ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Invoice fetched Successfully", invoiceResponseDTO);
+            ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(invoiceResponseDTO, "Invoice fetched Successfully");
             return new ResponseEntity<>(response, HttpStatus.OK);
         } else {
-            ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(HttpStatus.NOT_FOUND.value(), "Invoice does not exist", invoiceResponseDTO);
+            ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(invoiceResponseDTO, "Invoice does not exist");
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
@@ -40,12 +51,9 @@ public class InvoiceController {
 
     @PostMapping("/save")
     public ResponseEntity<ApiResponse<InvoiceResponseDTO>> saveInvoice(@RequestBody InvoiceRequestDTO invoiceRequestDTO) {
-
         InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.saveInvoice(invoiceRequestDTO);
-        ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Invoice Saved Successfully", invoiceResponseDTO);
+        ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(invoiceResponseDTO, "Order Saved Successfully");
         return new ResponseEntity<>(response, HttpStatus.OK);
-
-
     }
 
 

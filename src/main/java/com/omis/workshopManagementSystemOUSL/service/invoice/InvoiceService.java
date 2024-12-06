@@ -6,11 +6,14 @@ import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequ
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
 import org.springframework.http.ResponseEntity;
 
+import java.util.List;
+
 public interface InvoiceService  {
 
 
     InvoiceResponseDTO getInvoiceById(Long id);
     InvoiceResponseDTO saveInvoice(InvoiceRequestDTO invoiceRequestDTO);
+    List<InvoiceResponseDTO> getAllInvoiceData();
 
 //    public ResponseEntity<Invoice> saveInvoice(Invoice invoice);
 //    ResponseEntity<InvoiceResponseDTO> updateInvoice(InvoiceRequestDTO invoiceRequestDTO);

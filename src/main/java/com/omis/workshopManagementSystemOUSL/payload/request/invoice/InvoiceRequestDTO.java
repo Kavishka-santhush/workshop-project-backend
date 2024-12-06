@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.payload.request.invoice;
 
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Data
@@ -11,9 +12,9 @@ import java.util.Date;
 @Setter
 public class InvoiceRequestDTO {
 
-
     private Long invoiceId;
-    private String invoiceDate;
+    private String invoiceNumber;
+    private LocalDate invoiceDate;
     private String purchaseOrderNo;
     private Long supplierId;
     private Long invoiceTypeId;

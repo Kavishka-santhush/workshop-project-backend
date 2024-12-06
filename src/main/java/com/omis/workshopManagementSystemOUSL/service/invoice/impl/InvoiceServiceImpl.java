@@ -6,6 +6,7 @@ import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
 import com.omis.workshopManagementSystemOUSL.models.type.InvoiceType;
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
 import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.InvoiceTypeRepository;
@@ -15,7 +16,9 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -65,9 +68,15 @@ public class InvoiceServiceImpl implements InvoiceService {
         }
     }
 
+    @Override
+    public List<InvoiceResponseDTO> getAllInvoiceData() {
+        // Fetch all invoices where isDeleted is false
+        List<Invoice> invoices = invoiceRepository.findByIsDeletedFalse();
 
-
-
-
+        // Convert to a list of InvoiceResponseDTO using ModelMapper
+        return invoices.stream()
+                .map(invoice -> modelMapper.map(invoice, InvoiceResponseDTO.class))
+                .collect(Collectors.toList());
+    }
 
 }
