@@ -120,3 +120,11 @@ INSERT INTO specification (item_name, is_serial_number_available, item_sub_type_
 VALUES
     ('Dell XPS 15 9530 13th Gen Core i7-13700H 32GB RAM RTX 4070', true, 3, '[{"key":1,"value":1},{"key":2,"value":1}]', false, NOW(), 'system', NOW(), 'system'),
     ('MacBook Pro 16 (2023) Apple M2 Max 32GB RAM 38-core GPU', false, 3, '[{"key":1,"value":1},{"key":2,"value":1}]',false, NOW(), 'system', NOW(), 'system');
+
+INSERT INTO supplier (supplier_name, supplier_address, contact_number, email_address, is_deleted, created_on, created_by, updated_on, updated_by)
+VALUES
+    ('Tech Supplies Co.', '123 Technology Drive, Silicon Valley, CA', '123-456-7890', 'info@techsupplies.com', false, NOW(), 'system', NOW(), 'system'),
+    ('Hardware Hub', '456 Industrial Way, Austin, TX', '987-654-3210', 'contact@hardwarehub.com', false, NOW(), 'system', NOW(), 'system'),
+    ('Office Essentials Inc.', '789 Business Blvd, New York, NY', '555-123-4567', 'sales@officeessentials.com', false, NOW(), 'system', NOW(), 'system'),
+    ('Global Distributors', '1010 Global Rd, Miami, FL', '800-987-6543', 'support@globaldistributors.com', false, NOW(), 'system', NOW(), 'system'),
+    ('Fast Track Supplies', '202 Quick Lane, Seattle, WA', '999-888-7776', 'service@fasttracksupplies.com', false, NOW(), 'system', NOW(), 'system');

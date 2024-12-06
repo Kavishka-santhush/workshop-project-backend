@@ -36,6 +36,14 @@ public class SupplierController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/supplier/find")
+    public ResponseEntity<?> searchSupplierByName(@RequestParam String user_input) {
+        ApiResponse<List<SupplierResponseDTO>> response = new ApiResponse<>(
+                supplierService.findSupplier(user_input), ""
+        );
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/supplier/{id}")
     public ResponseEntity<?> getSupplierById(@PathVariable Long id) {
         ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
