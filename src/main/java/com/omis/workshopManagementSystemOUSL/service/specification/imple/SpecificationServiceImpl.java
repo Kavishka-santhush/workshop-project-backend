@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.service.specification.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 
+import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
@@ -9,6 +10,7 @@ import com.omis.workshopManagementSystemOUSL.models.type.SubCategoryType;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationEntryDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
@@ -21,6 +23,8 @@ import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.R
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -96,6 +100,20 @@ public class SpecificationServiceImpl implements SpecificationService {
         return specificationDTOs;
     }
 
+    @Override
+    public List<SpecificationResponseDTO> findSpecification(String userInput, Long itemSubTypeId) {
+        // Define pagination: page 0 with max 5 results
+        Pageable pageable = PageRequest.of(0, 5);
+
+        // Fetch specifications matching the user input with pagination
+        List<Specification> specifications = specificationRepository.findByItemNameIgnoreCaseContainingAndIsDeletedFalseAndItemSubTypeId(userInput, itemSubTypeId, pageable);
+
+        // Map the Specification entities to SpecificationResponseDTOs
+        return specifications.stream()
+                .map(this::convertSpecificationToSpecificationResponseDTO)
+                .collect(Collectors.toList());
+    }
+
 
     private SpecificationResponseDTO convertSpecificationToSpecificationResponseDTO(Specification specification) {
         SpecificationResponseDTO dto = new SpecificationResponseDTO();
@@ -132,7 +150,6 @@ public class SpecificationServiceImpl implements SpecificationService {
         dto.setSpecification(specificationEntries);
         return dto;
     }
-
 
 
     private Specification convertSpecificationRequestDTOToSpecification(SpecificationRequestDTO specificationRequestDTO) {

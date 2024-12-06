@@ -5,6 +5,7 @@ import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.specification.imple.SpecificationServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,5 +69,13 @@ public class SpecificationController {
                 null, "Specification Deleted Successfully"
         );
         return ResponseEntity.ok().body(response);
+    }
+
+    @PostMapping("/find")
+    public ResponseEntity<?> searchSpecificationByName(@RequestParam String user_input, @RequestParam Long item_sub_type_id) {
+        ApiResponse<List<SpecificationResponseDTO>> response = new ApiResponse<>(
+                specificationServiceImpl.findSpecification(user_input, item_sub_type_id), ""
+        );
+        return ResponseEntity.ok(response);
     }
 }
