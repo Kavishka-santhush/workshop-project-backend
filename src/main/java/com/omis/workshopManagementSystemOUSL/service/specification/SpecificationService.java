@@ -16,7 +16,7 @@ public interface SpecificationService {
 
     SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO);
 
-    boolean deleteSpecification(Long id);
+    void deleteSpecification(Long id);
 
 
     public List<SpecificationResponseDTO> getAllSpecification();

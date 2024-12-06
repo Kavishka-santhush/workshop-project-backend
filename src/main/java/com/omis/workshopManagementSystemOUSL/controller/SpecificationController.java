@@ -62,14 +62,11 @@ public class SpecificationController {
 
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteSpecification(@PathVariable Long id) {
-        boolean isDeleted = specificationServiceImpl.deleteSpecification(id);
-
-        if (isDeleted) {
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-
+    public ResponseEntity<?> deleteSpecification(@PathVariable Long id) {
+        specificationServiceImpl.deleteSpecification(id);
+        ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
+                null, "Specification Deleted Successfully"
+        );
+        return ResponseEntity.ok().body(response);
     }
 }

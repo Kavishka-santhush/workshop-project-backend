@@ -72,7 +72,7 @@ public class SpecificationServiceImpl implements SpecificationService {
     @Override
     public SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO) {
 
-        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new RuntimeException("Specification not found"));
+        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
         modelMapper.map(specificationRequestDTO, specification);
         specification = specificationRepository.save(specification);
         return modelMapper.map(specification, SpecificationResponseDTO.class);
@@ -81,19 +81,15 @@ public class SpecificationServiceImpl implements SpecificationService {
 
 
     @Override
-    public boolean deleteSpecification(Long id) {
-
-        if (specificationRepository.existsById(id)) {
-            specificationRepository.deleteById(id);
-            return true;
-        }
-        return false;
+    public void deleteSpecification(Long id) {
+        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
+        specification.setIsDeleted(true);
     }
 
 
     public List<SpecificationResponseDTO> getAllSpecification() {
 
-        List<Specification> specifications = specificationRepository.findAll();
+        List<Specification> specifications = specificationRepository.findByIsDeletedFalse();
         List<SpecificationResponseDTO> specificationDTOs = specifications.stream().map(this::convertSpecificationToSpecificationResponseDTO).collect(Collectors.toList());
 
         // Return the mapped DTOs
