@@ -39,6 +39,13 @@ public class UserController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/getExtensionNo")
+    public ResponseEntity<ApiResponse<String>> getUserExtensionNo(@RequestParam Long userId) {
+        String extensionNo = userService.getUserExtensionNumberByUserId(userId);
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "Extension No fetched successfully", extensionNo);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
     @PutMapping("/updatePhoneNo")
     public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam Long userId,@RequestParam String phoneNo) {
 

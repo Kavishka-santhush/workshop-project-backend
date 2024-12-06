@@ -36,6 +36,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query("SELECT u.phoneNo FROM User u WHERE u.userId = :userId")
     String findPhoneNoByUserId(@Param("userId") Long userId);
 
+    //get extension number of the user
+    @Query("SELECT u.extensionNo FROM User u WHERE u.userId = :userId")
+    String findExtensionNoByUserId(@Param("userId") Long userId);
+
     //update phone number of the user
     @Modifying
     @Query("UPDATE User u SET u.phoneNo = :phoneNo WHERE u.userId = :userId")

@@ -42,6 +42,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public String getUserExtensionNumberByUserId(Long userId) {
+        return userRepository.findExtensionNoByUserId(userId);
+    }
+
+    @Override
     public int updateUserPhoneNumber(String phoneNumber,Long UserId) {
         try {
             userRepository.updatePhoneNoByUserId(phoneNumber, UserId);

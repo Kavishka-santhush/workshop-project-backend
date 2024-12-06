@@ -50,7 +50,7 @@ public class User {
     private String phoneNo;
 
     @Column(name = "extension_number")
-    private String extensionNumber;
+    private String extensionNo;
 
     @Column(name = "full_name")
     private String fullName;
