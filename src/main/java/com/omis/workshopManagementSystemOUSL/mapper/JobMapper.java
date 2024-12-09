@@ -62,6 +62,8 @@ public class JobMapper {
         //for newly created job : current status is Pending
         job.setCurrentStatus("Pending");
 
+        //add other accessories
+        job.setAccessories(dto.getOtherAccessories());
 
         return job;
     }
