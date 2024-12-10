@@ -1,12 +1,16 @@
 package com.omis.workshopManagementSystemOUSL.service.supplier.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
+import com.omis.workshopManagementSystemOUSL.models.type.SubCategoryType;
 import com.omis.workshopManagementSystemOUSL.payload.request.supplier_request.SupplierRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierRepository;
 import com.omis.workshopManagementSystemOUSL.service.supplier.SupplierService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -55,5 +59,15 @@ public class SupplierServiceImpl implements SupplierService {
     @Override
     public void deleteSupplier(Long id) {
         supplierRepository.deleteById(id);
+    }
+
+    @Override
+    public List<SupplierResponseDTO> findSupplier(String userInput) {
+        Pageable pageable = PageRequest.of(0, 5); // Page 0, max 5 results
+        List<Supplier> suppliers = supplierRepository.findBySupplierNameIgnoreCaseContaining(userInput, pageable);
+
+        return suppliers.stream()
+                .map(supplier -> new SupplierResponseDTO(supplier.getId(), supplier.getSupplierName(), supplier.getSupplierAddress(), supplier.getContactNumber(), supplier.getEmailAddress()))
+                .collect(Collectors.toList());
     }
 }

@@ -3,7 +3,10 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.specification.imple.SpecificationServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -12,59 +15,67 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "Spec")
+@RequestMapping(value = "/api/v1/Spec")
 @CrossOrigin
 public class SpecificationController {
 
     @Autowired
     SpecificationServiceImpl specificationServiceImpl;
 
-    @GetMapping("/test")
-    public String test() {
-        return "test";
-    }
-
-
     @GetMapping("/getAllSpecs")
-    public ResponseEntity<List<SpecificationResponseDTO>> getAllSpecification() {
+    public ResponseEntity<?> getAllSpecification() {
         // Call the service method to get the mapped DTOs
-        return specificationServiceImpl.getAllSpecification();
+        List<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification();
+        ApiResponse<List<SpecificationResponseDTO>> response = new ApiResponse<>(
+                allSpecs, ""
+        );
+        return ResponseEntity.ok().body(response);
     }
 
     @GetMapping("/getSpecById/{id}")
-    public ResponseEntity<SpecificationResponseDTO> getSpecById(@PathVariable long id) {
+    public ResponseEntity<?> getSpecById(@PathVariable long id) {
 
-        ResponseEntity<SpecificationResponseDTO> specificationResponseDTO = specificationServiceImpl.getSpecificationById(id);
-
-        if (specificationResponseDTO == null) {
-            return ResponseEntity.noContent().build(); // 204 No Content
-        } else {
-            return specificationResponseDTO; // 200 OK with specification
-        }
+        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.getSpecificationById(id);
+        ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
+                specificationResponseDTO, ""
+        );
+        return ResponseEntity.ok().body(response);
     }
 
     @PostMapping("/save")
-    public ResponseEntity<SpecificationResponseDTO> saveSpecification(@RequestBody SpecificationRequestDTO specificationRequestDTO) {
-
-        return specificationServiceImpl.saveSpecification(specificationRequestDTO);
+    public ResponseEntity<?> saveSpecification(@RequestBody SpecificationRequestDTO specificationRequestDTO) {
+        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.saveSpecification(specificationRequestDTO);
+        ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
+                specificationResponseDTO, "Specification Saved Successfully"
+        );
+        return ResponseEntity.ok().body(response);
     }
 
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<SpecificationResponseDTO> updateSpecification(@PathVariable long id, @RequestBody SpecificationRequestDTO requestDTO) {
-        return specificationServiceImpl.updateSpecification(id, requestDTO);
+    public ResponseEntity<?> updateSpecification(@PathVariable long id, @RequestBody SpecificationRequestDTO requestDTO) {
+        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.updateSpecification(id, requestDTO);
+        ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
+                specificationResponseDTO, "Specification Updated Successfully"
+        );
+        return ResponseEntity.ok().body(response);
     }
 
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteSpecification(@PathVariable Long id) {
-        boolean isDeleted = specificationServiceImpl.deleteSpecification(id);
+    public ResponseEntity<?> deleteSpecification(@PathVariable Long id) {
+        specificationServiceImpl.deleteSpecification(id);
+        ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
+                null, "Specification Deleted Successfully"
+        );
+        return ResponseEntity.ok().body(response);
+    }
 
-        if (isDeleted) {
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-
+    @PostMapping("/find")
+    public ResponseEntity<?> searchSpecificationByName(@RequestParam String user_input, @RequestParam Long item_sub_type_id) {
+        ApiResponse<List<SpecificationResponseDTO>> response = new ApiResponse<>(
+                specificationServiceImpl.findSpecification(user_input, item_sub_type_id), ""
+        );
+        return ResponseEntity.ok(response);
     }
 }

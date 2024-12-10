@@ -11,4 +11,5 @@ public interface SupplierService {
     SupplierResponseDTO getSupplierById(Long id);
     List<SupplierResponseDTO> getAllSuppliers();
     void deleteSupplier(Long id);
+    List<SupplierResponseDTO> findSupplier(String userInput);
 }

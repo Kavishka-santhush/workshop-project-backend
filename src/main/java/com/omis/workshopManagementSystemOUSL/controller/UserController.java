@@ -18,7 +18,7 @@ public class UserController {
     @Autowired
     UserService userService;
 
-    @GetMapping("/search")
+    @PostMapping("/search")
     public ResponseEntity<ApiResponse<List<User>>> searchUserByName(@RequestParam String name) {
         List<User> users = userService.findByFullNameContainingIgnoreCase(name);
         ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
@@ -36,6 +36,13 @@ public class UserController {
     public ResponseEntity<ApiResponse<String>> getUserPhoneNo(@RequestParam Long userId) {
         String phoneNo = userService.getUserPhoneNumberByUserId(userId);
         ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "phone No fetched successfully", phoneNo);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/getExtensionNo")
+    public ResponseEntity<ApiResponse<String>> getUserExtensionNo(@RequestParam Long userId) {
+        String extensionNo = userService.getUserExtensionNumberByUserId(userId);
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "Extension No fetched successfully", extensionNo);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

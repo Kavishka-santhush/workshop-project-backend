@@ -106,9 +106,13 @@ public class AuthController {
                 orElseThrow(() -> new RuntimeException("Department not found!"));
 
         // Create new user's account
+
+
+
         User user = new User(signUpRequest.getUsername(),
                 encoder.encode(signUpRequest.getPassword()),
                 signUpRequest.getEmail(), department,signUpRequest.getPhoneNumber());
+                user.setExtensionNo(signUpRequest.getExtensionNumber());
 
 
 

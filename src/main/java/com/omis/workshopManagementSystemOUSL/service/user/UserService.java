@@ -15,4 +15,6 @@ public interface UserService {
     String getUserPhoneNumberByUserId(Long userId);
 
     int updateUserPhoneNumber(String phoneNumber,Long userId);
+
+    String getUserExtensionNumberByUserId(Long userId);
 }

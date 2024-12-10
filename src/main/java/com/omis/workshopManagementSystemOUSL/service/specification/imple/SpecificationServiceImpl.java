@@ -2,15 +2,29 @@ package com.omis.workshopManagementSystemOUSL.service.specification.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 
+import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
+import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
+import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
+import com.omis.workshopManagementSystemOUSL.models.type.SubCategoryType;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationEntryDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
+import com.omis.workshopManagementSystemOUSL.repository.type.SubCategoryTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.specification.SpecificationService;
+import com.omis.workshopManagementSystemOUSL.utils.converters.ListSpecificationJsonConverter.SpecificationEntry;
+import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -30,91 +44,123 @@ public class SpecificationServiceImpl implements SpecificationService {
     @Autowired
     SpecificationRepository specificationRepository;
     @Autowired
+    SpecComponentTypeRepository specComponentTypeRepository;
+    @Autowired
+    SubCategoryTypeRepository subCategoryTypeRepository;
+    @Autowired
     ModelMapper modelMapper;
+    @Autowired
+    private ItemTypeRepository itemTypeRepository;
 
     @Override
-    public ResponseEntity<SpecificationResponseDTO> getSpecificationById(Long id) {
+    public SpecificationResponseDTO getSpecificationById(Long id) {
 
-        Optional<Specification> specObj = specificationRepository.findById(id);
-        SpecificationResponseDTO specificationResponseDTO = null;
+        Optional<Specification> specObj = Optional.ofNullable(specificationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Specification not found")));
 
-        if (specObj.isPresent()) {
-            specificationResponseDTO = convertSpecificationToSpecificationResponseDTO(specObj.get());
-            return new ResponseEntity<>(specificationResponseDTO, HttpStatus.OK);
-
-        } else {
-            return new ResponseEntity<>(specificationResponseDTO, HttpStatus.NO_CONTENT);
-        }
-
+        SpecificationResponseDTO specificationResponseDTO = convertSpecificationToSpecificationResponseDTO(specObj.get());
+        return specificationResponseDTO;
     }
 
     @Override
-
-    public ResponseEntity<SpecificationResponseDTO> saveSpecification(SpecificationRequestDTO specificationRequestDTO) {
+    public SpecificationResponseDTO saveSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
         Specification specification = convertSpecificationRequestDTOToSpecification(specificationRequestDTO);
         Specification specificationObj = specificationRepository.save(specification);
-        SpecificationResponseDTO responseDTO = new SpecificationResponseDTO(specificationObj.getId(), specificationObj.getItemname(), specificationObj.getSpecification(), specificationObj.isIsserialnumberavailable(), specificationObj.getItemSubType().getId());
-        return ResponseEntity.ok(responseDTO);
+        SpecificationResponseDTO responseDTO = convertSpecificationToSpecificationResponseDTO(specificationObj);
+        return responseDTO;
 
     }
 
 
     @Override
-    public ResponseEntity<SpecificationResponseDTO> updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO) {
+    public SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO) {
 
-        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new RuntimeException("Specification not found"));
+        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
         modelMapper.map(specificationRequestDTO, specification);
         specification = specificationRepository.save(specification);
-        return ResponseEntity.ok(modelMapper.map(specification, SpecificationResponseDTO.class));
+        return modelMapper.map(specification, SpecificationResponseDTO.class);
 
     }
 
 
     @Override
-    public boolean deleteSpecification(Long id) {
-
-        if (specificationRepository.existsById(id)) {
-            specificationRepository.deleteById(id);
-            return true;
-        }
-        return false;
+    public void deleteSpecification(Long id) {
+        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
+        specification.setIsDeleted(true);
     }
 
 
-    public ResponseEntity<List<SpecificationResponseDTO>> getAllSpecification() {
+    public List<SpecificationResponseDTO> getAllSpecification() {
 
-        List<Specification> specifications = specificationRepository.findAll();
+        List<Specification> specifications = specificationRepository.findByIsDeletedFalse();
         List<SpecificationResponseDTO> specificationDTOs = specifications.stream().map(this::convertSpecificationToSpecificationResponseDTO).collect(Collectors.toList());
 
         // Return the mapped DTOs
-        return new ResponseEntity<>(specificationDTOs, HttpStatus.OK);
+        return specificationDTOs;
+    }
 
+    @Override
+    public List<SpecificationResponseDTO> findSpecification(String userInput, Long itemSubTypeId) {
+        // Define pagination: page 0 with max 5 results
+        Pageable pageable = PageRequest.of(0, 5);
+
+        // Fetch specifications matching the user input with pagination
+        List<Specification> specifications = specificationRepository.findByItemNameIgnoreCaseContainingAndIsDeletedFalseAndItemSubTypeId(userInput, itemSubTypeId, pageable);
+
+        // Map the Specification entities to SpecificationResponseDTOs
+        return specifications.stream()
+                .map(this::convertSpecificationToSpecificationResponseDTO)
+                .collect(Collectors.toList());
     }
 
 
     private SpecificationResponseDTO convertSpecificationToSpecificationResponseDTO(Specification specification) {
-        SpecificationResponseDTO specificationResponseDTO = new SpecificationResponseDTO();
-        specificationResponseDTO.setId(specification.getId());
-        specificationResponseDTO.setItemname(specification.getItemname());
-        specificationResponseDTO.setSpecification(specification.getSpecification());
-        specificationResponseDTO.setIsserialnumberavailable(specification.isIsserialnumberavailable());
-        specificationResponseDTO.setItemsubtypeid(specification.getItemSubType().getId());
+        SpecificationResponseDTO dto = new SpecificationResponseDTO();
 
-        return specificationResponseDTO;
+        dto.setId(specification.getId());
+        dto.setItemName(specification.getItemName());
+        dto.setSerialNumberAvailable(specification.isSerialNumberAvailable());
+        dto.setItemSubType(new TypeResponseDTO(specification.getItemSubType().getId(), specification.getItemSubType().getTypeName()));
+        dto.setItemType(new TypeResponseDTO(specification.getItemSubType().getItemType().getId(), specification.getItemSubType().getItemType().getTypeName()));
+
+        // Process the specification list
+        List<SpecificationEntryDTO> specificationEntries = specification.getSpecification().stream()
+                .map(entry -> {
+                    // Fetch SpecComponentType and SubCategoryType based on the key and value
+                    SpecComponentType specComponentType = specComponentTypeRepository.findById(entry.getKey())
+                            .orElseThrow(() -> new RuntimeException("SpecComponentType not found for key: " + entry.getKey()));
+
+                    // Map to DTO
+                    SpecificationEntryDTO entryDTO = new SpecificationEntryDTO();
+
+                    if (entry.getValue() != null) {
+                        SubCategoryType subCategoryType = subCategoryTypeRepository.findById(entry.getValue())
+                            .orElseThrow(() -> new RuntimeException("SubCategoryType not found for value: " + entry.getValue()));
+                        entryDTO.setSubCategoryType(new TypeResponseDTO(subCategoryType.getId(), subCategoryType.getTypeName()));
+                    } else {
+                        entryDTO.setSubCategoryType(new TypeResponseDTO(null, null));
+                    }
+
+                    entryDTO.setSpecComponentType(new TypeResponseDTO(specComponentType.getId(), specComponentType.getTypeName()));
+
+                    return entryDTO;
+                })
+                .collect(Collectors.toList());
+        dto.setSpecification(specificationEntries);
+        return dto;
     }
 
 
     private Specification convertSpecificationRequestDTOToSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
-        Long itemSubTypeId = specificationRequestDTO.getItemsubtypeid();
+        Long itemSubTypeId = specificationRequestDTO.getItemSubTypeId();
         ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);
 
         Specification specification = new Specification();
-        specification.setId(specificationRequestDTO.getId());
-        specification.setItemname(specificationRequestDTO.getItemname());
+        specification.setItemName(specificationRequestDTO.getItemName());
         specification.setSpecification(specificationRequestDTO.getSpecification());
-        specification.setIsserialnumberavailable(specificationRequestDTO.isIsserialnumberavailable());
+        specification.setSerialNumberAvailable(specificationRequestDTO.isSerialNumberAvailable());
         specification.setItemSubType(itemSubType);
 
         return specification;

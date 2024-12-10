@@ -1,16 +1,12 @@
 package com.omis.workshopManagementSystemOUSL.models.type;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.omis.workshopManagementSystemOUSL.utils.converters.JsonConverter;
+import com.omis.workshopManagementSystemOUSL.utils.converters.ListIntegerJsonConverter.ListIntegerJsonConverter;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -31,7 +27,7 @@ public class ItemSubType extends Type {
     private List<SpecComponentType> specComponentTypes = new ArrayList<>();
 
     @Column(name = "naming_logic", columnDefinition = "json")
-    @Convert(converter = JsonConverter.class)
+    @Convert(converter = ListIntegerJsonConverter.class)
     private List<Integer> namingLogic;
 
 }
