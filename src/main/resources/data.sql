@@ -1,6 +1,3 @@
-
-
-
 -- insert roles
 INSERT INTO roles (name) VALUES ('ROLE_MANAGER');
 INSERT INTO roles (name) VALUES ('ROLE_TECHNICIAN');
@@ -17,19 +14,6 @@ INSERT INTO departments (depratment_name) VALUES ('Management');
 INSERT INTO items (item_name, serial_no)
 VALUES ('Laptop', 'SN12345'),
        ('Printer', 'SN67890');
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 -- DItheM Queries
 INSERT INTO item_type (id, type, is_deleted, created_on, created_by, updated_on, updated_by)
