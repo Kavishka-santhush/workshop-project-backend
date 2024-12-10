@@ -71,6 +71,10 @@ public class Job {
     @Column(name = "current_status")
     private String currentStatus;
 
+    @Column(name = "accessories")
+    private String accessories;
+
+
     @PrePersist
     protected void onCreate() {
         this.createdDate = LocalDateTime.now();

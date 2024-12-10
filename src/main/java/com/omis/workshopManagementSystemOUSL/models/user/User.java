@@ -20,8 +20,9 @@ import java.util.Set;
 @Table(name = "users")
 @RequiredArgsConstructor
 @ToString
+@Getter
+@Setter
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
@@ -44,11 +45,12 @@ public class User {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    @NonNull
     @Column(name = "phone_number")
-    private String contactNumber;
+    private String phoneNo;
 
     @Column(name = "extension_number")
-    private String extensionNumber;
+    private String extensionNo;
 
     @Column(name = "full_name")
     private String fullName;

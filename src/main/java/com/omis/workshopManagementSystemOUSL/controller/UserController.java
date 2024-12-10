@@ -1,6 +1,5 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
-import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
@@ -19,7 +18,7 @@ public class UserController {
     @Autowired
     UserService userService;
 
-    @GetMapping("/search")
+    @PostMapping("/search")
     public ResponseEntity<ApiResponse<List<User>>> searchUserByName(@RequestParam String name) {
         List<User> users = userService.findByFullNameContainingIgnoreCase(name);
         ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
@@ -31,6 +30,40 @@ public class UserController {
         List<User> users = userService.searchUserByUserNameAndRoleId(username, roleId);
         ApiResponse<List<User>> response = new ApiResponse<>(HttpStatus.OK.value(), "users fetched successfully", users);
         return new ResponseEntity<>(response, HttpStatus.OK);
-
     }
+
+    @GetMapping("/getPhoneNo")
+    public ResponseEntity<ApiResponse<String>> getUserPhoneNo(@RequestParam Long userId) {
+        String phoneNo = userService.getUserPhoneNumberByUserId(userId);
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "phone No fetched successfully", phoneNo);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/getExtensionNo")
+    public ResponseEntity<ApiResponse<String>> getUserExtensionNo(@RequestParam Long userId) {
+        String extensionNo = userService.getUserExtensionNumberByUserId(userId);
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), "Extension No fetched successfully", extensionNo);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @PutMapping("/updatePhoneNo")
+    public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam Long userId,@RequestParam String phoneNo) {
+
+
+        int m = userService.updateUserPhoneNumber(phoneNo,userId);
+
+        String message = "";
+
+        if (m == 1) {
+            message = "Phone number updated successfully";
+        } else if (m == 0) {
+            message = "Error updating phone number";
+        }
+
+
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
 }

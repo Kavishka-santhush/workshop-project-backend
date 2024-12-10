@@ -11,6 +11,7 @@ public class JobResponseDTO {
     private Long jobId;
     private Long jobNo;
     private String faultDescription;
+    private String otherAccessories;
     private Long JobCreatedPersonId;
     private String JobCreatedPersonName;
     private String ItemName;

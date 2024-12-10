@@ -55,6 +55,7 @@ public class AuthController {
     UserService userService;
 
 
+    //login
 
     @PostMapping("/signin")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
@@ -84,6 +85,8 @@ public class AuthController {
 
     }
 
+    //create new user
+
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@Valid @RequestBody SignupRequest signUpRequest) {
         if (userRepository.existsByUserName(signUpRequest.getUsername())) {
@@ -103,9 +106,14 @@ public class AuthController {
                 orElseThrow(() -> new RuntimeException("Department not found!"));
 
         // Create new user's account
+
+
+
         User user = new User(signUpRequest.getUsername(),
                 encoder.encode(signUpRequest.getPassword()),
-                signUpRequest.getEmail(), department);
+                signUpRequest.getEmail(), department,signUpRequest.getPhoneNumber());
+                user.setExtensionNo(signUpRequest.getExtensionNumber());
+
 
 
         Set<String> strRoles = signUpRequest.getRole();
