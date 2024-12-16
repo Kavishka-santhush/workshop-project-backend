@@ -35,4 +35,5 @@ public interface JobService {
 
     List<JobResponseShortDTO> findByFilters(List<String> status, Integer departmentId, String sortDirection);
 
+
 }

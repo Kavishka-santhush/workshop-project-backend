@@ -40,7 +40,7 @@ public class Job {
     private LocalDateTime createdDate;
 
     @Column(name = "job_due_date")
-    private LocalDateTime JobDueDate;
+    private LocalDateTime jobDueDate;
 
     @ManyToOne
     @JoinColumn(name = "created_person_id")
@@ -60,12 +60,21 @@ public class Job {
 
     @JsonManagedReference
     @OneToMany(mappedBy = "jobId", fetch = FetchType.LAZY)
-    List<JobStatus> status = new ArrayList();
+    private List<JobStatus> status = new ArrayList<>();
+
+    @ManyToMany
+    @JsonManagedReference
+    @JoinTable(
+            name = "job_spare_parts", // Name of the join table
+            joinColumns = @JoinColumn(name = "job_id"), // Foreign key in the join table for Job
+            inverseJoinColumns = @JoinColumn(name = "item_id") // Foreign key in the join table for Item
+    )
+    private List<Item> spareParts = new ArrayList<>();
 
     @Column(name = "is_deleted")
     private String isDeleted;
 
-    @Column(name = "extentsion_no")
+    @Column(name = "extension_no")
     private String extensionNo;
 
     @Column(name = "current_status")
@@ -74,22 +83,8 @@ public class Job {
     @Column(name = "accessories")
     private String accessories;
 
-
     @PrePersist
     protected void onCreate() {
         this.createdDate = LocalDateTime.now();
     }
-
-
-//    @OneToMany(fetch = FetchType.LAZY)
-//    @JoinTable(
-//            name = "item_spare_parts",
-//            joinColumns = { @JoinColumn(name = "job_id") },
-//            inverseJoinColumns = { @JoinColumn(name = "item_id") }
-//    )
-//    private List<Item> spareParts = new ArrayList<>();
-
-
-
-
 }
