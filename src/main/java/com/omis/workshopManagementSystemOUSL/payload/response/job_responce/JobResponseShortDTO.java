@@ -17,4 +17,5 @@ public class JobResponseShortDTO {
     private String status;
     private String createdDate;
     private String dueDate;
+
 }

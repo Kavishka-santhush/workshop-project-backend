@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
@@ -33,12 +34,21 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/{JobId}")
+    public ResponseEntity<ApiResponse<FullJobDetailsDTO>> getFullJobDetails(@PathVariable Long JobId) {
+        ApiResponse<FullJobDetailsDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Job found successfully ", jobService.getFullJobDetails(JobId));
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
+
     @GetMapping("/createdPerson")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCreatedPersonId() {
         List<JobResponseShortDTO> jobs = jobService.getAllJobsByCreatedPerson();
         ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
 
     @GetMapping("/byDepartment")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByDepartmentId() {
