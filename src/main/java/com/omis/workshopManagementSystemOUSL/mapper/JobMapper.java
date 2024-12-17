@@ -5,6 +5,7 @@ import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
@@ -132,5 +133,40 @@ public class JobMapper {
 
         return dto;
     }
+
+    public FullJobDetailsDTO toFullJobDetailsDTO(Job job) {
+
+        FullJobDetailsDTO dto = new FullJobDetailsDTO();
+        dto.setJobId(job.getJobId());
+        dto.setJobNo(job.getJobNo());
+        dto.setItemName(job.getItem().getItemName());
+        dto.setItemSerialNo(job.getItem().getSerialNo());
+
+        // Define the date format  want to use for LocalDateTime
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("MMM dd, hh:mm a");
+
+        // Format the createdDate if it's not null
+        if (job.getCreatedDate() != null) {
+            dto.setCreatedDate(job.getCreatedDate().format(dateTimeFormatter));
+        } else {
+            dto.setCreatedDate("--");
+        }
+
+        // Format the dueDate if it's not null
+        if (job.getJobDueDate() != null) {
+            dto.setDueDate(job.getJobDueDate().format(dateTimeFormatter));
+        } else {
+            dto.setDueDate("--");
+        }
+
+        dto.setFault(job.getFaultDescription());
+        dto.setCurrentStatus(job.getCurrentStatus());
+
+
+        return dto;
+
+    }
+
+
 
 }

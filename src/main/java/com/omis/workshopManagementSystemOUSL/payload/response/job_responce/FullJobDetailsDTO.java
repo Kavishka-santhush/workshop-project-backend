@@ -17,11 +17,11 @@ public class FullJobDetailsDTO {
     private String createdDate;
     private String currentStatus;
     private String dueDate;
-    private String status;
     private String warrantyStatus;
     private String supplierName;
     private String supplierAddress;
     private String supplierPhone;
     private String supplierEmail;
     private String technicianStatus;
+    private String fault;
 }

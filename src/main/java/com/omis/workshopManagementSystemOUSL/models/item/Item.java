@@ -1,5 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.models.item;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import jakarta.persistence.*;
@@ -7,6 +9,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -36,5 +40,7 @@ public class Item {
     @JoinColumn(name = "invoice_item_id")
     private InvoiceItem invoiceItem;
 
-
+    @ManyToMany(mappedBy = "spareParts")
+    @JsonBackReference
+    private List<Job> jobs; // Optional: Bidirectional relationship to fetch jobs for a specific item
 }
