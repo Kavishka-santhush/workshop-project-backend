@@ -1,6 +1,8 @@
 package com.omis.workshopManagementSystemOUSL.repository.job;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.models.job.JobSparePart;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemShortDetailsDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -24,7 +26,8 @@ public interface JobRepository extends JpaRepository<Job, Long>,JobRepositoryCus
     @Query("SELECT j FROM Job j WHERE j.currentStatus IN :statuses")
     List<Job> findByCurrentStatusIn(@Param("statuses") List<String> statuses);
 
-
-
+    //get all spare parts assigned to the job
+    @Query("SELECT  i.serialNo , i.itemName  FROM JobSparePart js INNER JOIN  Job j ON js.jobId = j.jobId INNER JOIN Item i ON js.itemId = i.itemId WHERE j.jobId = :jobId")
+    List<Object[]> findAllSparePartsByJobId(@Param("jobId") Long jobId);
 
 }

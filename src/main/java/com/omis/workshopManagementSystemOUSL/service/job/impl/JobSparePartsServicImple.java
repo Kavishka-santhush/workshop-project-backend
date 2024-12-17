@@ -6,6 +6,7 @@ import com.omis.workshopManagementSystemOUSL.service.job.JobSparePartsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -17,5 +18,10 @@ public class JobSparePartsServicImple implements JobSparePartsService {
     @Override
     public List<JobSparePart> addSpareParts(List<JobSparePart> jobSparePart) {
         return jobSparePartsRepository.saveAll(jobSparePart);
+    }
+
+    @Override
+    public List<JobSparePart> getAllSparePartsByJobId(Long jobId) {
+        return jobSparePartsRepository.findAllById(Collections.singleton(jobId));
     }
 }

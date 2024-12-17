@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
@@ -79,9 +80,23 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/spareParts/{jobId}")
+    public ResponseEntity<ApiResponse<List<ItemShortDetailsDTO>>> getAllSpareParts(@PathVariable Long jobId) {
+        List<ItemShortDetailsDTO> spareParts = jobService.getSparePartsByJobId(jobId);
+        ApiResponse<List<ItemShortDetailsDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "spareParts fetched successfully", spareParts);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
     @GetMapping("/getByFilter")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<String> status, @RequestParam(required = false) Integer departmentId,  @RequestParam(defaultValue = "desc") String sortDirection) {
         List<JobResponseShortDTO> jobs = jobService.findByFilters(status, departmentId, sortDirection);
+        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/byAssignedTechnician")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<String> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
+        List<JobResponseShortDTO> jobs = jobService.findJobsAssignedToTechnicianWithFilter(status, sortDirection);
         ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
@@ -122,6 +137,7 @@ public class JobController {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
 
 
 

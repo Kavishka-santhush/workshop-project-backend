@@ -6,6 +6,7 @@ import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
@@ -24,6 +25,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -222,7 +224,7 @@ public class JobServiceImple implements JobService {
                 .collect(Collectors.toList());
     }
 
-    //
+    //get all jobs with filters
     @Override
     public List<JobResponseShortDTO> findByFilters(List<String> status, Integer departmentId, String sortDirection) {
         return jobRepository.findByFilter(status, departmentId, sortDirection)
@@ -231,10 +233,43 @@ public class JobServiceImple implements JobService {
                 .collect(Collectors.toList());
     }
 
+
     @Override
     public FullJobDetailsDTO getFullJobDetails(Long jobRefNo) {
         Job job = jobRepository.findById(jobRefNo).orElseThrow(() -> new RuntimeException("Job not found."));
         return jobMapper.toFullJobDetailsDTO(job);
+    }
+
+    @Override
+    public List<ItemShortDetailsDTO> getSparePartsByJobId(Long jobId) {
+
+        List<Object[]> results = jobRepository.findAllSparePartsByJobId(jobId);
+
+        return results.stream()
+                .map(record -> new ItemShortDetailsDTO(
+                        (String) record[1],
+                        (String) record[0]
+                ))
+                .collect(Collectors.toList());
+
+
+    }
+
+    //get all jobs assigned to a specific technician:
+    @Override
+    public List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<String> status, String sortDirection) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+        //get logged user's id (technician)
+        Long technicianId = userDetails.getId();
+
+        return jobRepository.findJobsAssignedToTechnicianWithFilter(status, technicianId, sortDirection)
+                .stream()
+                .map(jobMapper::jobResponseShortDTO)
+                .collect(Collectors.toList());
+
     }
 
 
