@@ -4,9 +4,9 @@ VALUES ('Kauhsika', 'kaushika.abc@example.com', '078555', '455', 'Kauhsika Weera
 
 
 -- Insert dummy data into the items table
-INSERT INTO items (item_name, serial_no)
-VALUES ('Laptop', 'SN12345'),
-       ('Printer', 'SN67890');
+INSERT INTO items (serial_no)
+VALUES ('SN12345'),
+       ('SN67890');
 
 -- Insert dummy data into the jobs table
 INSERT INTO jobs (job_no, fault_description, approved_date, submitted_date, created_person_id, item_serial_no)

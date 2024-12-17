@@ -33,7 +33,6 @@ public class ItemController {
         ItemResponseDTO itemResponseDTO = itemService.saveItem(itemRequestDTO);
         ApiResponse<ItemResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Item Added successfully" , itemResponseDTO);
         return new ResponseEntity<>(response, HttpStatus.OK);
-
     }
 
     @GetMapping("/getItem/{id}")

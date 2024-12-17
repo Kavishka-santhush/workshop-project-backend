@@ -11,7 +11,6 @@ import lombok.Setter;
 public class ItemResponseDTO {
 
     private Long itemId;
-    private String itemName;
     private String serialNo;
     private Long specificationId;
     private Long invoiceItemId;

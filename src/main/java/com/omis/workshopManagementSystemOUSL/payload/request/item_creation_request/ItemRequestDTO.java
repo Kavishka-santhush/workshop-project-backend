@@ -4,6 +4,8 @@ import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 
 @Setter
 @Getter
@@ -11,8 +13,7 @@ import lombok.*;
 public class ItemRequestDTO {
 
     private Long itemId;
-    private String itemName;
-    private String serialNo;
+    private List<String> serialNo;
     private Long specificationId;
     private Long invoiceItemId;
 

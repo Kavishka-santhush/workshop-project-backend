@@ -8,6 +8,7 @@ import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepos
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceItemService;
+import com.omis.workshopManagementSystemOUSL.service.specification.SpecificationService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
@@ -35,6 +36,9 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
     @Autowired
     private SpecificationRepository specificationRepository;
 
+    @Autowired
+    private SpecificationService specificationService;
+
     private Invoice invoice;
 
 
@@ -47,12 +51,10 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
         invoiceItem.setInvoice(invoice);
         invoiceItem.setSpecification(specificationRepository.getReferenceById(invoiceItemRequestDTO.getSpecificationId()));
         invoiceItemRepository.save(invoiceItem);
-        return modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
 
-//        InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
-//        return invoiceItemResponseDTO;
-
-
+        InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
+        invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(invoiceItemRequestDTO.getSpecificationId()));
+        return invoiceItemResponseDTO;
     }
 
 

@@ -20,9 +20,6 @@ public class Item {
     @Column(name = "item_id")
     private Long itemId;
 
-    @Column(name = "item_name")
-    private String itemName;
-
     @Column(name = "serial_no", unique = true) // Ensure serial number is unique
     private String serialNo;
 
