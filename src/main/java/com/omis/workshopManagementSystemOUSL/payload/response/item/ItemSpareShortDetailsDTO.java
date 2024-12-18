@@ -9,9 +9,8 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 
-public class ItemShortDetailsDTO {
+public class ItemSpareShortDetailsDTO {
+    private Long id;
     private String itemName;
     private String itemSerialNumber;
-
-
 }

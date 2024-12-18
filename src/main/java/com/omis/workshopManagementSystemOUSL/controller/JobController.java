@@ -2,13 +2,12 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
-import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemShortDetailsDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.service.job.JobService;
-import com.omis.workshopManagementSystemOUSL.service.job.impl.JobServiceImple;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -81,9 +80,9 @@ public class JobController {
     }
 
     @GetMapping("/spareParts/{jobId}")
-    public ResponseEntity<ApiResponse<List<ItemShortDetailsDTO>>> getAllSpareParts(@PathVariable Long jobId) {
-        List<ItemShortDetailsDTO> spareParts = jobService.getSparePartsByJobId(jobId);
-        ApiResponse<List<ItemShortDetailsDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "spareParts fetched successfully", spareParts);
+    public ResponseEntity<ApiResponse<List<ItemSpareShortDetailsDTO>>> getAllSpareParts(@PathVariable Long jobId) {
+        List<ItemSpareShortDetailsDTO> spareParts = jobService.getSparePartsByJobId(jobId);
+        ApiResponse<List<ItemSpareShortDetailsDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "spareParts fetched successfully", spareParts);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

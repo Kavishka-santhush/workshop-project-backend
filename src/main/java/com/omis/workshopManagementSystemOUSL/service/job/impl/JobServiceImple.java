@@ -1,12 +1,11 @@
 package com.omis.workshopManagementSystemOUSL.service.job.impl;
 
 import com.omis.workshopManagementSystemOUSL.mapper.JobMapper;
-import com.omis.workshopManagementSystemOUSL.models.department.Department;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
-import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemShortDetailsDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
@@ -237,18 +236,17 @@ public class JobServiceImple implements JobService {
     }
 
     @Override
-    public List<ItemShortDetailsDTO> getSparePartsByJobId(Long jobId) {
+    public List<ItemSpareShortDetailsDTO> getSparePartsByJobId(Long jobId) {
 
         List<Object[]> results = jobRepository.findAllSparePartsByJobId(jobId);
 
         return results.stream()
-                .map(record -> new ItemShortDetailsDTO(
+                .map(record -> new ItemSpareShortDetailsDTO(
+                        (Long) record[2],
                         (String) record[1],
                         (String) record[0]
                 ))
                 .collect(Collectors.toList());
-
-
     }
 
     //get all jobs assigned to a specific technician:
