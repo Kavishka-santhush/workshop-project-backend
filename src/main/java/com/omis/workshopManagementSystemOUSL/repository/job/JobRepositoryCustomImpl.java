@@ -22,7 +22,7 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
     private EntityManager entityManager;
 
     @Override
-    public List<Job> findByFilter(List<String> status, Integer departmentId, String sortDirection) {
+    public List<Job> getAllJobsbyFilters(List<String> status, Integer departmentId, String sortDirection) {
         // Get the CriteriaBuilder from the EntityManager
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
 
@@ -66,7 +66,7 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
     }
 
     @Override
-    public List<Job> findJobsAssignedToTechnicianWithFilter(List<String> status,Long  technicianId,String sortDirection) {
+    public List<Job> getJobsAssignedToTechnicianWithFilter(List<String> status, Long  technicianId, String sortDirection) {
 
         // Get the CriteriaBuilder from the EntityManager
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();

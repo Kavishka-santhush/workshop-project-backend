@@ -43,4 +43,5 @@ public interface JobService {
 
     List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<String> status,String sortDirection);
 
+    List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<String> status, String sortDirection);
 }

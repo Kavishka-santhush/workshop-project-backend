@@ -94,6 +94,13 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/getJobsOfDepartment")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getJobsOfDepartment(@RequestParam(required = false) List<String> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
+        List<JobResponseShortDTO> jobs = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection);
+        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
     @GetMapping("/byAssignedTechnician")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<String> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
         List<JobResponseShortDTO> jobs = jobService.findJobsAssignedToTechnicianWithFilter(status, sortDirection);

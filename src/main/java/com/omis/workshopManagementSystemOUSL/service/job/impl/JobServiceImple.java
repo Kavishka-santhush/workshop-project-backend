@@ -1,7 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.job.impl;
 
 import com.omis.workshopManagementSystemOUSL.mapper.JobMapper;
-import com.omis.workshopManagementSystemOUSL.models.item.Item;
+import com.omis.workshopManagementSystemOUSL.models.department.Department;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
@@ -21,11 +21,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -227,7 +223,7 @@ public class JobServiceImple implements JobService {
     //get all jobs with filters
     @Override
     public List<JobResponseShortDTO> findByFilters(List<String> status, Integer departmentId, String sortDirection) {
-        return jobRepository.findByFilter(status, departmentId, sortDirection)
+        return jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection)
                 .stream()
                 .map(jobMapper::jobResponseShortDTO)
                 .collect(Collectors.toList());
@@ -265,11 +261,26 @@ public class JobServiceImple implements JobService {
         //get logged user's id (technician)
         Long technicianId = userDetails.getId();
 
-        return jobRepository.findJobsAssignedToTechnicianWithFilter(status, technicianId, sortDirection)
+        return jobRepository.getJobsAssignedToTechnicianWithFilter(status, technicianId, sortDirection)
                 .stream()
                 .map(jobMapper::jobResponseShortDTO)
                 .collect(Collectors.toList());
 
+    }
+
+    @Override
+    public List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<String> status, String sortDirection) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+        //get the logged users dept Id
+        Integer departmentId = userRepository.findDepartmentIdByUserId(userDetails.getId());
+
+        return jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection)
+                .stream()
+                .map(jobMapper::jobResponseShortDTO)
+                .collect(Collectors.toList());
     }
 
 
