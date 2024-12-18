@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.service.job;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
@@ -38,4 +39,9 @@ public interface JobService {
 
     FullJobDetailsDTO getFullJobDetails(Long jobRefNo);
 
+    List<ItemShortDetailsDTO> getSparePartsByJobId(Long jobId);
+
+    List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<String> status,String sortDirection);
+
+    List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<String> status, String sortDirection);
 }
