@@ -8,4 +8,5 @@ public interface JobSparePartsService {
 
     List<JobSparePart> addSpareParts(List<JobSparePart> spareParts);
     List<JobSparePart> getAllSparePartsByJobId(Long jobId);
+    String deleteSparePartsByJobId(Long jobId);
 }

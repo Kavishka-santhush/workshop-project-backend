@@ -24,4 +24,15 @@ public class JobSparePartsServicImple implements JobSparePartsService {
     public List<JobSparePart> getAllSparePartsByJobId(Long jobId) {
         return jobSparePartsRepository.findAllById(Collections.singleton(jobId));
     }
+
+    @Override
+    public String deleteSparePartsByJobId(Long id) {
+        if (jobSparePartsRepository.existsById(id)) {
+            jobSparePartsRepository.deleteById(id);
+            return "success";
+        }
+        return "not found";
+    }
 }
+
+
