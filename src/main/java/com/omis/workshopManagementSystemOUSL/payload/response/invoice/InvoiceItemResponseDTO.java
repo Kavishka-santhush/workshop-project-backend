@@ -5,6 +5,8 @@ import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import lombok.*;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,6 +19,7 @@ public class InvoiceItemResponseDTO {
     private int quantity;
     private double unitPrice;
     private int warrantyPeriod;
+    private List<String> serialNumbers;
 }
 
 

@@ -8,6 +8,7 @@ import com.omis.workshopManagementSystemOUSL.repository.type.SubCategoryTypeRepo
 import com.omis.workshopManagementSystemOUSL.service.type.SpecComponentTypeService;
 import com.omis.workshopManagementSystemOUSL.service.type.SubCategoryTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class SubCategoryTypeServiceImple implements SubCategoryTypeService {
 
     @Autowired

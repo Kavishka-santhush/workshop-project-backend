@@ -8,6 +8,7 @@ import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepos
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceItemService;
+import com.omis.workshopManagementSystemOUSL.service.item.ItemService;
 import com.omis.workshopManagementSystemOUSL.service.specification.SpecificationService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
@@ -39,6 +40,9 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
     @Autowired
     private SpecificationService specificationService;
 
+    @Autowired
+    private ItemService itemService;
+
     private Invoice invoice;
 
 
@@ -54,6 +58,10 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
 
         InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
         invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(invoiceItemRequestDTO.getSpecificationId()));
+
+        List<String> savedSerialNumbers = itemService.saveSerialNumbers(invoiceItemRequestDTO.getSerialNumbers(), invoiceItemRequestDTO.getSpecificationId(), invoiceItem.getId());
+        invoiceItemResponseDTO.setSerialNumbers(savedSerialNumbers);
+
         return invoiceItemResponseDTO;
     }
 
