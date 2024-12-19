@@ -167,29 +167,31 @@ values  (false, '2024-12-18 14:09:18.816978', null, 1, 1, '2024-12-18 14:09:18.8
         (false, null, null, 46, 2, null, null, null, null, 'Rhasta II G13 Pro Gaming Mouse');
 
 insert into specification (is_deleted, is_serial_number_available, created_on, deleted_on, item_sub_type_id, specification_id, updated_on, created_by, deleted_by, updated_by, item_name, specification)
-values  (false, true, null, null, 3, 3, null, null, null, null, 'Dell Inspiron 3520 i5 12 Gen 512GB SDD M.2 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":3},{"key":3,"value":4},{"key":4,"value":5},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":7},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
-        (false, false, null, null, 8, 7, null, null, null, null, 'Fantech Rhasta II G13 Pro Gaming Mouse', '[{"key":1,"value":45},{"key":2,"value":46}]'),
-        (false, true, null, null, 3, 4, null, null, null, null, 'Dell Vostro 3520 i7 12 Gen 512GB SDD 4.0 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":37},{"key":3,"value":4},{"key":4,"value":25},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":38},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
-        (false, true, null, null, 5, 6, null, null, null, null, 'Corsair Vengence RGB RS 8GB DDR4 3600MHz', '[{"key":1,"value":41},{"key":2,"value":43},{"key":10,"value":9},{"key":9,"value":44},{"key":8,"value":8}]'),
-        (false, true, null, null, 5, 5, null, null, null, null, 'Adata 16GB DDR4 3200MHz', '[{"key":1,"value":39},{"key":8,"value":8},{"key":9,"value":40},{"key":10,"value":34}]');
+values  (false, true, null, null, 3, 1, null, null, null, null, 'Dell Inspiron 3520 i5 12 Gen 512GB SDD M.2 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":3},{"key":3,"value":4},{"key":4,"value":5},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":7},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
+        (false, true, null, null, 3, 2, null, null, null, null, 'Dell Vostro 3520 i7 12 Gen 512GB SDD 4.0 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":37},{"key":3,"value":4},{"key":4,"value":25},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":38},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
+        (false, true, null, null, 5, 3, null, null, null, null, 'Adata 16GB DDR4 3200MHz', '[{"key":1,"value":39},{"key":8,"value":8},{"key":9,"value":40},{"key":10,"value":34}]'),
+        (false, true, null, null, 5, 4, null, null, null, null, 'Corsair Vengence RGB RS 8GB DDR4 3600MHz', '[{"key":1,"value":41},{"key":2,"value":43},{"key":10,"value":9},{"key":9,"value":44},{"key":8,"value":8}]'),
+        (false, false, null, null, 8, 5, null, null, null, null, 'Fantech Rhasta II G13 Pro Gaming Mouse', '[{"key":1,"value":45},{"key":2,"value":46}]');
 
 insert into invoice (invoice_date, is_deleted, created_on, deleted_on, invoiceid, invoice_type, supplier_id, updated_on, created_by, deleted_by, updated_by, invoice_number, purchase_order_no)
-values  ('2024-12-18', false, null, null, 3, 2, 1, null, null, null, null, 'INV-2', '143'),
-        ('2024-12-18', false, null, null, 2, 1, 2, null, null, null, null, 'INV-1', '132');
+values
+    ('2024-12-18', false, null, null, 1, 1, 2, null, null, null, null, 'INV-1', '132'),
+    ('2024-12-18', false, null, null, 2, 2, 1, null, null, null, null, 'INV-2', '143');
+
 
 insert into invoiceitem (is_deleted, quantity, unitprice, warrentyperiod, created_on, deleted_on, id, invoice_id, specification_id, updated_on, created_by, deleted_by, updated_by)
-values  (false, 5, 2500, 0, null, null, 5, 2, 7, null, null, null, null),
-        (false, 5, 16000, 6, null, null, 6, 2, 6, null, null, null, null),
-        (false, 5, 360000, 12, null, null, 7, 3, 3, null, null, null, null);
+values  (false, 5, 2500, 0, null, null, 1, 1, 5, null, null, null, null),
+        (false, 5, 16000, 6, null, null, 2, 1, 4, null, null, null, null),
+        (false, 5, 360000, 12, null, null, 3, 2, 1, null, null, null, null);
 
-insert into items (invoice_item_id, item_id, specification_id, serial_no)
-values  (6, 3, 6, 'ABX23-94JQ7-001'),
-        (6, 4, 6, 'ZX78-QW12L-AX90'),
-        (6, 5, 6, 'HJ45-PT98V-YZ56'),
-        (6, 6, 6, 'R2D2-C3P0-22G9'),
-        (6, 7, 6, 'PLNK-8472-KW12'),
-        (7, 8, 3, 'XYNW-1458-ZQB3'),
-        (7, 9, 3, 'TRG92-LX45-MN78'),
-        (7, 10, 3, 'VT45-YK32-RW89'),
-        (7, 11, 3, 'DLX22-3RWP-QA56'),
-        (7, 12, 3, 'KM45-89LT-ZX34');
+insert into items (invoice_item_id, specification_id, serial_no)
+values  (2,  4,'ABX23-94JQ7-001'),
+        (2, 4, 'ZX78-QW12L-AX90'),
+        (2, 4, 'HJ45-PT98V-YZ56'),
+        (2, 4, 'R2D2-C3P0-22G9'),
+        (2, 4, 'PLNK-8472-KW12'),
+        (3, 1, 'XYNW-1458-ZQB3'),
+        (3, 1, 'TRG92-LX45-MN78'),
+        (3, 1, 'VT45-YK32-RW89'),
+        (3, 1, 'DLX22-3RWP-QA56'),
+        (3, 1, 'KM45-89LT-ZX34');
