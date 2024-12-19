@@ -2,11 +2,13 @@ package com.omis.workshopManagementSystemOUSL.models.job;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
+import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -77,8 +79,9 @@ public class Job {
     @Column(name = "extension_no")
     private String extensionNo;
 
-    @Column(name = "current_status")
-    private String currentStatus;
+    @OneToOne
+    @JoinColumn(name = "current_status")
+    private Status currentStatus;
 
     @Column(name = "accessories")
     private String accessories;

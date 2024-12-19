@@ -18,7 +18,7 @@ public interface JobRepository extends JpaRepository<Job, Long>,JobRepositoryCus
     @Query("SELECT j FROM Job j WHERE j.createdPerson.department.departmentId = :departmentId AND j.currentStatus = :status")
     List<Job> findJobsByDepartmentIdAndCurrentStatus(@Param("departmentId") int departmentId, @Param("status") String status);
 
-    List<Job> findJobByCurrentStatus(String status);
+//    List<Job> findJobByCurrentStatus(String status);
 
     @Query("SELECT j FROM Job j WHERE j.currentStatus IN :statuses")
     List<Job> findByCurrentStatusIn(@Param("statuses") List<String> statuses);

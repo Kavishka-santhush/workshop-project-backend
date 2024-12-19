@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.service.job.impl;
 import com.omis.workshopManagementSystemOUSL.models.job.JobSparePart;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobSparePartsRepository;
 import com.omis.workshopManagementSystemOUSL.service.job.JobSparePartsService;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +11,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Service
+@Transactional
 public class JobSparePartsServicImple implements JobSparePartsService {
 
     @Autowired

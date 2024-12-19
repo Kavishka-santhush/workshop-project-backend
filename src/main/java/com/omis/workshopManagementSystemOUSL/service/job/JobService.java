@@ -21,25 +21,25 @@ public interface JobService {
 
     List<JobResponseShortDTO> getAllJobsByDepartmentId();
 
-    String changeJobStatusByJobRefNo(Long jobRefNo, String status);
+    String changeJobStatusByJobRefNo(Long jobRefNo, int statusId);
 
-    List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status);
+//    List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status);
 
     String assignTechnicianToJob(Long jobRefNo, Long technicianId);
 
     String unassignTechnicianFromJob(Long jobRefNo);
 
-    List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses);
+//    List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses);
 
     List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status);
 
-    List<JobResponseShortDTO> findByFilters(List<String> status, Integer departmentId, String sortDirection);
+    List<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection);
 
     FullJobDetailsDTO getFullJobDetails(Long jobRefNo);
 
     List<ItemSpareShortDetailsDTO> getSparePartsByJobId(Long jobId);
 
-    List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<String> status,String sortDirection);
+    List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status,String sortDirection);
 
-    List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<String> status, String sortDirection);
+    List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection);
 }

@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.service.job.impl;
 import com.omis.workshopManagementSystemOUSL.mapper.JobMapper;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
+import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
@@ -11,10 +12,12 @@ import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobRe
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobStatusRepository;
+import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import com.omis.workshopManagementSystemOUSL.service.job.JobService;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,6 +26,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @Transactional
 public class JobServiceImple implements JobService {
@@ -38,6 +42,8 @@ public class JobServiceImple implements JobService {
 
 
     private final JobMapper jobMapper;
+    @Autowired
+    private StatusRepo statusRepo;
 
 
     public JobServiceImple(JobMapper jobMapper) {
@@ -58,8 +64,8 @@ public class JobServiceImple implements JobService {
 
             Job job = jobRepository.save(Job);
 
-            //update job status table whenever new job is created
-            //NOTE: for newly created job : current status is Pending
+            //update job StatusService table whenever new job is created
+            //NOTE: for newly created job : current StatusService is Pending
 
             JobStatus jobStatus = new JobStatus();
             jobStatus.setStatus("Pending");
@@ -71,7 +77,7 @@ public class JobServiceImple implements JobService {
 
             return jobMapper.toJobResponseDTO(job);
         } catch (Exception e) {
-            throw new RuntimeException("Error occurred while creating job and job status", e);
+            throw new RuntimeException("Error occurred while creating job and job StatusService", e);
         }
 
     }
@@ -114,51 +120,38 @@ public class JobServiceImple implements JobService {
     }
 
     @Override
-    public String changeJobStatusByJobRefNo(Long jobId, String status) {
+    public String changeJobStatusByJobRefNo(Long jobId, int statusId) {
 
         try {
-            //insert status entry for job status table
-            JobStatus jobStatus = new JobStatus();
 
-            jobStatus.setStatus(status);
-
-            //fetching created person object from db
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-
-            User user = userRepository.findById(userDetails.getId())
-                    .orElseThrow(() -> new RuntimeException("User not found!"));
-
-            jobStatus.setCreatedPerson(user);
 
             //fetching relevant job object from db
             Job job = jobRepository.findById(jobId).orElseThrow(() -> new RuntimeException("Job not found."));
 
-            // update current status of the job entry in job table
+
+            //get status object
+            Status status = statusRepo.findById(statusId).orElseThrow(() -> new RuntimeException("Status not found."));
+
             job.setCurrentStatus(status);
             jobRepository.save(job);
 
-            jobStatus.setJobId(job);
 
-            jobStatusRepository.save(jobStatus);
-
-            return "job status changed successfully";
+            return "job StatusService changed successfully";
         } catch (Exception e) {
             e.printStackTrace();
-
+            return "job StatusService changed unsuccessful";
         }
 
-        return "job status changed unsuccessful";
     }
 
 
-    @Override
-    public List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status) {
-        return jobRepository.findJobByCurrentStatus(status)
-                .stream()
-                .map(jobMapper::jobResponseShortDTO)
-                .collect(Collectors.toList());
-    }
+//    @Override
+//    public List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status) {
+//        return jobRepository.findJobByCurrentStatus(status)
+//                .stream()
+//                .map(jobMapper::jobResponseShortDTO)
+//                .collect(Collectors.toList());
+//    }
 
     @Override
     public String assignTechnicianToJob(Long jobRefNo, Long technicianId) {
@@ -171,8 +164,9 @@ public class JobServiceImple implements JobService {
         //set technician to the job object
         job.setTechnician(technician);
 
-        //condition: change the job status as "Todo" after technician was assigned to job
-        changeJobStatusByJobRefNo(jobRefNo, "Todo");
+        //condition: change the job StatusService as "Todo" after technician was assigned to job
+        // status Id for to do is 4
+        changeJobStatusByJobRefNo(jobRefNo, 4);
 
         jobRepository.save(job);
         return technician.getUserName();
@@ -186,21 +180,22 @@ public class JobServiceImple implements JobService {
         //remove technician from the job
         job.setTechnician(null);
 
-        //condition: change the job status as "Acknowledged" after technician was unassigned to job
-        changeJobStatusByJobRefNo(jobRefNo, "Acknowledged");
+        //condition: change the job StatusService as "Acknowledged" after technician was unassigned to job
+        // status id for acknowledged is
+        changeJobStatusByJobRefNo(jobRefNo, 3);
 
         jobRepository.save(job);
         return "technician unassigned successfully";
     }
 
 
-    @Override
-    public List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses) {
-        return jobRepository.findByCurrentStatusIn(statuses)
-                .stream()
-                .map(jobMapper::jobResponseShortDTO)
-                .collect(Collectors.toList());
-    }
+//    @Override
+//    public List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses) {
+//        return jobRepository.findByCurrentStatusIn(statuses)
+//                .stream()
+//                .map(jobMapper::jobResponseShortDTO)
+//                .collect(Collectors.toList());
+//    }
 
     @Override
     public List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status) {
@@ -221,7 +216,7 @@ public class JobServiceImple implements JobService {
 
     //get all jobs with filters
     @Override
-    public List<JobResponseShortDTO> findByFilters(List<String> status, Integer departmentId, String sortDirection) {
+    public List<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection) {
         return jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection)
                 .stream()
                 .map(jobMapper::jobResponseShortDTO)
@@ -251,7 +246,7 @@ public class JobServiceImple implements JobService {
 
     //get all jobs assigned to a specific technician:
     @Override
-    public List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<String> status, String sortDirection) {
+    public List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status, String sortDirection) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -267,7 +262,7 @@ public class JobServiceImple implements JobService {
     }
 
     @Override
-    public List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<String> status, String sortDirection) {
+    public List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();

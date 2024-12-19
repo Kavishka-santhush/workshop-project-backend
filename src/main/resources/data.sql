@@ -15,6 +15,18 @@ INSERT INTO items (item_name, serial_no)
 VALUES ('Laptop', 'SN12345'),
        ('Printer', 'SN67890');
 
+-- insert job roles
+INSERT INTO status (status) VALUES
+                                ('pending'),
+                                ('approved'),
+                                ('returned'),
+                                ('to_do'),
+                                ('waiting'),
+                                ('working'),
+                                ('done'),
+                                ('closed');
+
+
 -- DItheM Queries
 INSERT INTO item_type (type, is_deleted, created_on, created_by, updated_on, updated_by)
 VALUES  ('Electronic', false, NOW(), 'system', NOW(), 'system'),

@@ -7,7 +7,7 @@ import java.util.List;
 public interface JobRepositoryCustom {
 
 
-    List<Job> getAllJobsbyFilters(List<String> status, Integer departmentId, String sortDirection);
+    List<Job> getAllJobsbyFilters(List<Integer> status, Integer departmentId, String sortDirection);
 
-    public List<Job> getJobsAssignedToTechnicianWithFilter(List<String> status, Long  technicianId, String sortDirection);
+    public List<Job> getJobsAssignedToTechnicianWithFilter(List<Integer> status, Long  technicianId, String sortDirection);
 }

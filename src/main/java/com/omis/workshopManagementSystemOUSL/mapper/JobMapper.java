@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.mapper;
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
+import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
@@ -10,6 +11,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobRe
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobStatusRepository;
+import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +32,8 @@ public class JobMapper {
     UserRepository userRepository;
     @Autowired
     private JobStatusRepository jobStatusRepository;
+    @Autowired
+    private StatusRepo statusRepo;
 
     public Job toJob(JobCreationDTO dto) {
         var job = new Job();
@@ -59,9 +63,9 @@ public class JobMapper {
                 .orElseThrow(() -> new RuntimeException("Item owner not found!"));
         job.setItemOwner(itemOwner);
 
-        //set current status of the job
-        //for newly created job : current status is Pending
-        job.setCurrentStatus("Pending");
+        //set current StatusService of the job
+        //for newly created job : current StatusService is Pending
+        job.setCurrentStatus(statusRepo.findStatusByStatus(EStatus.pending));
 
         //add other accessories
         job.setAccessories(dto.getOtherAccessories());
@@ -89,10 +93,9 @@ public class JobMapper {
         dto.setJobId(job.getJobId());
         dto.setJobNo(job.getJobNo());
 
-        //retrieve and set latest status of the job
+        //retrieve and set latest StatusService of the job
 
-//        JobStatus jobStatus = jobStatusRepository.findTopByJobIdJobIdOrderByDateDesc(job.getJobId());
-        dto.setStatus(job.getCurrentStatus());
+        dto.setStatus(job.getCurrentStatus().getStatus().toString());
 
         if (job.getItem() != null) {
             dto.setItemSerialNo(job.getItem().getSerialNo() != null ? job.getItem().getSerialNo() : "--");
@@ -160,7 +163,7 @@ public class JobMapper {
         }
 
         dto.setFault(job.getFaultDescription());
-        dto.setCurrentStatus(job.getCurrentStatus());
+        dto.setCurrentStatus(job.getCurrentStatus().getStatus().toString());
 
 
         return dto;

@@ -22,7 +22,7 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
     private EntityManager entityManager;
 
     @Override
-    public List<Job> getAllJobsbyFilters(List<String> status, Integer departmentId, String sortDirection) {
+    public List<Job> getAllJobsbyFilters(List<Integer> status, Integer departmentId, String sortDirection) {
         // Get the CriteriaBuilder from the EntityManager
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
 
@@ -37,8 +37,8 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
 
         // Add filter for statuses if provided
         if (status != null && !status.isEmpty()) {
-            // Use the 'in' method to check if the status is in the list of statuses
-            Predicate statusPredicate = jobRoot.get("currentStatus").in(status);
+            // Use the 'in' method to check if the StatusService is in the list of statuses
+            Predicate statusPredicate = jobRoot.get("currentStatus").get("id").in(status);
             finalPredicate = criteriaBuilder.and(finalPredicate, statusPredicate);
         }
 
@@ -66,7 +66,7 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
     }
 
     @Override
-    public List<Job> getJobsAssignedToTechnicianWithFilter(List<String> status, Long  technicianId, String sortDirection) {
+    public List<Job> getJobsAssignedToTechnicianWithFilter(List<Integer> status, Long  technicianId, String sortDirection) {
 
         // Get the CriteriaBuilder from the EntityManager
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
@@ -88,8 +88,8 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
 
         // Add filter for statuses if provided
         if (status != null && !status.isEmpty()) {
-            // Use the 'in' method to check if the status is in the list of statuses
-            Predicate statusPredicate = jobRoot.get("currentStatus").in(status);
+            // Use the 'in' method to check if the StatusService is in the list of statuses
+            Predicate statusPredicate = jobRoot.get("currentStatus").get("id").in(status);
             finalPredicate = criteriaBuilder.and(finalPredicate, statusPredicate);
         }
 
