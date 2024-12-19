@@ -119,70 +119,70 @@ INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES
 (6, 1), (6, 2), (6, 3), (6, 4), (6, 5),
 (7, 1), (7, 2), (7, 3), (7, 4), (7, 5);
 
-insert into sub_category_type (is_deleted, created_on, deleted_on, id, spec_component_type_id, updated_on, created_by, deleted_by, updated_by, type)
-values  (false, '2024-12-18 14:09:18.816978', null, 1, 1, '2024-12-18 14:09:18.816978', 'system', null, 'system', 'Samsung'),
-        (false, '2024-12-18 14:09:18.816978', null, 2, 1, '2024-12-18 14:09:18.816978', 'system', null, 'system', 'Dell'),
-        (false, null, null, 3, 2, null, null, null, null, 'Inspiron 3520'),
-        (false, null, null, 4, 3, null, null, null, null, '12 Gen'),
-        (false, null, null, 5, 4, null, null, null, null, 'i5'),
-        (false, null, null, 6, 6, null, null, null, null, '512GB'),
-        (false, null, null, 7, 7, null, null, null, null, 'M.2 NVMe'),
-        (false, null, null, 8, 8, null, null, null, null, 'DDR4'),
-        (false, null, null, 9, 10, null, null, null, null, '8GB'),
-        (false, null, null, 10, 11, null, null, null, null, 'Intel UHD Graphics'),
-        (false, null, null, 11, 12, null, null, null, null, 'Windows 11 Home'),
-        (false, null, null, 12, 13, null, null, null, null, '1920×1080'),
-        (false, null, null, 13, 14, null, null, null, null, '41 Wh'),
-        (false, null, null, 14, 15, null, null, null, null, '65W AC'),
-        (false, null, null, 15, 1, null, null, null, null, 'Apple'),
-        (false, null, null, 16, 3, null, null, null, null, '5 Gen'),
-        (false, null, null, 17, 3, null, null, null, null, '6 Gen'),
-        (false, null, null, 18, 3, null, null, null, null, '7 Gen'),
-        (false, null, null, 19, 3, null, null, null, null, '8 Gen'),
-        (false, null, null, 20, 3, null, null, null, null, '10 Gen'),
-        (false, null, null, 21, 3, null, null, null, null, '11 Gen'),
-        (false, null, null, 22, 3, null, null, null, null, '13 Gen'),
-        (false, null, null, 23, 3, null, null, null, null, '14 Gen'),
-        (false, null, null, 24, 4, null, null, null, null, 'i3'),
-        (false, null, null, 25, 4, null, null, null, null, 'i7'),
-        (false, null, null, 26, 4, null, null, null, null, 'i9'),
-        (false, null, null, 27, 5, null, null, null, null, '1TB'),
-        (false, null, null, 28, 5, null, null, null, null, '2TB'),
-        (false, null, null, 29, 6, null, null, null, null, '256GB'),
-        (false, null, null, 30, 6, null, null, null, null, '1TB'),
-        (false, null, null, 31, 7, null, null, null, null, 'SATA'),
-        (false, null, null, 32, 8, null, null, null, null, 'DDR5'),
-        (false, null, null, 33, 10, null, null, null, null, '4GB'),
-        (false, null, null, 34, 10, null, null, null, null, '16GB'),
-        (false, null, null, 35, 10, null, null, null, null, '32GB'),
-        (false, null, null, 36, 12, null, null, null, null, 'Windows 10 Home'),
-        (false, null, null, 37, 2, null, null, null, null, 'Vostro 3520'),
-        (false, null, null, 38, 7, null, null, null, null, '4.0 NVMe'),
-        (false, null, null, 39, 1, null, null, null, null, 'Adata'),
-        (false, null, null, 40, 9, null, null, null, null, '3200Mhz'),
-        (false, null, null, 41, 1, null, null, null, null, 'Corsair'),
-        (false, null, null, 43, 2, null, null, null, null, 'Vengence RGB RS'),
-        (false, null, null, 44, 9, null, null, null, null, '3600MHz'),
-        (false, null, null, 45, 1, null, null, null, null, 'Fantech'),
-        (false, null, null, 46, 2, null, null, null, null, 'Rhasta II G13 Pro Gaming Mouse');
+insert into sub_category_type (is_deleted, created_on, deleted_on, spec_component_type_id, updated_on, created_by, deleted_by, updated_by, type)
+values  (false, '2024-12-18 14:09:18.816978', null, 1, '2024-12-18 14:09:18.816978', 'system', null, 'system', 'Samsung'),
+        (false, '2024-12-18 14:09:18.816978', null, 1, '2024-12-18 14:09:18.816978', 'system', null, 'system', 'Dell'),
+        (false, null, null, 2, null, null, null, null, 'Inspiron 3520'),
+        (false, null, null, 3, null, null, null, null, '12 Gen'),
+        (false, null, null, 4, null, null, null, null, 'i5'),
+        (false, null, null, 6, null, null, null, null, '512GB'),
+        (false, null, null, 7, null, null, null, null, 'M.2 NVMe'),
+        (false, null, null, 8, null, null, null, null, 'DDR4'),
+        (false, null, null, 10, null, null, null, null, '8GB'),
+        (false, null, null, 11, null, null, null, null, 'Intel UHD Graphics'),
+        (false, null, null, 12, null, null, null, null, 'Windows 11 Home'),
+        (false, null, null, 13, null, null, null, null, '1920×1080'),
+        (false, null, null, 14, null, null, null, null, '41 Wh'),
+        (false, null, null, 15, null, null, null, null, '65W AC'),
+        (false, null, null, 1, null, null, null, null, 'Apple'),
+        (false, null, null, 3, null, null, null, null, '5 Gen'),
+        (false, null, null, 3, null, null, null, null, '6 Gen'),
+        (false, null, null, 3, null, null, null, null, '7 Gen'),
+        (false, null, null, 3, null, null, null, null, '8 Gen'),
+        (false, null, null, 3, null, null, null, null, '10 Gen'),
+        (false, null, null, 3, null, null, null, null, '11 Gen'),
+        (false, null, null, 3, null, null, null, null, '13 Gen'),
+        (false, null, null, 3, null, null, null, null, '14 Gen'),
+        (false, null, null, 4, null, null, null, null, 'i3'),
+        (false, null, null, 4, null, null, null, null, 'i7'),
+        (false, null, null, 4, null, null, null, null, 'i9'),
+        (false, null, null, 5, null, null, null, null, '1TB'),
+        (false, null, null, 5, null, null, null, null, '2TB'),
+        (false, null, null, 6, null, null, null, null, '256GB'),
+        (false, null, null, 6, null, null, null, null, '1TB'),
+        (false, null, null, 7, null, null, null, null, 'SATA'),
+        (false, null, null, 8, null, null, null, null, 'DDR5'),
+        (false, null, null, 10, null, null, null, null, '4GB'),
+        (false, null, null, 10, null, null, null, null, '16GB'),
+        (false, null, null, 10, null, null, null, null, '32GB'),
+        (false, null, null, 12, null, null, null, null, 'Windows 10 Home'),
+        (false, null, null, 2, null, null, null, null, 'Vostro 3520'),
+        (false, null, null, 7, null, null, null, null, '4.0 NVMe'),
+        (false, null, null, 1, null, null, null, null, 'Adata'),
+        (false, null, null, 9, null, null, null, null, '3200Mhz'),
+        (false, null, null, 1, null, null, null, null, 'Corsair'),
+        (false, null, null, 2, null, null, null, null, 'Vengence RGB RS'),
+        (false, null, null, 9, null, null, null, null, '3600MHz'),
+        (false, null, null, 1, null, null, null, null, 'Fantech'),
+        (false, null, null, 2, null, null, null, null, 'Rhasta II G13 Pro Gaming Mouse');
 
-insert into specification (is_deleted, is_serial_number_available, created_on, deleted_on, item_sub_type_id, specification_id, updated_on, created_by, deleted_by, updated_by, item_name, specification)
-values  (false, true, null, null, 3, 1, null, null, null, null, 'Dell Inspiron 3520 i5 12 Gen 512GB SDD M.2 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":3},{"key":3,"value":4},{"key":4,"value":5},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":7},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
-        (false, true, null, null, 3, 2, null, null, null, null, 'Dell Vostro 3520 i7 12 Gen 512GB SDD 4.0 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":37},{"key":3,"value":4},{"key":4,"value":25},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":38},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
-        (false, true, null, null, 5, 3, null, null, null, null, 'Adata 16GB DDR4 3200MHz', '[{"key":1,"value":39},{"key":8,"value":8},{"key":9,"value":40},{"key":10,"value":34}]'),
-        (false, true, null, null, 5, 4, null, null, null, null, 'Corsair Vengence RGB RS 8GB DDR4 3600MHz', '[{"key":1,"value":41},{"key":2,"value":43},{"key":10,"value":9},{"key":9,"value":44},{"key":8,"value":8}]'),
-        (false, false, null, null, 8, 5, null, null, null, null, 'Fantech Rhasta II G13 Pro Gaming Mouse', '[{"key":1,"value":45},{"key":2,"value":46}]');
+insert into specification (is_deleted, is_serial_number_available, created_on, deleted_on, item_sub_type_id, updated_on, created_by, deleted_by, updated_by, item_name, specification)
+values  (false, true, null, null, 3, null, null, null, null, 'Dell Inspiron 3520 i5 12 Gen 512GB SDD M.2 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":3},{"key":3,"value":4},{"key":4,"value":5},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":7},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
+        (false, true, null, null, 3, null, null, null, null, 'Dell Vostro 3520 i7 12 Gen 512GB SDD 4.0 NVMe 8GB DDR4 Intel UHD Graphics', '[{"key":1,"value":2},{"key":2,"value":37},{"key":3,"value":4},{"key":4,"value":25},{"key":5,"value":null},{"key":6,"value":6},{"key":7,"value":38},{"key":8,"value":8},{"key":9,"value":null},{"key":10,"value":9},{"key":11,"value":10},{"key":12,"value":11},{"key":13,"value":12},{"key":14,"value":13},{"key":15,"value":14},{"key":16,"value":null},{"key":17,"value":null},{"key":18,"value":null}]'),
+        (false, true, null, null, 5, null, null, null, null, 'Adata 16GB DDR4 3200MHz', '[{"key":1,"value":39},{"key":8,"value":8},{"key":9,"value":40},{"key":10,"value":34}]'),
+        (false, true, null, null, 5, null, null, null, null, 'Corsair Vengence RGB RS 8GB DDR4 3600MHz', '[{"key":1,"value":41},{"key":2,"value":43},{"key":10,"value":9},{"key":9,"value":44},{"key":8,"value":8}]'),
+        (false, false, null, null, 8, null, null, null, null, 'Fantech Rhasta II G13 Pro Gaming Mouse', '[{"key":1,"value":45},{"key":2,"value":46}]');
 
-insert into invoice (invoice_date, is_deleted, created_on, deleted_on, invoiceid, invoice_type, supplier_id, updated_on, created_by, deleted_by, updated_by, invoice_number, purchase_order_no)
+insert into invoice (invoice_date, is_deleted, created_on, deleted_on, invoice_type, supplier_id, updated_on, created_by, deleted_by, updated_by, invoice_number, purchase_order_no)
 values
-    ('2024-12-18', false, null, null, 1, 1, 2, null, null, null, null, 'INV-1', '132'),
-    ('2024-12-18', false, null, null, 2, 2, 1, null, null, null, null, 'INV-2', '143');
+    ('2024-12-18', false, null, null, 1, 2, null, null, null, null, 'INV-1', '132'),
+    ('2024-12-18', false, null, null, 2, 1, null, null, null, null, 'INV-2', '143');
 
 
-insert into invoiceitem (is_deleted, quantity, unitprice, warrentyperiod, created_on, deleted_on, id, invoice_id, specification_id, updated_on, created_by, deleted_by, updated_by)
-values  (false, 5, 2500, 0, null, null, 1, 1, 5, null, null, null, null),
-        (false, 5, 16000, 6, null, null, 2, 1, 4, null, null, null, null),
-        (false, 5, 360000, 12, null, null, 3, 2, 1, null, null, null, null);
+insert into invoiceitem (is_deleted, quantity, unitprice, warrentyperiod, created_on, deleted_on, invoice_id, specification_id, updated_on, created_by, deleted_by, updated_by)
+values  (false, 5, 2500, 0, null, null, 1, 5, null, null, null, null),
+        (false, 5, 16000, 6, null, null, 1, 4, null, null, null, null),
+        (false, 5, 360000, 12, null, null, 2, 1, null, null, null, null);
 
 insert into items (invoice_item_id, specification_id, serial_no)
 values  (2,  4,'ABX23-94JQ7-001'),
