@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.payload.response.invoice;
 
 //import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItemId;
 import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
+import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import lombok.*;
 
@@ -14,12 +15,11 @@ import java.util.List;
 @Setter
 public class InvoiceItemResponseDTO {
     private Long id;
-    private InvoiceResponseDTO invoice;
     private SpecificationResponseDTO specification;
     private int quantity;
     private double unitPrice;
     private int warrantyPeriod;
-    private List<String> serialNumbers;
+    private List<ItemResponseDTO> serialNumbers;
 }
 
 

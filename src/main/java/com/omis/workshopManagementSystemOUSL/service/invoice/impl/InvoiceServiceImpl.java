@@ -10,6 +10,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.type_response.Type
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
 import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.InvoiceTypeRepository;
+import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceItemService;
 import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceService;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
@@ -32,6 +33,8 @@ public class InvoiceServiceImpl implements InvoiceService {
     InvoiceTypeRepository invoiceTypeRepository;
     @Autowired
     private InvoiceRepository invoiceRepository;
+    @Autowired
+    private InvoiceItemService invoiceItemService;
 
 
 
@@ -62,6 +65,8 @@ public class InvoiceServiceImpl implements InvoiceService {
 
         if (invoice.isPresent()) {
             invoiceResponseDTO = modelMapper.map(invoice, InvoiceResponseDTO.class);
+
+            invoiceResponseDTO.setInvoiceItems(invoiceItemService.getAllInvoiceItems(id));
             return invoiceResponseDTO;
         } else {
             return null;
@@ -75,8 +80,11 @@ public class InvoiceServiceImpl implements InvoiceService {
 
         // Convert to a list of InvoiceResponseDTO using ModelMapper
         return invoices.stream()
-                .map(invoice -> modelMapper.map(invoice, InvoiceResponseDTO.class))
+                .map(invoice -> {
+                    InvoiceResponseDTO invoiceResponseDTO = modelMapper.map(invoice, InvoiceResponseDTO.class);
+                    invoiceResponseDTO.setInvoiceItems(invoiceItemService.getAllInvoiceItems(invoiceResponseDTO.getInvoiceId()));
+                    return invoiceResponseDTO;
+                })
                 .collect(Collectors.toList());
     }
-
 }

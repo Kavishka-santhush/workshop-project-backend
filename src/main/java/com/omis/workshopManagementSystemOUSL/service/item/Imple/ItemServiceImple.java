@@ -31,8 +31,11 @@ public class ItemServiceImple implements ItemService {
     private InvoiceItemRepository invoiceItemRepository;
 
     @Override
-    public List<Item> searchItemByIdSerialNo(String serialNo) {
-        return itemRepository.findBySerialNoContainingIgnoreCase(serialNo);
+    public List<ItemResponseDTO> searchItemByIdSerialNo(String serialNo) {
+        List<ItemResponseDTO> itemResponseDTOS = itemRepository.findBySerialNoContainingIgnoreCase(serialNo).stream()
+                .map(item -> modelMapper.map(item, ItemResponseDTO.class))
+                .collect(Collectors.toList());
+        return itemResponseDTOS;
     }
 
     @Override
@@ -70,9 +73,9 @@ public class ItemServiceImple implements ItemService {
     }
 
     @Override
-    public List<String> saveSerialNumbers(List<String> serialNumbers, Long specificationId, Long invoiceItemId) {
+    public List<ItemResponseDTO> saveSerialNumbers(List<String> serialNumbers, Long specificationId, Long invoiceItemId) {
         // List to keep track of saved serial numbers
-        List<String> savedSerialNumbers = new ArrayList<>();
+        List<ItemResponseDTO> savedSerialNumbers = new ArrayList<>();
 
         for (String serialNo : serialNumbers) {
             // Assuming you have an entity class and repository to save serial numbers
@@ -85,10 +88,18 @@ public class ItemServiceImple implements ItemService {
             Item savedEntity = itemRepository.save(item);
 
             // Add the saved serial number to the list
-            savedSerialNumbers.add(savedEntity.getSerialNo());
+            savedSerialNumbers.add(modelMapper.map(savedEntity, ItemResponseDTO.class));
         }
 
         return savedSerialNumbers; // Return the list of saved serial numbers
+    }
+
+    @Override
+    public List<ItemResponseDTO> getAllByInvoiceItemId(Long invoiceItemId) {
+        List<Item> itemResponseDTOS = itemRepository.findAllByInvoiceItem(invoiceItemRepository.getReferenceById(invoiceItemId));
+        return itemResponseDTOS.stream()
+                .map(item -> modelMapper.map(item, ItemResponseDTO.class))
+                .collect(Collectors.toList());
     }
 
 }

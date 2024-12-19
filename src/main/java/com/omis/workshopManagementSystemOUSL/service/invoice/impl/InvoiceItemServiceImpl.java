@@ -4,6 +4,7 @@ import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
 import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceItemRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceItemResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
@@ -59,13 +60,24 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
         InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
         invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(invoiceItemRequestDTO.getSpecificationId()));
 
-        List<String> savedSerialNumbers = itemService.saveSerialNumbers(invoiceItemRequestDTO.getSerialNumbers(), invoiceItemRequestDTO.getSpecificationId(), invoiceItem.getId());
+        List<ItemResponseDTO> savedSerialNumbers = itemService.saveSerialNumbers(invoiceItemRequestDTO.getSerialNumbers(), invoiceItemRequestDTO.getSpecificationId(), invoiceItem.getId());
         invoiceItemResponseDTO.setSerialNumbers(savedSerialNumbers);
 
         return invoiceItemResponseDTO;
     }
 
+    @Override
+    public List<InvoiceItemResponseDTO> getAllInvoiceItems(Long invoiceId) {
+        List<InvoiceItem> invoiceItems = invoiceItemRepository.findAllByInvoiceAndIsDeletedFalse(invoiceRepository.getReferenceById(invoiceId));
+        return invoiceItems.stream().map(item -> {
+            InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(item, InvoiceItemResponseDTO.class);
+            invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(item.getSpecification().getId()));
+            invoiceItemResponseDTO.setSerialNumbers(itemService.getAllByInvoiceItemId(item.getId()));
+            return invoiceItemResponseDTO;
+        }).collect(Collectors.toList());
+    }
 
+    @Override
     public List<InvoiceItemResponseDTO> saveInvoiceItems(List<InvoiceItemRequestDTO> invoiceItemRequestDTOList) {
 
         // Fetch the invoice based on the provided ID in the first request DTO

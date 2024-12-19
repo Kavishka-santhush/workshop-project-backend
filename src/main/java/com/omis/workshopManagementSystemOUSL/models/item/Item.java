@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.models.item;
 
+import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import jakarta.persistence.*;
@@ -13,7 +14,7 @@ import lombok.NonNull;
 @AllArgsConstructor
 @Entity
 @Table(name = "items")
-public class Item {
+public class Item extends AuditorEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
