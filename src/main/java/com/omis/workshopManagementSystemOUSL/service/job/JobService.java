@@ -41,5 +41,7 @@ public interface JobService {
 
     List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status,String sortDirection);
 
+    void updateDueDate(Long jobId, String newDueDate) throws Exception;
+
     List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection);
 }

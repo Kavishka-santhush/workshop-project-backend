@@ -124,6 +124,16 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @PutMapping("/changeDueDate")
+    public ResponseEntity<String> changeDueDate(@RequestParam Long jobId, @RequestParam String newDueDate) {
+        try {
+            jobService.updateDueDate(jobId, newDueDate);
+            return ResponseEntity.ok("Due date updated successfully.");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to update due date.");
+        }
+    }
+
     @PostMapping("/assignTechnician")
     public ResponseEntity<ApiResponse<String>> assignTechnicianToJob(@RequestParam Long jobId, @RequestParam Long technicianId) {
         String result = jobService.assignTechnicianToJob(jobId, technicianId);
