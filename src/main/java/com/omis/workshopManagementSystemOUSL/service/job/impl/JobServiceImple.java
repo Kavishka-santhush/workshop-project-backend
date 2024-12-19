@@ -20,6 +20,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -177,7 +179,18 @@ public class JobServiceImple implements JobService {
         jobRepository.save(job);
         return technician.getUserName();
     }
+    @Override
+    public void updateDueDate(Long jobId, String newDueDate) throws Exception {
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(() -> new Exception("Job not found with ID: " + jobId));
 
+        // Parse the date string
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
+        LocalDateTime parsedDate = LocalDateTime.parse(newDueDate, formatter);
+
+        job.setJobDueDate(parsedDate);
+        jobRepository.save(job);
+    }
     @Override
     public String unassignTechnicianFromJob(Long jobRefNo) {
         // get the relevant job
