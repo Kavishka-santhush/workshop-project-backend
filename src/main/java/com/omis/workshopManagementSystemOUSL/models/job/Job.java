@@ -79,7 +79,7 @@ public class Job {
     @Column(name = "extension_no")
     private String extensionNo;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "current_status")
     private Status currentStatus;
 
