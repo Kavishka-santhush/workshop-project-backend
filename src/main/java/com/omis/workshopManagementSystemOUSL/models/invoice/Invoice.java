@@ -30,7 +30,7 @@ public class Invoice extends AuditorEntity {
     @Column(name = "invoice_date")
     private LocalDate invoiceDate;
 
-    @Column(name = "purchase_order_no")
+    @Column(name = "purchase_order_no", unique = true)
     private String purchaseOrderNo;
 
     @NonNull

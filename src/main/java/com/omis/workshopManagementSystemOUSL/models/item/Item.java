@@ -24,6 +24,9 @@ public class Item extends AuditorEntity {
     @Column(name = "serial_no", unique = true) // Ensure serial number is unique
     private String serialNo;
 
+    @Column(name = "status")
+    private Boolean status = false;
+
     @NonNull
     @ManyToOne
     @JoinColumn(name = "specification_id")

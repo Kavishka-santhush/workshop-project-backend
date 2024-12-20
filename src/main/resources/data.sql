@@ -185,14 +185,14 @@ values  (false, 5, 2500, 0, null, null, 1, 5, null, 'system', null, 'system'),
         (false, 5, 16000, 6, null, null, 1, 4, null, 'system', null, 'system'),
         (false, 5, 360000, 12, null, null, 2, 1, null, 'system', null, 'system');
 
-insert into items (invoice_item_id, specification_id, serial_no, is_deleted, updated_on, created_by, deleted_by, updated_by)
-values  (2,  4,'ABX23-94JQ7-001', false, null, 'system', null, 'system'),
-        (2, 4, 'ZX78-QW12L-AX90', false, null, 'system', null, 'system'),
-        (2, 4, 'HJ45-PT98V-YZ56', false, null, 'system', null, 'system'),
-        (2, 4, 'R2D2-C3P0-22G9', false, null, 'system', null, 'system'),
-        (2, 4, 'PLNK-8472-KW12', false, null, 'system', null, 'system'),
-        (3, 1, 'XYNW-1458-ZQB3', false, null, 'system', null, 'system'),
-        (3, 1, 'TRG92-LX45-MN78', false, null, 'system', null, 'system'),
-        (3, 1, 'VT45-YK32-RW89', false, null, 'system', null, 'system'),
-        (3, 1, 'DLX22-3RWP-QA56', false, null, 'system', null, 'system'),
-        (3, 1, 'KM45-89LT-ZX34', false, null, 'system', null, 'system');
+insert into items (invoice_item_id, specification_id, serial_no, status, is_deleted, updated_on, created_by, deleted_by, updated_by)
+values  (2,  4,'ABX23-94JQ7-001', false, false, null, 'system', null, 'system'),
+        (2, 4, 'ZX78-QW12L-AX90', false, false, null, 'system', null, 'system'),
+        (2, 4, 'HJ45-PT98V-YZ56', false, false, null, 'system', null, 'system'),
+        (2, 4, 'R2D2-C3P0-22G9', false, false, null, 'system', null, 'system'),
+        (2, 4, 'PLNK-8472-KW12', false, false, null, 'system', null, 'system'),
+        (3, 1, 'XYNW-1458-ZQB3', false, false, null, 'system', null, 'system'),
+        (3, 1, 'TRG92-LX45-MN78', false, false, null, 'system', null, 'system'),
+        (3, 1, 'VT45-YK32-RW89', false, false, null, 'system', null, 'system'),
+        (3, 1, 'DLX22-3RWP-QA56', false, false, null, 'system', null, 'system'),
+        (3, 1, 'KM45-89LT-ZX34', false, false, null, 'system', null, 'system');

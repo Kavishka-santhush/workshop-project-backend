@@ -69,7 +69,7 @@ public class InvoiceTypeServiceImple implements InvoiceTypeService {
         // Check if a type with the same name already exists
         invoiceTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName)
                 .ifPresent(existingCategory -> {
-                    throw new IllegalArgumentException("Type already exists with name: " + normalizedCategoryName);
+                    throw new RuntimeException("Type already exists with name: " + normalizedCategoryName);
                 });
 
         // Create a new Type object

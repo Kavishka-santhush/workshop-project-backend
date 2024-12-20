@@ -56,5 +56,12 @@ public class InvoiceController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @DeleteMapping("/delete")
+    public ResponseEntity<ApiResponse<String>> deleteInvoice(@RequestParam Long invoice_id) {
+        String invoiceResponseDTO = invoiceServiceImple.deleteInvoice(invoice_id);
+        ApiResponse<String> response = new ApiResponse<>(invoiceResponseDTO, "Order Deleted Successfully");
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 
 }

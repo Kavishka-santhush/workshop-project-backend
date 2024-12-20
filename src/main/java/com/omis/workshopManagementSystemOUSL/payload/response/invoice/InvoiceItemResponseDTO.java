@@ -15,6 +15,7 @@ import java.util.List;
 @Setter
 public class InvoiceItemResponseDTO {
     private Long id;
+    private long invoiceId;
     private SpecificationResponseDTO specification;
     private int quantity;
     private double unitPrice;

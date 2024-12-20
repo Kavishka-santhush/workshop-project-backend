@@ -2,9 +2,11 @@ package com.omis.workshopManagementSystemOUSL.service.invoice.impl;
 
 
 import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
+import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
 import com.omis.workshopManagementSystemOUSL.models.type.InvoiceType;
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
@@ -12,6 +14,7 @@ import com.omis.workshopManagementSystemOUSL.repository.supplier.SupplierReposit
 import com.omis.workshopManagementSystemOUSL.repository.type.InvoiceTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceItemService;
 import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceService;
+import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,4 +90,33 @@ public class InvoiceServiceImpl implements InvoiceService {
                 })
                 .collect(Collectors.toList());
     }
+
+    public String deleteInvoice(Long id) {
+        Optional<Invoice> invoiceOptional = invoiceRepository.findById(id);
+        if (invoiceOptional.isPresent()) {
+            Invoice invoice = invoiceOptional.get();
+
+            List<InvoiceItemResponseDTO> invoiceItems = invoiceItemService.getAllInvoiceItems(id);
+
+            // Check if all serial numbers in all invoice items have status false
+            boolean allItemsStatusFalse = invoiceItems
+                    .stream()
+                    .allMatch(invoiceItem ->
+                            invoiceItem.getSerialNumbers().stream().allMatch(serialNumber -> !serialNumber.getStatus())
+                    );
+
+            if (allItemsStatusFalse) {
+                // Proceed with deleting the invoice
+                invoice.setIsDeleted(true);
+                invoiceRepository.save(invoice);
+            } else {
+                throw new RuntimeException("Cannot delete invoice. Some items have already used in the invoice.");
+            }
+        } else {
+            throw new ResourceNotFoundException("Invoice not found");
+        }
+        return null;
+    }
+
+
 }
