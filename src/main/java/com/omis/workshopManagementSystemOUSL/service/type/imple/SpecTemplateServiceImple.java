@@ -8,6 +8,7 @@ import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRe
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.CustomException;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import jakarta.transaction.Transactional;
 import org.modelmapper.internal.bytebuddy.implementation.bytecode.Throw;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,7 @@ import java.util.HashSet;
 import java.util.List;
 
 @Service
+@Transactional
 public class SpecTemplateServiceImple implements SpecTemplateService {
 
     @Autowired

@@ -11,6 +11,7 @@ import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.ItemSubTypeService;
 import com.omis.workshopManagementSystemOUSL.service.type.ItemTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
     @Autowired

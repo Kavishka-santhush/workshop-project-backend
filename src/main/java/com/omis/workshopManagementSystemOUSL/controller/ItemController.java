@@ -21,10 +21,10 @@ public class ItemController {
     private ItemService itemService;
 
 
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<List<Item>>> searchItemBySerialNo(@RequestParam String serialNo) {
-        List<Item> items = itemService.searchItemByIdSerialNo(serialNo);
-        ApiResponse<List<Item>> response = new ApiResponse<>(HttpStatus.OK.value(), "items fetched successfully", items);
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> searchUserByName(@RequestParam String serialNo) {
+        List<ItemResponseDTO> items = itemService.searchItemByIdSerialNo(serialNo);
+        ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "items fetched successfully", items);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
@@ -33,7 +33,6 @@ public class ItemController {
         ItemResponseDTO itemResponseDTO = itemService.saveItem(itemRequestDTO);
         ApiResponse<ItemResponseDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Item Added successfully" , itemResponseDTO);
         return new ResponseEntity<>(response, HttpStatus.OK);
-
     }
 
     @GetMapping("/getItem/{id}")
