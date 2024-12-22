@@ -142,7 +142,7 @@ public class JobMapper {
         FullJobDetailsDTO dto = new FullJobDetailsDTO();
         dto.setJobId(job.getJobId());
         dto.setJobNo(job.getJobNo());
-        dto.setItemName(job.getItem().getItemName());
+        dto.setItemName(job.getItem().getInvoiceItem().getSpecification().getItemName());
         dto.setItemSerialNo(job.getItem().getSerialNo());
 
         // Define the date format  want to use for LocalDateTime

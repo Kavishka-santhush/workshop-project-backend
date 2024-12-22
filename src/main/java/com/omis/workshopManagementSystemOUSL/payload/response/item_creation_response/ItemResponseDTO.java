@@ -9,13 +9,11 @@ import lombok.Setter;
 @Getter
 @NoArgsConstructor
 public class ItemResponseDTO {
-
     private Long itemId;
     private String serialNo;
     private Boolean status;
     private Long specificationId;
     private Long invoiceItemId;
-
 }
 
 

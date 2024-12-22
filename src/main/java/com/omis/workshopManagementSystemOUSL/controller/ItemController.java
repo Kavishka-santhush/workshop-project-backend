@@ -21,7 +21,7 @@ public class ItemController {
     private ItemService itemService;
 
 
-    @GetMapping("/search")
+    @PostMapping("/search")
     public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> searchUserByName(@RequestParam String serialNo) {
         List<ItemResponseDTO> items = itemService.searchItemByIdSerialNo(serialNo);
         ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "items fetched successfully", items);
@@ -35,7 +35,7 @@ public class ItemController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/getItem/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ItemResponseDTO>> getItemByID(@PathVariable long id) {
         ItemResponseDTO itemResponseDTO = itemService.getItemById(id);
 

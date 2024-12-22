@@ -250,9 +250,9 @@ public class JobServiceImple implements JobService {
 
         return results.stream()
                 .map(record -> new ItemSpareShortDetailsDTO(
-                        (Long) record[2],
+                        (Long) record[0],
                         (String) record[1],
-                        (String) record[0]
+                        (String) record[2]
                 ))
                 .collect(Collectors.toList());
     }

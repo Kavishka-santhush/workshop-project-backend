@@ -24,17 +24,23 @@ INSERT INTO roles (name) VALUES ('ROLE_TECHNICIAN');
 INSERT INTO roles (name) VALUES ('ROLE_HEAD_STAFF');
 INSERT INTO roles (name) VALUES ('ROLE_NORMAL_STAFF');
 
---
-
--- get the role for specific user
-SELECT roles.name AS role
-FROM user_roles
-         JOIN roles ON user_roles.role_id = roles.id
-WHERE user_roles.user_id = 1;
-
--- get notes by userid
+-- Insert department data
+INSERT INTO departments (depratment_name) VALUES ('IT');
+INSERT INTO departments (depratment_name) VALUES ('Engineering');
+INSERT INTO departments (depratment_name) VALUES ('Science');
+INSERT INTO departments (depratment_name) VALUES ('Management');
 
 
+-- insert job roles
+INSERT INTO status (status) VALUES
+                                ('pending'),
+                                ('approved'),
+                                ('returned'),
+                                ('to_do'),
+                                ('waiting'),
+                                ('working'),
+                                ('done'),
+                                ('closed');
 
 
 

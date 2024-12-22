@@ -24,7 +24,7 @@ public interface JobRepository extends JpaRepository<Job, Long>,JobRepositoryCus
     List<Job> findByCurrentStatusIn(@Param("statuses") List<String> statuses);
 
     //get all spare parts assigned to the job
-    @Query("SELECT  i.serialNo , i.itemName, js.id  FROM JobSparePart js INNER JOIN  Job j ON js.jobId = j.jobId INNER JOIN Item i ON js.itemId = i.itemId WHERE j.jobId = :jobId")
+    @Query("SELECT  js.id,i.serialNo,i.specification.itemName FROM JobSparePart js INNER JOIN  Job j ON js.jobId = j.jobId INNER JOIN Item i ON js.itemId = i.itemId WHERE j.jobId = :jobId")
     List<Object[]> findAllSparePartsByJobId(@Param("jobId") Long jobId);
 
 }
