@@ -59,9 +59,14 @@ public class InvoiceController {
     @DeleteMapping("/delete")
     public ResponseEntity<ApiResponse<String>> deleteInvoice(@RequestParam Long invoice_id) {
         String invoiceResponseDTO = invoiceServiceImple.deleteInvoice(invoice_id);
-        ApiResponse<String> response = new ApiResponse<>(invoiceResponseDTO, "Order Deleted Successfully");
+        ApiResponse<String> response = new ApiResponse<>(invoiceResponseDTO, "Invoice Deleted Successfully");
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-
+    @PatchMapping("/update")
+    public ResponseEntity<ApiResponse<InvoiceResponseDTO>> updateInvoice(@RequestBody InvoiceRequestDTO invoiceRequestDTO) {
+        InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.saveInvoice(invoiceRequestDTO);
+        ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(invoiceResponseDTO, "Invoice Updated Successfully");
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
 }
