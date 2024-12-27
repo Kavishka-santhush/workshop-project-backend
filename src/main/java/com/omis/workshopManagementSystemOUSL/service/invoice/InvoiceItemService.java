@@ -9,8 +9,8 @@ public interface InvoiceItemService {
 
 
     InvoiceItemResponseDTO saveInvoiceItem(InvoiceItemRequestDTO invoiceItemRequestDTO);
-    public List<InvoiceItemResponseDTO> saveInvoiceItems(List<InvoiceItemRequestDTO> invoiceItemRequestDTOList);
-
+    List<InvoiceItemResponseDTO> getAllInvoiceItems(Long invoiceId);
+    List<InvoiceItemResponseDTO> saveInvoiceItems(List<InvoiceItemRequestDTO> invoiceItemRequestDTOList);
 
 
 }

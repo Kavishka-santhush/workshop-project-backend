@@ -76,7 +76,7 @@ public class JobMapper {
         jobResponseDTO.setFaultDescription(job.getFaultDescription());
         jobResponseDTO.setJobCreatedPersonId(job.getCreatedPerson().getUserId());
         jobResponseDTO.setJobCreatedPersonName(job.getCreatedPerson().getFullName());
-        jobResponseDTO.setItemName(job.getItem().getItemName());
+        jobResponseDTO.setItemName(job.getItem().getSpecification().getItemName());
         jobResponseDTO.setItemSerialNo(job.getItem().getSerialNo());
 
         return jobResponseDTO;
@@ -95,7 +95,7 @@ public class JobMapper {
 
         if (job.getItem() != null) {
             dto.setItemSerialNo(job.getItem().getSerialNo() != null ? job.getItem().getSerialNo() : "--");
-            dto.setItemName(job.getItem().getItemName() != null ? job.getItem().getItemName() : "--");
+            dto.setItemName(job.getItem().getSpecification().getItemName() != null ? job.getItem().getSpecification().getItemName() : "--");
         } else {
             dto.setItemSerialNo("--");
             dto.setItemName("--");
