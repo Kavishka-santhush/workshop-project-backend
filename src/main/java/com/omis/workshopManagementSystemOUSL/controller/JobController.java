@@ -62,10 +62,16 @@ public class JobController {
     }
 
 
-
     @GetMapping("/byStatuses")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatuses(@RequestParam List<String> statuses) {
         List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatuses(statuses);
+        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/getByFilter")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<String> status, @RequestParam(required = false) Integer departmentId,  @RequestParam(defaultValue = "desc") String sortDirection) {
+        List<JobResponseShortDTO> jobs = jobService.findByFilters(status, departmentId, sortDirection);
         ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
@@ -106,6 +112,8 @@ public class JobController {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+
 
 
 }

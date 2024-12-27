@@ -13,4 +13,5 @@ public class JobCreationDTO {
     private String faultDescription;
     private String itemSerialNo;
     private Long itemOwnerId;
+    private String otherAccessories;
 }
