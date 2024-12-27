@@ -116,7 +116,7 @@ INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES
 (4, 6), (4, 7), (4, 8), (4, 9), (4, 10),
 
 (5, 1), (5, 2), (5, 3), (5, 4), (5, 5),
-(6, 1), (6, 2), (6, 3), (6, 4), (6, 5),
+(6, 1), (6, 2), (6, 13), (6, 19), (6, 21),
 (7, 1), (7, 2), (7, 3), (7, 4), (7, 5);
 
 insert into sub_category_type (is_deleted, created_on, deleted_on, spec_component_type_id, updated_on, created_by, deleted_by, updated_by, type)
