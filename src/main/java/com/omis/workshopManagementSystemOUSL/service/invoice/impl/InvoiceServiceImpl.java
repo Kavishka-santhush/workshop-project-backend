@@ -69,25 +69,24 @@ public class InvoiceServiceImpl implements InvoiceService {
     @Override
     @Transactional
     public InvoiceResponseDTO updateInvoice(InvoiceRequestDTO invoiceRequestDTO) {
-        // Check if the Invoice exists
-        Invoice existingInvoice = invoiceRepository.findById(invoiceRequestDTO.getInvoiceId())
-                .orElseThrow(() -> new RuntimeException("Invoice with ID " + invoiceRequestDTO.getInvoiceId() + " not found"));
-
-        // Update fields from InvoiceRequestDTO
-        modelMapper.map(invoiceRequestDTO, existingInvoice);
+        // Map InvoiceRequestDTO to Invoice using ModelMapper
+        Invoice invoice = modelMapper.map(invoiceRequestDTO, Invoice.class);
 
         // Resolve and set the Supplier and InvoiceType entities
-        existingInvoice.setSupplier(supplierRepository.findById(invoiceRequestDTO.getSupplierId())
-                .orElseThrow(() -> new RuntimeException("Supplier with ID " + invoiceRequestDTO.getSupplierId() + " not found")));
-        existingInvoice.setInvoiceType(invoiceTypeRepository.findById(invoiceRequestDTO.getInvoiceTypeId())
-                .orElseThrow(() -> new RuntimeException("Invoice Type with ID " + invoiceRequestDTO.getInvoiceTypeId() + " not found")));
+        invoice.setSupplier(supplierRepository.findById(invoiceRequestDTO.getSupplierId())
+                .orElseThrow(() -> new RuntimeException("Supplier not found")));
+        invoice.setInvoiceType(invoiceTypeRepository.findById(invoiceRequestDTO.getInvoiceTypeId())
+                .orElseThrow(() -> new RuntimeException("Invoice Type not found")));
 
         // Save the updated Invoice entity
-        Invoice updatedInvoice = invoiceRepository.save(existingInvoice);
+        Invoice updatedInvoice = invoiceRepository.save(invoice);
 
         // Map the updated Invoice entity to InvoiceResponseDTO
-        return modelMapper.map(updatedInvoice, InvoiceResponseDTO.class);
+        InvoiceResponseDTO invoiceResponseDTO = modelMapper.map(updatedInvoice, InvoiceResponseDTO.class);
+        invoiceResponseDTO.setInvoiceItems(invoiceItemService.getAllInvoiceItems(invoiceRequestDTO.getInvoiceId()));
+        return invoiceResponseDTO;
     }
+
 
 
     @Override

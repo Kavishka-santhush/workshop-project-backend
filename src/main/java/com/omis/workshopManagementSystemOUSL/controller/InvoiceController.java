@@ -65,7 +65,7 @@ public class InvoiceController {
 
     @PatchMapping("/update")
     public ResponseEntity<ApiResponse<InvoiceResponseDTO>> updateInvoice(@RequestBody InvoiceRequestDTO invoiceRequestDTO) {
-        InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.saveInvoice(invoiceRequestDTO);
+        InvoiceResponseDTO invoiceResponseDTO = invoiceServiceImple.updateInvoice(invoiceRequestDTO);
         ApiResponse<InvoiceResponseDTO> response = new ApiResponse<>(invoiceResponseDTO, "Invoice Updated Successfully");
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
