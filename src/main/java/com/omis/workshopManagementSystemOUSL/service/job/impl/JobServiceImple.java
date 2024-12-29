@@ -189,10 +189,7 @@ public class JobServiceImple implements JobService {
         jobRepository.save(job);
     }
 
-    @Override
-    public List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection) {
-        return List.of();
-    }
+
 
     @Override
     public String unassignTechnicianFromJob(Long jobRefNo) {
@@ -290,20 +287,27 @@ public class JobServiceImple implements JobService {
 
     }
 
-//    @Override
-//    public List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection) {
-//
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-//
-//        //get the logged users dept Id
-//        Integer departmentId = userRepository.findDepartmentIdByUserId(userDetails.getId());
-//
-//        return jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, )
-//                .stream()
-//                .map(jobMapper::jobResponseShortDTO)
-//                .collect(Collectors.toList());
-//    }
+    @Override
+    public Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection, Pageable pageable) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+        // Get the logged-in user's department ID
+        Integer departmentId = userRepository.findDepartmentIdByUserId(userDetails.getId());
+
+        // Fetch jobs with pagination from the repository
+        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable);
+
+        // Map the Job entities to JobResponseShortDTO
+        List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()
+                .map(jobMapper::jobResponseShortDTO)
+                .collect(Collectors.toList());
+
+        // Return a Page of JobResponseShortDTO
+        return new PageImpl<>(jobResponseShortDTOs, pageable, jobsPage.getTotalElements());
+    }
+
 
 
 }

@@ -113,9 +113,13 @@ public class JobController {
     }
 
     @GetMapping("/getJobsOfDepartment")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getJobsOfDepartment(@RequestParam(required = false) List<Integer> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
-        List<JobResponseShortDTO> jobs = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection);
-        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> getJobsOfDepartment
+            (@RequestParam(required = false) List<Integer> status,
+             @RequestParam(defaultValue = "desc") String sortDirection,
+             Pageable pageable) {
+
+        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection,pageable);
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

@@ -163,7 +163,17 @@ public class JobMapper {
         }
 
         dto.setFault(job.getFaultDescription());
+
         dto.setCurrentStatus(job.getCurrentStatus().getStatus().toString());
+
+        //Warranty Details
+
+//        dto.setWarrantyStatus();
+        dto.setSupplierName(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierName());
+        dto.setSupplierAddress(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierAddress());
+        dto.setSupplierPhone(job.getItem().getInvoiceItem().getInvoice().getSupplier().getContactNumber());
+
+
 
 
         return dto;

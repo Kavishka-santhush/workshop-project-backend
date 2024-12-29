@@ -5,10 +5,10 @@ INSERT INTO roles (name) VALUES ('ROLE_HEAD_STAFF');
 INSERT INTO roles (name) VALUES ('ROLE_NORMAL_STAFF');
 
 -- Insert department data
-INSERT INTO departments (depratment_name) VALUES ('IT');
-INSERT INTO departments (depratment_name) VALUES ('Engineering');
-INSERT INTO departments (depratment_name) VALUES ('Science');
-INSERT INTO departments (depratment_name) VALUES ('Management');
+INSERT INTO departments (department_name) VALUES ('IT');
+INSERT INTO departments (department_name) VALUES ('Engineering');
+INSERT INTO departments (department_name) VALUES ('Science');
+INSERT INTO departments (department_name) VALUES ('Management');
 
 
 -- insert job roles

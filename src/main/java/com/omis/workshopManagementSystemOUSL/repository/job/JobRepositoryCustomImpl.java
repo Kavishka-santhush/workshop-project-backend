@@ -25,53 +25,67 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
 
     @Override
     public Page<Job> getAllJobsbyFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable) {
-        // Get the CriteriaBuilder from the EntityManager
+        // Get the CriteriaBuilder
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
 
-        // Create the CriteriaQuery object for the Job entity
+        // Build the main query for fetching paginated jobs
         CriteriaQuery<Job> criteriaQuery = criteriaBuilder.createQuery(Job.class);
-
-        // Define the root of the query (the Job entity)
         Root<Job> jobRoot = criteriaQuery.from(Job.class);
 
-        // List to hold predicates for the query conditions
-        Predicate finalPredicate = criteriaBuilder.conjunction(); // Starts with a true condition
+        // Generate predicates for the main query
+        Predicate finalPredicate = criteriaBuilder.conjunction();
 
-        // Add filter for statuses if provided
         if (status != null && !status.isEmpty()) {
             Predicate statusPredicate = jobRoot.get("currentStatus").get("id").in(status);
             finalPredicate = criteriaBuilder.and(finalPredicate, statusPredicate);
         }
 
-        // Add filter for departmentId if provided
         if (departmentId != null) {
-            Predicate departmentPredicate = criteriaBuilder.equal(jobRoot.get("createdPerson")
-                    .get("department").get("departmentId"), departmentId);
+            Predicate departmentPredicate = criteriaBuilder.equal(
+                    jobRoot.get("createdPerson").get("department").get("departmentId"), departmentId);
             finalPredicate = criteriaBuilder.and(finalPredicate, departmentPredicate);
         }
 
         // Apply the filters to the query
         criteriaQuery.select(jobRoot).where(finalPredicate);
 
-        // Sorting logic
+        // Add sorting logic
         if (sortDirection == null || sortDirection.equalsIgnoreCase("desc")) {
             criteriaQuery.orderBy(criteriaBuilder.desc(jobRoot.get("createdDate")));
         } else if (sortDirection.equalsIgnoreCase("asc")) {
             criteriaQuery.orderBy(criteriaBuilder.asc(jobRoot.get("createdDate")));
         }
 
-        // Apply pagination using Pageable
+        // Fetch paginated results
         List<Job> jobs = entityManager.createQuery(criteriaQuery)
-                .setFirstResult((int) pageable.getOffset())  // Pagination offset
-                .setMaxResults(pageable.getPageSize())      // Pagination size
+                .setFirstResult((int) pageable.getOffset())
+                .setMaxResults(pageable.getPageSize())
                 .getResultList();
 
-        // Count the total number of matching records (for pagination metadata)
+        // Build the count query for total number of matching records
         CriteriaQuery<Long> countQuery = criteriaBuilder.createQuery(Long.class);
         Root<Job> countRoot = countQuery.from(Job.class);
-        countQuery.select(criteriaBuilder.count(countRoot)).where(finalPredicate);
+
+        // Generate a new `finalPredicate` for the count query
+        Predicate countPredicate = criteriaBuilder.conjunction();
+        if (status != null && !status.isEmpty()) {
+            Predicate statusPredicate = countRoot.get("currentStatus").get("id").in(status);
+            countPredicate = criteriaBuilder.and(countPredicate, statusPredicate);
+        }
+
+        if (departmentId != null) {
+            Predicate departmentPredicate = criteriaBuilder.equal(
+                    countRoot.get("createdPerson").get("department").get("departmentId"), departmentId);
+            countPredicate = criteriaBuilder.and(countPredicate, departmentPredicate);
+        }
+
+        // Apply the filters to the count query
+        countQuery.select(criteriaBuilder.count(countRoot)).where(countPredicate);
+
+        // Get the total count of filtered records
         Long totalCount = entityManager.createQuery(countQuery).getSingleResult();
 
+        // Return the paginated results
         return new PageImpl<>(jobs, pageable, totalCount);
     }
 

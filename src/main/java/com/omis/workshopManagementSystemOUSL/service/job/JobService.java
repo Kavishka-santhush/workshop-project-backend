@@ -45,5 +45,5 @@ public interface JobService {
 
     void updateDueDate(Long jobId, String newDueDate) throws Exception;
 
-    List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection);
+    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection,Pageable pageable);
 }
