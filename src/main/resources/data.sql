@@ -1,3 +1,6 @@
+
+
+
 -- insert roles
 INSERT INTO roles (name) VALUES ('ROLE_MANAGER');
 INSERT INTO roles (name) VALUES ('ROLE_TECHNICIAN');
@@ -10,6 +13,7 @@ INSERT INTO departments (department_name) VALUES ('Engineering');
 INSERT INTO departments (department_name) VALUES ('Science');
 INSERT INTO departments (department_name) VALUES ('Management');
 
+-- get notes by userid
 
 -- insert job roles
 INSERT INTO status (status) VALUES
