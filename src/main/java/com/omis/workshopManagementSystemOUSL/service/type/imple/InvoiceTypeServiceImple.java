@@ -5,6 +5,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.type_response.Type
 import com.omis.workshopManagementSystemOUSL.repository.type.InvoiceTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.InvoiceTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class InvoiceTypeServiceImple implements InvoiceTypeService {
     @Autowired
     private InvoiceTypeRepository invoiceTypeRepository;
@@ -67,7 +69,7 @@ public class InvoiceTypeServiceImple implements InvoiceTypeService {
         // Check if a type with the same name already exists
         invoiceTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName)
                 .ifPresent(existingCategory -> {
-                    throw new IllegalArgumentException("Type already exists with name: " + normalizedCategoryName);
+                    throw new RuntimeException("Type already exists with name: " + normalizedCategoryName);
                 });
 
         // Create a new Type object

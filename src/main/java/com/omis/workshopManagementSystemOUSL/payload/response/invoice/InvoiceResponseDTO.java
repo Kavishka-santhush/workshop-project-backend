@@ -5,7 +5,9 @@ import com.omis.workshopManagementSystemOUSL.payload.response.type_response.Type
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -19,5 +21,5 @@ public class InvoiceResponseDTO {
     private String purchaseOrderNo;
     private SupplierResponseDTO supplier;
     private TypeResponseDTO invoiceType;
-
+    private List<InvoiceItemResponseDTO> invoiceItems= new ArrayList<>();
 }

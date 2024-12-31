@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.payload.request.JobStatusUpdateDTO;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
@@ -10,8 +11,11 @@ import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.service.job.JobService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +30,9 @@ public class JobController {
 
     @Autowired
     private JobRepository jobRepository;
+
+    @Autowired
+    private SimpMessagingTemplate messagingTemplate;
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<Job>>> getAllJobs() {
@@ -87,19 +94,36 @@ public class JobController {
     }
 
     @GetMapping("/getByFilter")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<Integer> status, @RequestParam(required = false) Integer departmentId,  @RequestParam(defaultValue = "desc") String sortDirection) {
-        List<JobResponseShortDTO> jobs = jobService.findByFilters(status, departmentId, sortDirection);
-        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> filterJobs(
+            @RequestParam(required = false) List<Integer> status,
+            @RequestParam(required = false) Integer departmentId,
+            @RequestParam(defaultValue = "desc") String sortDirection,
+            Pageable pageable) {  // Add Pageable to handle pagination
+
+        // Fetch filtered jobs with pagination
+        Page<JobResponseShortDTO> jobsPage = jobService.findByFilters(status, departmentId, sortDirection, pageable);
+
+        // Create the API response with the paginated data
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(
+                HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage
+        );
+
+        // Return the response
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping("/getJobsOfDepartment")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getJobsOfDepartment(@RequestParam(required = false) List<Integer> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
-        List<JobResponseShortDTO> jobs = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection);
-        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> getJobsOfDepartment
+            (@RequestParam(required = false) List<Integer> status,
+             @RequestParam(defaultValue = "desc") String sortDirection,
+             Pageable pageable) {
+
+        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection,pageable);
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    //fetch jobs according to assigned technician
     @GetMapping("/byAssignedTechnician")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<Integer> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
         List<JobResponseShortDTO> jobs = jobService.findJobsAssignedToTechnicianWithFilter(status, sortDirection);
@@ -119,8 +143,10 @@ public class JobController {
     public ResponseEntity<ApiResponse<String>> changeJobStatus(@RequestParam Long jobId, @RequestParam int statusId) {
         String message = jobService.changeJobStatusByJobRefNo(jobId, statusId);
 
-        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
+        // Broadcast the status change to all connected clients
+        messagingTemplate.convertAndSend("/topic/job-updates", new JobStatusUpdateDTO(jobId, statusId));
 
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

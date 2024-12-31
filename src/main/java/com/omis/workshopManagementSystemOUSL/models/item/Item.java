@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.models.item;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import jakarta.persistence.*;
@@ -17,18 +18,18 @@ import java.util.List;
 @AllArgsConstructor
 @Entity
 @Table(name = "items")
-public class Item {
+public class Item extends AuditorEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "item_id")
     private Long itemId;
 
-    @Column(name = "item_name")
-    private String itemName;
-
     @Column(name = "serial_no", unique = true) // Ensure serial number is unique
     private String serialNo;
+
+    @Column(name = "status")
+    private Boolean status = false;
 
     @NonNull
     @ManyToOne

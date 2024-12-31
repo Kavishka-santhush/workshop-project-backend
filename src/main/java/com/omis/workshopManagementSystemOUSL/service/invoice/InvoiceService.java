@@ -12,6 +12,7 @@ public interface InvoiceService  {
 
 
     InvoiceResponseDTO getInvoiceById(Long id);
+    InvoiceResponseDTO updateInvoice(InvoiceRequestDTO invoiceRequestDTO);
     InvoiceResponseDTO saveInvoice(InvoiceRequestDTO invoiceRequestDTO);
     List<InvoiceResponseDTO> getAllInvoiceData();
 

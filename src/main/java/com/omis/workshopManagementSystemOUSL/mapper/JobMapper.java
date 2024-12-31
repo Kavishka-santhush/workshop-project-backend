@@ -81,7 +81,7 @@ public class JobMapper {
         jobResponseDTO.setFaultDescription(job.getFaultDescription());
         jobResponseDTO.setJobCreatedPersonId(job.getCreatedPerson().getUserId());
         jobResponseDTO.setJobCreatedPersonName(job.getCreatedPerson().getFullName());
-        jobResponseDTO.setItemName(job.getItem().getItemName());
+        jobResponseDTO.setItemName(job.getItem().getSpecification().getItemName());
         jobResponseDTO.setItemSerialNo(job.getItem().getSerialNo());
 
         return jobResponseDTO;
@@ -99,7 +99,7 @@ public class JobMapper {
 
         if (job.getItem() != null) {
             dto.setItemSerialNo(job.getItem().getSerialNo() != null ? job.getItem().getSerialNo() : "--");
-            dto.setItemName(job.getItem().getItemName() != null ? job.getItem().getItemName() : "--");
+            dto.setItemName(job.getItem().getSpecification().getItemName() != null ? job.getItem().getSpecification().getItemName() : "--");
         } else {
             dto.setItemSerialNo("--");
             dto.setItemName("--");
@@ -142,7 +142,7 @@ public class JobMapper {
         FullJobDetailsDTO dto = new FullJobDetailsDTO();
         dto.setJobId(job.getJobId());
         dto.setJobNo(job.getJobNo());
-        dto.setItemName(job.getItem().getItemName());
+        dto.setItemName(job.getItem().getInvoiceItem().getSpecification().getItemName());
         dto.setItemSerialNo(job.getItem().getSerialNo());
 
         // Define the date format  want to use for LocalDateTime
@@ -163,7 +163,17 @@ public class JobMapper {
         }
 
         dto.setFault(job.getFaultDescription());
+
         dto.setCurrentStatus(job.getCurrentStatus().getStatus().toString());
+
+        //Warranty Details
+
+//        dto.setWarrantyStatus();
+        dto.setSupplierName(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierName());
+        dto.setSupplierAddress(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierAddress());
+        dto.setSupplierPhone(job.getItem().getInvoiceItem().getInvoice().getSupplier().getContactNumber());
+
+
 
 
         return dto;

@@ -6,6 +6,8 @@ import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShor
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -33,7 +35,7 @@ public interface JobService {
 
     List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status);
 
-    List<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection);
+    Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable);
 
     FullJobDetailsDTO getFullJobDetails(Long jobRefNo);
 
@@ -43,5 +45,5 @@ public interface JobService {
 
     void updateDueDate(Long jobId, String newDueDate) throws Exception;
 
-    List<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection);
+    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection,Pageable pageable);
 }

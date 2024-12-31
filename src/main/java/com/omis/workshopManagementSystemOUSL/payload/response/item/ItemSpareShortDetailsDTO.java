@@ -11,6 +11,6 @@ import lombok.*;
 
 public class ItemSpareShortDetailsDTO {
     private Long id;
-    private String itemName;
     private String itemSerialNumber;
+    private String itemName;
 }
