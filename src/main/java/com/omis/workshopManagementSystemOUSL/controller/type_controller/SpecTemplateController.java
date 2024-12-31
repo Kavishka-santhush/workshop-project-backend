@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.controller.type_controller;
 
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SpecTemplateResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,5 +80,14 @@ public class SpecTemplateController {
                 null, "Removed Successfully"
         );
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/get_template/{id}")
+    public ResponseEntity<?> getSpecTemplateBySubTypeId(@PathVariable Long id) {
+        SpecTemplateResponse specTemplateResponse = specTemplateService.getSpecTemplateForItemSubType(id);
+        ApiResponse<SpecTemplateResponse> response = new ApiResponse<>(
+                specTemplateResponse, ""
+        );
+        return ResponseEntity.ok().body(response);
     }
 }

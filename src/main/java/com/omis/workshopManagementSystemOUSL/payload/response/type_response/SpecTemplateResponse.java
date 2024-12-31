@@ -19,7 +19,7 @@ public class SpecTemplateResponse {
 
     private List<Integer> naming_order;
 
-    private List<Integer> spec_components;
+    private List<Long> spec_components;
 
 }
 

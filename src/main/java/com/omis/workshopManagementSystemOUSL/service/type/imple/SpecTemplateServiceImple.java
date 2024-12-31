@@ -59,15 +59,20 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
 
         List<Integer> naming_order = new ArrayList<>();
+        List<Long> spec_components = new ArrayList<>();
+        naming_order = itemSubType.getNamingLogic();
 
 
-        SpecTemplate
 
-
+        spec_components = specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
 
         SpecTemplateResponse specTemplateResponse = new SpecTemplateResponse();
-        specTemplateResponse.setSpec_components(itemSubType.);
+        specTemplateResponse.setItem_sub_type_id(itemSubTypeId);
+        specTemplateResponse.setSpec_components(spec_components);
+        specTemplateResponse.setSpec_components(spec_components);
+        specTemplateResponse.setNaming_order(naming_order);
 
+        return specTemplateResponse;
 
     }
 

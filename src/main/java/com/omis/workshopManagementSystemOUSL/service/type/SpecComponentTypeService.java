@@ -13,6 +13,4 @@ public interface SpecComponentTypeService extends TypeService<SpecComponentType>
 
      List<Long> getSpecComponentTypeIdsByItemSubTypeId(Long itemSubTypeId);
 
-    @Query("SELECT s FROM SpecComponentType s JOIN s.itemSubTypes i WHERE i.id = :itemSubTypeId")
-    List<SpecComponentType> findAllByItemSubTypeId(@Param("itemSubTypeId") Long itemSubTypeId);
 }

@@ -26,15 +26,12 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
         List<SpecComponentType> SpecComponentTypes = specComponentTypeRepository.findByIsDeletedFalse();
 
         // Convert to a list of TypeResponseDTO
-        return SpecComponentTypes.stream()
-                .map(SpecComponentType -> new SpecComponentTypeResposeDTO(SpecComponentType.getId(), SpecComponentType.getTypeName(), SpecComponentType.getNamingPostfix()))
-                .collect(Collectors.toList());
+        return SpecComponentTypes.stream().map(SpecComponentType -> new SpecComponentTypeResposeDTO(SpecComponentType.getId(), SpecComponentType.getTypeName(), SpecComponentType.getNamingPostfix())).collect(Collectors.toList());
     }
 
     public TypeResponseDTO deleteCategory(Long itemId) {
         // Find the type by ID, throw exception if not found
-        SpecComponentType SpecComponentType = specComponentTypeRepository.findById(itemId)
-                .orElseThrow(() -> new ResourceNotFoundException("Spec component type not found"));
+        SpecComponentType SpecComponentType = specComponentTypeRepository.findById(itemId).orElseThrow(() -> new ResourceNotFoundException("Spec component type not found"));
         // Delete the type type from the repository
         SpecComponentType.setIsDeleted(true);
         // Save the updated SpecComponentType back to the repository
@@ -48,13 +45,11 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
         // Convert categoryName to lowercase for case-insensitive comparison
         String normalizedNewCategoryName = newCategoryName.toLowerCase();
         // Check if a type with the same name already exists
-        specComponentTypeRepository.findByTypeNameIgnoreCase(normalizedNewCategoryName)
-                .ifPresent(existingCategory -> {
-                    throw new IllegalArgumentException("Spec component type already exists with name: " + normalizedNewCategoryName);
-                });
+        specComponentTypeRepository.findByTypeNameIgnoreCase(normalizedNewCategoryName).ifPresent(existingCategory -> {
+            throw new IllegalArgumentException("Spec component type already exists with name: " + normalizedNewCategoryName);
+        });
         // Find the existing type by its id
-        SpecComponentType SpecComponentType = specComponentTypeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Spec component type not found"));
+        SpecComponentType SpecComponentType = specComponentTypeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Spec component type not found"));
         // Update the categoryName
         SpecComponentType.setTypeName(newCategoryName);
         // Save the updated SpecComponentType back to the repository
@@ -69,10 +64,9 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
         String normalizedCategoryName = categoryName.toLowerCase();
 
         // Check if a type with the same name already exists
-        specComponentTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName)
-                .ifPresent(existingCategory -> {
-                    throw new IllegalArgumentException("Spec component type already exists with name: " + normalizedCategoryName);
-                });
+        specComponentTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName).ifPresent(existingCategory -> {
+            throw new IllegalArgumentException("Spec component type already exists with name: " + normalizedCategoryName);
+        });
 
         // Create a new Type object
         SpecComponentType SpecComponentType = new SpecComponentType();
@@ -84,40 +78,14 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
 
     @Override
     public SpecComponentType getCategory(Long specComponentTypeId) {
-        SpecComponentType specComponentType = specComponentTypeRepository.findById(specComponentTypeId)
-                .orElseThrow(() -> new ResourceNotFoundException("Spec component type type not found"));
+        SpecComponentType specComponentType = specComponentTypeRepository.findById(specComponentTypeId).orElseThrow(() -> new ResourceNotFoundException("Spec component type type not found"));
         return specComponentType;
     }
 
-    @Override
+
     public List<Long> getSpecComponentTypeIdsByItemSubTypeId(Long itemSubTypeId) {
         return specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
     }
-
-    @Override
-    public List<SpecComponentType> findAllByItemSubTypeId(Long itemSubTypeId) {
-
-
-
-
-
-
-        return List.of();
-    }
-
-
-    public List<SpecComponentType> getSpecComponentsForItemSubType(Long itemSubTypeId) {
-        // Retrieve SpecComponentType by its ID
-        SpecComponentType specComponentType = specComponentTypeRepository.findAll(itemSubTypeId).orElse(null);
-
-        // Return the associated ItemSubTypes
-        if (specComponentType != null) {
-            return specComponentType.getItemSubTypes(); // Get the itemSubTypes from the SpecComponentType
-        } else {
-            return null; // Return null or handle the case where SpecComponentType is not found
-        }
-    }
-
 
 
 }
