@@ -15,6 +15,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -41,9 +42,11 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
         List<ItemSubType> itemSubTypes = itemSubTypeRepository.findByItemTypeAndIsDeletedFalse(itemType);
 
         // Convert the list of ItemSubType to TypeResponseDTO
-        return itemSubTypes.stream()
+        List<SubTypeResponseDTO> subTypeResponseDTOS = itemSubTypes.stream()
                 .map(subType -> {return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());})
                 .collect(Collectors.toList());
+        subTypeResponseDTOS.sort(Comparator.comparing(SubTypeResponseDTO::getId));
+        return subTypeResponseDTOS;
     }
 
     @Override
