@@ -151,14 +151,22 @@ public class JobController {
     }
 
     @PutMapping("/changeDueDate")
-    public ResponseEntity<String> changeDueDate(@RequestParam Long jobId, @RequestParam String newDueDate) {
+    public ResponseEntity<String> changeDueDate(@RequestParam Long jobId, @RequestParam(required = false) String newDueDate) {
         try {
-            jobService.updateDueDate(jobId, newDueDate);
-            return ResponseEntity.ok("Due date updated successfully.");
+            if (newDueDate == null || newDueDate.isEmpty()) {
+                // Clear the due date if null or empty
+                jobService.updateDueDate(jobId, null); // Pass null to set due date to NULL in the database
+                return ResponseEntity.ok("Due date cleared successfully.");
+            } else {
+                // Update the due date if valid date is provided
+                jobService.updateDueDate(jobId, newDueDate);
+                return ResponseEntity.ok("Due date updated successfully.");
+            }
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to update due date.");
         }
     }
+
 
     @PostMapping("/assignTechnician")
     public ResponseEntity<ApiResponse<String>> assignTechnicianToJob(@RequestParam Long jobId, @RequestParam Long technicianId) {
