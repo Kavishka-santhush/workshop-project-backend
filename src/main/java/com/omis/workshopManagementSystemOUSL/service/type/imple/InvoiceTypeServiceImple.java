@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.type.InvoiceType;
+import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.InvoiceTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.InvoiceTypeService;
@@ -9,6 +10,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,9 +26,11 @@ public class InvoiceTypeServiceImple implements InvoiceTypeService {
         List<InvoiceType> invoiceTypes = invoiceTypeRepository.findByIsDeletedFalse();
 
         // Convert to a list of TypeResponseDTO
-        return invoiceTypes.stream()
+        List<TypeResponseDTO> typeResponseDTOS = invoiceTypes.stream()
                 .map(invoiceType -> new TypeResponseDTO(invoiceType.getId(), invoiceType.getTypeName()))
                 .collect(Collectors.toList());
+        typeResponseDTOS.sort(Comparator.comparing(TypeResponseDTO::getId));
+        return typeResponseDTOS;
     }
 
     public TypeResponseDTO deleteCategory(Long itemId) {

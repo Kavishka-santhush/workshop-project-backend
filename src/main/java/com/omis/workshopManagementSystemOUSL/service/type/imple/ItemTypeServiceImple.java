@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.ItemTypeService;
@@ -9,6 +10,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -25,9 +27,11 @@ public class ItemTypeServiceImple implements ItemTypeService {
         List<ItemType> itemTypes = itemTypeRepository.findByIsDeletedFalse();
 
         // Convert to a list of TypeResponseDTO
-        return itemTypes.stream()
+        List<TypeResponseDTO> typeResponseDTOS = itemTypes.stream()
                 .map(itemType -> new TypeResponseDTO(itemType.getId(), itemType.getTypeName()))
                 .collect(Collectors.toList());
+        typeResponseDTOS.sort(Comparator.comparing(TypeResponseDTO::getId));
+        return typeResponseDTOS;
     }
 
     @Override

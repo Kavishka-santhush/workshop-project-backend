@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,9 +29,11 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
         List<SpecComponentType> SpecComponentTypes = specComponentTypeRepository.findByIsDeletedFalse();
 
         // Convert to a list of TypeResponseDTO
-        return SpecComponentTypes.stream()
+        List<TypeResponseDTO> typeResponseDTOS = SpecComponentTypes.stream()
                 .map(SpecComponentType -> new SpecComponentTypeResposeDTO(SpecComponentType.getId(), SpecComponentType.getTypeName(), SpecComponentType.getNamingPostfix()))
                 .collect(Collectors.toList());
+        typeResponseDTOS.sort(Comparator.comparing(TypeResponseDTO::getId));
+        return typeResponseDTOS;
     }
 
     public TypeResponseDTO deleteCategory(Long itemId) {
