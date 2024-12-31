@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.JobSparePart;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.job.JobSparePartsService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ import java.util.List;
 public class JobSparePartsController {
 
     @Autowired
-    JobSparePartsService jobSparePartsService;
+    private JobSparePartsService jobSparePartsService;
 
     @PostMapping("/assignItems")
     public ResponseEntity<ApiResponse<List<JobSparePart>>> assignItemToJob(@RequestBody List<JobSparePart> jobSpareParts) {
@@ -29,6 +30,13 @@ public class JobSparePartsController {
         ApiResponse<List<JobSparePart>> response = new ApiResponse<>(HttpStatus.OK.value(), message, result);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @DeleteMapping("/deleteSparePart/{id}")
+    public ResponseEntity<String> deleteSparePart(@PathVariable Long id) {
+        String result = jobSparePartsService.deleteSparePartsByJobId(id);
+        return result.equals("success") ? ResponseEntity.ok(result) :
+                ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting spare part");
     }
 
 }

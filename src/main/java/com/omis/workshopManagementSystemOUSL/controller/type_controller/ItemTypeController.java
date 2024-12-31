@@ -55,7 +55,7 @@ public class ItemTypeController {
         ApiResponse<TypeResponseDTO> response = new ApiResponse<>(
                 deletedCategory, "Item Type Deleted Successfully"
         );
-        // Return the deleted type details with an OK status
+        // Return the deleted type details with an OK StatusService
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

@@ -25,7 +25,7 @@ public class Item extends AuditorEntity {
     @Column(name = "item_id")
     private Long itemId;
 
-    @Column(name = "serial_no")
+    @Column(name = "serial_no", unique = true) // Ensure serial number is unique
     private String serialNo;
 
     @Column(name = "status")

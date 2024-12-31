@@ -17,9 +17,10 @@ import java.util.List;
 public class Department {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "department_id")
     int departmentId;
 
-    @Column(name = "depratment_name")
+    @Column(name = "department_name")
     String departmentName;
 
 }

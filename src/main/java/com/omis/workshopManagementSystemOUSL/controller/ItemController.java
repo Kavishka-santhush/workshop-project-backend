@@ -36,7 +36,7 @@ public class ItemController {
 
     }
 
-    @GetMapping("/getItem/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ItemResponseDTO>> getItemByID(@PathVariable long id) {
         ItemResponseDTO itemResponseDTO = itemService.getItemById(id);
 

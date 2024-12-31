@@ -1,11 +1,13 @@
 package com.omis.workshopManagementSystemOUSL.service.job;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
-import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
-import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -21,19 +23,27 @@ public interface JobService {
 
     List<JobResponseShortDTO> getAllJobsByDepartmentId();
 
-    String changeJobStatusByJobRefNo(Long jobRefNo, String status);
+    String changeJobStatusByJobRefNo(Long jobRefNo, int statusId);
 
-    List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status);
+//    List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status);
 
     String assignTechnicianToJob(Long jobRefNo, Long technicianId);
 
     String unassignTechnicianFromJob(Long jobRefNo);
 
-    List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses);
+//    List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses);
 
     List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status);
 
-    List<JobResponseShortDTO> findByFilters(List<String> status, Integer departmentId, String sortDirection);
+    Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable);
 
+    FullJobDetailsDTO getFullJobDetails(Long jobRefNo);
 
+    List<ItemSpareShortDetailsDTO> getSparePartsByJobId(Long jobId);
+
+    List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status,String sortDirection);
+
+    void updateDueDate(Long jobId, String newDueDate) throws Exception;
+
+    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection,Pageable pageable);
 }
