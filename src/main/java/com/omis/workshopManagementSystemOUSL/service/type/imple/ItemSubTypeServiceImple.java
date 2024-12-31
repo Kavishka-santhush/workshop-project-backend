@@ -1,7 +1,5 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
@@ -11,37 +9,37 @@ import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.ItemSubTypeService;
 import com.omis.workshopManagementSystemOUSL.service.type.ItemTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
     @Autowired
+    ItemTypeService itemTypeService;
+    @Autowired
     private ItemSubTypeRepository itemSubTypeRepository;
-
     @Autowired
     private ItemTypeRepository itemTypeRepository;
-
-    @Autowired
-    ItemTypeService itemTypeService;
 
     @Override
     public List<SubTypeResponseDTO> getItemSubTypes(Long id) {
         // Fetch the itemType by its ID
-        ItemType itemType = itemTypeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
+        ItemType itemType = itemTypeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
 
         // Find all ItemSubTypes related to this itemType where isDeleted is false
         List<ItemSubType> itemSubTypes = itemSubTypeRepository.findByItemTypeAndIsDeletedFalse(itemType);
 
         // Convert the list of ItemSubType to TypeResponseDTO
-        return itemSubTypes.stream()
-                .map(subType -> {return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());})
-                .collect(Collectors.toList());
+        return itemSubTypes.stream().map(subType -> {
+            return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());
+        }).collect(Collectors.toList());
     }
 
     @Override
@@ -54,13 +52,11 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
         // Convert categoryName to lowercase for case-insensitive comparison
         String normalizedNewCategoryName = newCategoryName.toLowerCase();
         // Check if a type with the same name already exists
-        itemSubTypeRepository.findByTypeNameIgnoreCase(normalizedNewCategoryName)
-                .ifPresent(existingCategory -> {
-                    throw new IllegalArgumentException("Subtype already exists with name: " + normalizedNewCategoryName);
-                });
+        itemSubTypeRepository.findByTypeNameIgnoreCase(normalizedNewCategoryName).ifPresent(existingCategory -> {
+            throw new IllegalArgumentException("Subtype already exists with name: " + normalizedNewCategoryName);
+        });
         // Find the existing type by its id
-        ItemSubType itemSubType = itemSubTypeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
+        ItemSubType itemSubType = itemSubTypeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
         // Update the categoryName
         itemSubType.setTypeName(newCategoryName);
         // Save the updated itemType back to the repository
@@ -72,8 +68,7 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
     @Override
     public TypeResponseDTO deleteCategory(Long itemId) {
         // Find the type by ID, throw exception if not found
-        ItemSubType itemSubType = itemSubTypeRepository.findById(itemId)
-                .orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemId).orElseThrow(() -> new ResourceNotFoundException("Subtype not found"));
         // Delete the type type from the repository
         itemSubType.setIsDeleted(true);
         // Save the updated itemType back to the repository
@@ -88,10 +83,9 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
         String normalizedCategoryName = categoryName.toLowerCase();
 
         // Check if a type with the same name already exists
-        itemSubTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName)
-                .ifPresent(existingCategory -> {
-                    throw new IllegalArgumentException("Subtype already exists with name: " + normalizedCategoryName);
-                });
+        itemSubTypeRepository.findByTypeNameIgnoreCase(normalizedCategoryName).ifPresent(existingCategory -> {
+            throw new IllegalArgumentException("Subtype already exists with name: " + normalizedCategoryName);
+        });
 
         // Create a new ItemSubType object
         ItemSubType itemSubType = new ItemSubType();
@@ -108,8 +102,23 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
     public ItemSubType getTypeSubTypeByTypeName(String typeName) {
 
-        return itemSubTypeRepository.findByTypeNameIgnoreCase(typeName)
-                .orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found with name: " + typeName));
+        return itemSubTypeRepository.findByTypeNameIgnoreCase(typeName).orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found with name: " + typeName));
     }
+
+    @Override
+    public TypeResponseDTO setItemSubTypeNamingLogic(Long itemSubTypeId, List<Integer> componentList) {
+        // Find entity or throw exception
+        ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId).orElseThrow(() -> new EntityNotFoundException("ItemSubType with ID " + itemSubTypeId + " not found."));
+
+        // Update field
+        itemSubType.setNamingLogic(componentList);
+
+        // Save changes to database
+        itemSubTypeRepository.save(itemSubType);
+
+        // Return updated entity details
+        return new TypeResponseDTO(itemSubType.getId(), itemSubType.getTypeName());
+    }
+
 
 }

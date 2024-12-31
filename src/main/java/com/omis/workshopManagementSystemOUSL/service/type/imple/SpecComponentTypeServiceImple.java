@@ -94,5 +94,30 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
         return specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
     }
 
+    @Override
+    public List<SpecComponentType> findAllByItemSubTypeId(Long itemSubTypeId) {
+
+
+
+
+
+
+        return List.of();
+    }
+
+
+    public List<SpecComponentType> getSpecComponentsForItemSubType(Long itemSubTypeId) {
+        // Retrieve SpecComponentType by its ID
+        SpecComponentType specComponentType = specComponentTypeRepository.findAll(itemSubTypeId).orElse(null);
+
+        // Return the associated ItemSubTypes
+        if (specComponentType != null) {
+            return specComponentType.getItemSubTypes(); // Get the itemSubTypes from the SpecComponentType
+        } else {
+            return null; // Return null or handle the case where SpecComponentType is not found
+        }
+    }
+
+
 
 }

@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.reflect.Array;
 import java.util.List;
 
 @RestController
@@ -41,6 +42,21 @@ public class ItemSubTypeController {
 
         return ResponseEntity.ok(response);
     }
+
+
+    @PostMapping("/set_naming_logic")
+    public ResponseEntity<?> setNamingLogic(@RequestParam Long item_sub_type_id, @RequestParam List<Integer> naming_logic) {
+        // Set the type using the service method
+        TypeResponseDTO responseDTO = itemSubTypeService.setItemSubTypeNamingLogic(item_sub_type_id, naming_logic);
+        ApiResponse<TypeResponseDTO> response = new ApiResponse<>(
+                responseDTO,
+                "Item Subtype Naming Logic Added Successfully"
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+
 
     @PatchMapping("/patch")
     public ResponseEntity<?> editItemSubType(@RequestParam Long item_sub_type_id, @RequestParam String new_category_name) {

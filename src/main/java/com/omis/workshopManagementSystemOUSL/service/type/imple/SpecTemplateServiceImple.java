@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SpecTemplateResponse;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
@@ -13,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -43,6 +45,30 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
         // Save the updated ItemSubType
         itemSubTypeRepository.save(itemSubType);
+    }
+
+    @Override
+    public SpecTemplateResponse getSpecTemplateForItemSubType(Long itemSubTypeId) {
+
+//        private Long item_sub_type_id;
+//        private Array naming_order;
+//        private Array spec_components;
+
+
+        ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);
+
+
+        List<Integer> naming_order = new ArrayList<>();
+
+
+        SpecTemplate
+
+
+
+        SpecTemplateResponse specTemplateResponse = new SpecTemplateResponse();
+        specTemplateResponse.setSpec_components(itemSubType.);
+
+
     }
 
 
