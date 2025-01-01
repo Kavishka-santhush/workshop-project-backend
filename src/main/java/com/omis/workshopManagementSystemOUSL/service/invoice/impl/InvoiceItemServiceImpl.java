@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.service.invoice.impl;
 
 import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
 import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
+import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceItemRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
@@ -18,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 
@@ -67,6 +69,25 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
     }
 
     @Override
+    public List<InvoiceItemResponseDTO> updateInvoiceItems(List<InvoiceItemRequestDTO> invoiceItemRequestDTO) {
+        List<InvoiceItemResponseDTO> invoiceItemResponseDTOS = invoiceItemRequestDTO.stream().map(item -> {
+            InvoiceItem savedInvoiceItem = invoiceItemRepository.findById(item.getId()).orElseThrow(() -> new ResourceNotFoundException("Invoice not found with id: " + item.getId()));
+            InvoiceItem invoiceItem = modelMapper.map(invoiceItemRequestDTO, InvoiceItem.class);
+            invoiceItem.setSpecification(specificationRepository.getReferenceById(item.getSpecificationId()));
+            invoiceItem.setInvoice(savedInvoiceItem.getInvoice());
+            invoiceItemRepository.save(invoiceItem);
+
+            InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
+            invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(item.getSpecificationId()));
+            invoiceItemResponseDTO.setSerialNumbers(itemService.getAllByInvoiceItemId(item.getId()));
+
+            return invoiceItemResponseDTO;
+        }).collect(Collectors.toList());
+
+        return invoiceItemResponseDTOS;
+    }
+
+    @Override
     public List<InvoiceItemResponseDTO> getAllInvoiceItems(Long invoiceId) {
         List<InvoiceItem> invoiceItems = invoiceItemRepository.findAllByInvoiceAndIsDeletedFalse(invoiceRepository.getReferenceById(invoiceId));
         return invoiceItems.stream().map(item -> {
@@ -98,6 +119,31 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
         List<InvoiceItemResponseDTO> invoiceItemResponseDTOs = invoiceItems.stream().map(invoiceItem -> modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class)).collect(Collectors.toList());
 
         return invoiceItemResponseDTOs;
+    }
+
+    @Override
+    public InvoiceItemResponseDTO deleteInvoiceItem(Long invoiceItemId) {
+        InvoiceItem invoiceItem = invoiceItemRepository.findById(invoiceItemId).orElseThrow(() -> new ResourceNotFoundException("Invoice item not found"));
+        List<ItemResponseDTO> items = itemService.getAllByInvoiceItemId(invoiceItemId);
+
+        if (!items.isEmpty()) {
+            // Check if all serial numbers in all items have status false
+            boolean allItemsStatusFalse = items.stream().allMatch(serialNumber -> !serialNumber.getStatus());
+            if (allItemsStatusFalse) {
+                invoiceItem.setIsDeleted(true);
+                invoiceItemRepository.save(invoiceItem);
+            } else {
+                throw new RuntimeException("Cannot delete invoice item. Some items have already been used in this invoice item.");
+            }
+        } else {
+            invoiceItem.setIsDeleted(true);
+            invoiceItemRepository.save(invoiceItem);
+        }
+
+        InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
+        invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(invoiceItem.getSpecification().getId()));
+        invoiceItemResponseDTO.setSerialNumbers(itemService.getAllByInvoiceItemId(invoiceItem.getId()));
+        return invoiceItemResponseDTO;
     }
 
 //DTO
