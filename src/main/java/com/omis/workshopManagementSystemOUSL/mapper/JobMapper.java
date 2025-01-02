@@ -172,6 +172,7 @@ public class JobMapper {
         dto.setSupplierName(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierName());
         dto.setSupplierAddress(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierAddress());
         dto.setSupplierPhone(job.getItem().getInvoiceItem().getInvoice().getSupplier().getContactNumber());
+        dto.setSupplierEmail(job.getItem().getInvoiceItem().getInvoice().getSupplier().getEmailAddress());
 
 
 
