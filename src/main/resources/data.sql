@@ -64,6 +64,9 @@ VALUES ('Brand', null, false, NOW(), 'system', NOW(), 'system'),
        ('USB Ports', null, false, NOW(), 'system', NOW(), 'system'),
        ('Resolution', null, false, NOW(), 'system', NOW(), 'system'),
        ('Speed', null, false, NOW(), 'system', NOW(), 'system'),
+       ('Color', null, false, NOW(), 'system', NOW(), 'system'),
+       ('Base Clock', null, false, NOW(), 'system', NOW(), 'system'),
+       ('Cache Memory', null, false, NOW(), 'system', NOW(), 'system'),
        ('Color', null, false, NOW(), 'system', NOW(), 'system');
 
 

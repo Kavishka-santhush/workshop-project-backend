@@ -5,6 +5,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiRe
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SpecTemplateResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -74,12 +75,29 @@ public class SpecTemplateController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/get_template/{id}")
-    public ResponseEntity<?> getSpecTemplateBySubTypeId(@PathVariable Long id) {
-        SpecTemplateResponseDTO specTemplateResponseDTO = specTemplateService.getSpecTemplateForItemSubType(id);
-        ApiResponse<SpecTemplateResponseDTO> response = new ApiResponse<>(specTemplateResponseDTO, "");
-        return ResponseEntity.ok().body(response);
+    @GetMapping("/get_template")
+    public ResponseEntity<?> getSpecTemplateBySubTypeId(@RequestParam Long id) {
+        try {
+            // Fetch the SpecTemplateResponseDTO
+            SpecTemplateResponseDTO specTemplateResponseDTO = specTemplateService.getSpecTemplateForItemSubType(id);
+
+            // Prepare and return a success response
+            ApiResponse<SpecTemplateResponseDTO> response = new ApiResponse<>(specTemplateResponseDTO, "Success");
+            return ResponseEntity.ok().body(response);
+        }
+        catch (EntityNotFoundException e) {
+            // Handle entity not found
+            ApiResponse<SpecTemplateResponseDTO> response = new ApiResponse<>(null, "Entity Not Found");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        }
+        catch (Exception e) {
+            // Log the unexpected error for debugging
+            ApiResponse<SpecTemplateResponseDTO> response = new ApiResponse<>(null, "An unexpected error occurred");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
     }
+
+
 
 
     // Add a SpecComponentType to an ItemSubType
