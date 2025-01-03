@@ -182,10 +182,16 @@ public class JobServiceImple implements JobService {
                 .orElseThrow(() -> new Exception("Job not found with ID: " + jobId));
 
         // Parse the date string
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
-        LocalDateTime parsedDate = LocalDateTime.parse(newDueDate, formatter);
+        if (newDueDate != null) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
+            LocalDateTime parsedDate = LocalDateTime.parse(newDueDate, formatter);
+            job.setJobDueDate(parsedDate);
+        } else {
+            job.setJobDueDate(null);
+        }
 
-        job.setJobDueDate(parsedDate);
+
+
         jobRepository.save(job);
     }
 
