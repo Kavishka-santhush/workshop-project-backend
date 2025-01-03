@@ -36,6 +36,14 @@ public class ItemController {
 
     }
 
+    @PostMapping("/update")
+    public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> updateSerialNumber(@RequestBody List<ItemResponseDTO> itemRequestDTO) {
+        List<ItemResponseDTO> itemResponseDTO = itemService.updateSerialNumbers(itemRequestDTO);
+        ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Serial numbers updated successfully" , itemResponseDTO);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ItemResponseDTO>> getItemByID(@PathVariable long id) {
         ItemResponseDTO itemResponseDTO = itemService.getItemById(id);
