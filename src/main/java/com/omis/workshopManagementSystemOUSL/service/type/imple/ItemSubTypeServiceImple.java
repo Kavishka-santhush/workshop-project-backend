@@ -99,19 +99,14 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
         return new TypeResponseDTO(savedCategory.getId(), savedCategory.getTypeName());
     }
 
-
-    public ItemSubType getTypeSubTypeByTypeName(String typeName) {
-
-        return itemSubTypeRepository.findByTypeNameIgnoreCase(typeName).orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found with name: " + typeName));
-    }
-
     @Override
-    public TypeResponseDTO setItemSubTypeNamingLogic(Long itemSubTypeId, List<Integer> componentList) {
+    public TypeResponseDTO setItemSubTypeSpecification(Long item_sub_type_id, List<Integer> component_list_naming_order, List<Integer> component_list_order) {
         // Find entity or throw exception
-        ItemSubType itemSubType = itemSubTypeRepository.findById(itemSubTypeId).orElseThrow(() -> new EntityNotFoundException("ItemSubType with ID " + itemSubTypeId + " not found."));
+        ItemSubType itemSubType = itemSubTypeRepository.findById(item_sub_type_id).orElseThrow(() -> new EntityNotFoundException("ItemSubType with ID " + item_sub_type_id + " not found."));
 
-        // Update field
-        itemSubType.setNamingLogic(componentList);
+        itemSubType.setNamingLogic(component_list_naming_order);
+
+        itemSubType.setSpecComponentOrder(component_list_order);
 
         // Save changes to database
         itemSubTypeRepository.save(itemSubType);
@@ -120,5 +115,15 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
         return new TypeResponseDTO(itemSubType.getId(), itemSubType.getTypeName());
     }
 
+
+    public ItemSubType getItemSubTypeById(Long item_sub_type_id) {
+        ItemSubType itemSubType = itemSubTypeRepository.findById(item_sub_type_id).orElseThrow(() -> new EntityNotFoundException("ItemSubType with ID " + item_sub_type_id + " not found."));
+        return  itemSubType;
+    }
+
+    public ItemSubType getTypeSubTypeByTypeName(String typeName) {
+
+        return itemSubTypeRepository.findByTypeNameIgnoreCase(typeName).orElseThrow(() -> new ResourceNotFoundException("ItemSubType not found with name: " + typeName));
+    }
 
 }

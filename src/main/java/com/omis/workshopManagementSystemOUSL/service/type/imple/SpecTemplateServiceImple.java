@@ -75,8 +75,8 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
         ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(specTemplateRequestDTO.getItem_sub_type_id());
 
-        itemSubType.setNamingLogic(specTemplateRequestDTO.getNaming_order());
-        itemSubTypeRepository.save(itemSubType);
+//        itemSubType.setNamingLogic(specTemplateRequestDTO.getNaming_order());
+//        itemSubTypeRepository.save(itemSubType);
 
         List<Long> spec_components = specTemplateRequestDTO.getSpec_components();
 
