@@ -52,9 +52,9 @@ public class SpecificationController {
     }
 
 
-    @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateSpecification(@PathVariable long id, @RequestBody SpecificationRequestDTO requestDTO) {
-        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.updateSpecification(id, requestDTO);
+    @PostMapping("/update")
+    public ResponseEntity<?> updateSpecification(@RequestBody SpecificationRequestDTO requestDTO) {
+        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.updateSpecification(requestDTO);
         ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
                 specificationResponseDTO, "Specification Updated Successfully"
         );

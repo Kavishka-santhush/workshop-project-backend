@@ -15,7 +15,7 @@ public interface SpecificationService {
 
     SpecificationResponseDTO saveSpecification(SpecificationRequestDTO specificationRequestDTO);
 
-    SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO);
+    SpecificationResponseDTO updateSpecification(SpecificationRequestDTO specificationRequestDTO);
 
     void deleteSpecification(Long id);
 
