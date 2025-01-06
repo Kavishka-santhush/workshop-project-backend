@@ -26,4 +26,7 @@ public interface JobRepository extends JpaRepository<Job, Long>,JobRepositoryCus
     @Query("SELECT  js.id,i.serialNo,i.specification.itemName FROM JobSparePart js INNER JOIN  Job j ON js.jobId = j.jobId INNER JOIN Item i ON js.itemId = i.itemId WHERE j.jobId = :jobId")
     List<Object[]> findAllSparePartsByJobId(@Param("jobId") Long jobId);
 
+    @Query("SELECT COUNT(j) FROM Job j")
+    Long countAllJobs();
+
 }

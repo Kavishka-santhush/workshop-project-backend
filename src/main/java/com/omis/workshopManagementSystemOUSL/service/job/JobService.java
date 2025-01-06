@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.job;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
@@ -23,7 +24,7 @@ public interface JobService {
 
     List<JobResponseShortDTO> getAllJobsByDepartmentId();
 
-    String changeJobStatusByJobRefNo(Long jobRefNo, int statusId);
+    Status changeJobStatusByJobRefNo(Long jobRefNo, int statusId);
 
 //    List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status);
 

@@ -4,6 +4,7 @@ import com.omis.workshopManagementSystemOUSL.mapper.JobMapper;
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
+import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
@@ -141,29 +142,34 @@ public class JobServiceImple implements JobService {
     }
 
     @Override
-    public String changeJobStatusByJobRefNo(Long jobId, int statusId) {
-
+    public Status changeJobStatusByJobRefNo(Long jobId, int statusId) {
         try {
+            // Fetch the relevant job object from the database
+            Job job = jobRepository.findById(jobId)
+                    .orElseThrow(() -> new RuntimeException("Job not found."));
 
+            // Fetch the status object
+            Status status = statusRepo.findById(statusId)
+                    .orElseThrow(() -> new RuntimeException("Status not found."));
 
-            //fetching relevant job object from db
-            Job job = jobRepository.findById(jobId).orElseThrow(() -> new RuntimeException("Job not found."));
-
-
-            //get status object
-            Status status = statusRepo.findById(statusId).orElseThrow(() -> new RuntimeException("Status not found."));
-
+            // Update the job's current status
             job.setCurrentStatus(status);
+
+            // Additional logic: Job number creation when the status is changed to "acknowledged"
+            if (EStatus.acknowledged.equals(status.getStatus())) {
+                Long rowCount = jobRepository.countAllJobs();
+                job.setJobNo(rowCount);
+            }
+
+            // Save the updated job
             jobRepository.save(job);
 
-
-            return "job StatusService changed successfully";
+            return status;
         } catch (Exception e) {
-            e.printStackTrace();
-            return "job StatusService changed unsuccessful";
+            throw new RuntimeException("Failed to change job status: " + e.getMessage(), e);
         }
-
     }
+
 
 
 //    @Override
