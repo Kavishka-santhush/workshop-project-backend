@@ -8,6 +8,7 @@ import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRe
 import com.omis.workshopManagementSystemOUSL.service.type.SpecComponentTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -83,9 +84,14 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
     }
 
 
+    @Override
     public List<Long> getSpecComponentTypeIdsByItemSubTypeId(Long itemSubTypeId) {
         return specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
     }
 
+    @Override
+    public Integer getCountSpecComponentTypeId(Long specComponentTypeId) {
+        return specComponentTypeRepository.findCountSpecComponentTypeId(specComponentTypeId);
+    }
 
 }

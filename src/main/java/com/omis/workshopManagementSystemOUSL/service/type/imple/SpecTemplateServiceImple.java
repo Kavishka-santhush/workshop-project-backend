@@ -157,4 +157,6 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
     public TypeResponseDTO deleteCategory(Long itemId) {
         return null;
     }
+
+
 }
