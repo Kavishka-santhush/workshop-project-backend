@@ -35,6 +35,10 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
         // Generate predicates for the main query
         Predicate finalPredicate = criteriaBuilder.conjunction();
 
+        // Always exclude deleted jobs
+        Predicate notDeletedPredicate = criteriaBuilder.isFalse(jobRoot.get("isDeleted"));
+        finalPredicate = criteriaBuilder.and(finalPredicate, notDeletedPredicate);
+
         if (status != null && !status.isEmpty()) {
             Predicate statusPredicate = jobRoot.get("currentStatus").get("id").in(status);
             finalPredicate = criteriaBuilder.and(finalPredicate, statusPredicate);
@@ -68,6 +72,11 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
 
         // Generate a new `finalPredicate` for the count query
         Predicate countPredicate = criteriaBuilder.conjunction();
+
+        // Always exclude deleted jobs in the count query
+        Predicate notDeletedCountPredicate = criteriaBuilder.isFalse(countRoot.get("isDeleted"));
+        countPredicate = criteriaBuilder.and(countPredicate, notDeletedCountPredicate);
+
         if (status != null && !status.isEmpty()) {
             Predicate statusPredicate = countRoot.get("currentStatus").get("id").in(status);
             countPredicate = criteriaBuilder.and(countPredicate, statusPredicate);

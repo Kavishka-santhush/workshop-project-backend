@@ -74,7 +74,7 @@ public class Job {
     private List<Item> spareParts = new ArrayList<>();
 
     @Column(name = "is_deleted")
-    private String isDeleted;
+    private boolean isDeleted = false;
 
     @Column(name = "extension_no")
     private String extensionNo;
