@@ -1,7 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
-import com.omis.workshopManagementSystemOUSL.payload.request.JobStatusUpdateDTO;
+import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
@@ -140,15 +140,26 @@ public class JobController {
     }
 
     @PutMapping("/changeStatus")
-    public ResponseEntity<ApiResponse<String>> changeJobStatus(@RequestParam Long jobId, @RequestParam int statusId) {
-        String message = jobService.changeJobStatusByJobRefNo(jobId, statusId);
-
-        // Broadcast the status change to all connected clients
-        messagingTemplate.convertAndSend("/topic/job-updates", new JobStatusUpdateDTO(jobId, statusId));
-
-        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
-        return new ResponseEntity<>(response, HttpStatus.OK);
+    public ResponseEntity<ApiResponse<Status>> changeJobStatus(@RequestParam Long jobId, @RequestParam int statusId) {
+        try {
+            // Attempt to change the job status
+            Status status = jobService.changeJobStatusByJobRefNo(jobId, statusId);
+            String message = "Job status changed successfully to " + status.getStatus();
+            ApiResponse<Status> response = new ApiResponse<>(HttpStatus.OK.value(), message, status);
+            return ResponseEntity.ok(response);
+        } catch (RuntimeException e) {
+            // Handle specific runtime exceptions with appropriate messages
+            String errorMessage = "Error changing job status: " + e.getMessage();
+            ApiResponse<Status> response = new ApiResponse<>(HttpStatus.BAD_REQUEST.value(), errorMessage, null);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        } catch (Exception e) {
+            // Handle unexpected exceptions
+            String errorMessage = "An unexpected error occurred while changing job status.";
+            ApiResponse<Status> response = new ApiResponse<>(HttpStatus.INTERNAL_SERVER_ERROR.value(), errorMessage, null);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
     }
+
 
     @PutMapping("/changeDueDate")
     public ResponseEntity<String> changeDueDate(@RequestParam Long jobId, @RequestParam(required = false) String newDueDate) {
@@ -189,7 +200,16 @@ public class JobController {
     }
 
 
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteJob(@PathVariable Long id) {
+        boolean isDeleted = jobService.softDeleteJob(id);
+        if (isDeleted) {
+            return ResponseEntity.ok(new ApiResponse<>(HttpStatus.OK.value(), "Job deleted successfully", null));
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>(HttpStatus.NOT_FOUND.value(), "Job not found", null));
+        }
+    }
 
 
 }

@@ -1,8 +1,10 @@
 package com.omis.workshopManagementSystemOUSL.service.job.impl;
 
 import com.omis.workshopManagementSystemOUSL.mapper.JobMapper;
+import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
+import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
@@ -10,6 +12,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShor
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
+import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobStatusRepository;
 import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
@@ -49,6 +52,8 @@ public class JobServiceImple implements JobService {
     private final JobMapper jobMapper;
     @Autowired
     private StatusRepo statusRepo;
+    @Autowired
+    private ItemRepository itemRepository;
 
 
     public JobServiceImple(JobMapper jobMapper) {
@@ -66,6 +71,17 @@ public class JobServiceImple implements JobService {
         try {
             var Job = jobMapper.toJob(jobCreationDTO);
 
+            //update the item status to false
+            // true: item is working
+            // false : item is not working
+
+            //get item id from serial no
+
+            Item item = itemRepository.findBySerialNo(jobCreationDTO.getItemSerialNo()).orElseThrow(()
+                    -> new RuntimeException("Item not found.!"));
+            item.setStatus(false);
+            //save to db
+            itemRepository.save(item);
 
             Job job = jobRepository.save(Job);
 
@@ -76,6 +92,7 @@ public class JobServiceImple implements JobService {
             jobStatus.setStatus("Pending");
             jobStatus.setCreatedPerson(job.getCreatedPerson());
             jobStatus.setJobId(job);
+
 
             jobStatusRepository.save(jobStatus);
 
@@ -125,29 +142,34 @@ public class JobServiceImple implements JobService {
     }
 
     @Override
-    public String changeJobStatusByJobRefNo(Long jobId, int statusId) {
-
+    public Status changeJobStatusByJobRefNo(Long jobId, int statusId) {
         try {
+            // Fetch the relevant job object from the database
+            Job job = jobRepository.findById(jobId)
+                    .orElseThrow(() -> new RuntimeException("Job not found."));
 
+            // Fetch the status object
+            Status status = statusRepo.findById(statusId)
+                    .orElseThrow(() -> new RuntimeException("Status not found."));
 
-            //fetching relevant job object from db
-            Job job = jobRepository.findById(jobId).orElseThrow(() -> new RuntimeException("Job not found."));
-
-
-            //get status object
-            Status status = statusRepo.findById(statusId).orElseThrow(() -> new RuntimeException("Status not found."));
-
+            // Update the job's current status
             job.setCurrentStatus(status);
+
+            // Additional logic: Job number creation when the status is changed to "acknowledged"
+            if (EStatus.acknowledged.equals(status.getStatus())) {
+                Long rowCount = jobRepository.countAllJobs();
+                job.setJobNo(rowCount);
+            }
+
+            // Save the updated job
             jobRepository.save(job);
 
-
-            return "job StatusService changed successfully";
+            return status;
         } catch (Exception e) {
-            e.printStackTrace();
-            return "job StatusService changed unsuccessful";
+            throw new RuntimeException("Failed to change job status: " + e.getMessage(), e);
         }
-
     }
+
 
 
 //    @Override
@@ -176,6 +198,7 @@ public class JobServiceImple implements JobService {
         jobRepository.save(job);
         return technician.getUserName();
     }
+
     @Override
     public void updateDueDate(Long jobId, String newDueDate) throws Exception {
         Job job = jobRepository.findById(jobId)
@@ -191,10 +214,8 @@ public class JobServiceImple implements JobService {
         }
 
 
-
         jobRepository.save(job);
     }
-
 
 
     @Override
@@ -255,7 +276,6 @@ public class JobServiceImple implements JobService {
     }
 
 
-
     @Override
     public FullJobDetailsDTO getFullJobDetails(Long jobRefNo) {
         Job job = jobRepository.findById(jobRefNo).orElseThrow(() -> new RuntimeException("Job not found."));
@@ -314,6 +334,13 @@ public class JobServiceImple implements JobService {
         return new PageImpl<>(jobResponseShortDTOs, pageable, jobsPage.getTotalElements());
     }
 
-
+    @Override
+    public boolean softDeleteJob(Long jobId) {
+        return jobRepository.findById(jobId).map(job -> {
+            job.setDeleted(true);
+            jobRepository.save(job);
+            return true;
+        }).orElse(false);
+    }
 
 }

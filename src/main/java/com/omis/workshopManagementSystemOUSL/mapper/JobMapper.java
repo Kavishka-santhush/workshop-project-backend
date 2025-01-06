@@ -113,6 +113,8 @@ public class JobMapper {
             dto.setTechnicianUserName("--");
         }
 
+        //set the item type
+        dto.setItemType((job.getItem().getInvoiceItem().getSpecification().getItemSubType().getTypeName()));
 
 
 // Define the date format you want to use for LocalDateTime
@@ -131,7 +133,6 @@ public class JobMapper {
         } else {
             dto.setDueDate("--");
         }
-
 
 
         return dto;
@@ -175,12 +176,9 @@ public class JobMapper {
         dto.setSupplierEmail(job.getItem().getInvoiceItem().getInvoice().getSupplier().getEmailAddress());
 
 
-
-
         return dto;
 
     }
-
 
 
 }

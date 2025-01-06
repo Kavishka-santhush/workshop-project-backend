@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.JobSparePart;
+import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.job.JobSparePartsService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
@@ -37,6 +38,14 @@ public class JobSparePartsController {
         String result = jobSparePartsService.deleteSparePartsByJobId(id);
         return result.equals("success") ? ResponseEntity.ok(result) :
                 ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting spare part");
+    }
+
+
+    @PostMapping("/search")
+    public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> searchUserByName(@RequestParam String serialNo) {
+        List<ItemResponseDTO> items = jobSparePartsService.searchNonInventoryItemBySerialNo(serialNo);
+        ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Spare Parts  fetched successfully", items);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
 }

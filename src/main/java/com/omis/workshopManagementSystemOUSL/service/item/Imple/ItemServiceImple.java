@@ -32,7 +32,7 @@ public class ItemServiceImple implements ItemService {
 
     @Override
     public List<ItemResponseDTO> searchItemByIdSerialNo(String serialNo) {
-        List<ItemResponseDTO> itemResponseDTOS = itemRepository.findBySerialNoContainingIgnoreCase(serialNo).stream()
+        List<ItemResponseDTO> itemResponseDTOS = itemRepository.SearchInventoryItemBySerialNo(serialNo).stream()
                 .map(item -> modelMapper.map(item, ItemResponseDTO.class))
                 .collect(Collectors.toList());
         return itemResponseDTOS;
