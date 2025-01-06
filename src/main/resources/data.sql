@@ -19,7 +19,7 @@ INSERT INTO departments (department_name) VALUES ('Management');
 INSERT INTO status (status) VALUES
                                 ('pending'),
                                 ('approved'),
-                                ('returned'),
+                                ('acknowledged'),
                                 ('to_do'),
                                 ('waiting'),
                                 ('working'),
