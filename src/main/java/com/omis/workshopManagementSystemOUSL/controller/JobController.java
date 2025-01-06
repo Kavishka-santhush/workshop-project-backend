@@ -200,7 +200,16 @@ public class JobController {
     }
 
 
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteJob(@PathVariable Long id) {
+        boolean isDeleted = jobService.softDeleteJob(id);
+        if (isDeleted) {
+            return ResponseEntity.ok(new ApiResponse<>(HttpStatus.OK.value(), "Job deleted successfully", null));
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>(HttpStatus.NOT_FOUND.value(), "Job not found", null));
+        }
+    }
 
 
 }

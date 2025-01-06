@@ -334,5 +334,13 @@ public class JobServiceImple implements JobService {
         return new PageImpl<>(jobResponseShortDTOs, pageable, jobsPage.getTotalElements());
     }
 
+    @Override
+    public boolean softDeleteJob(Long jobId) {
+        return jobRepository.findById(jobId).map(job -> {
+            job.setDeleted(true);
+            jobRepository.save(job);
+            return true;
+        }).orElse(false);
+    }
 
 }
