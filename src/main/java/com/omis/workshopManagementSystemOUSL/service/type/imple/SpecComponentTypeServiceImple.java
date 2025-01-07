@@ -9,6 +9,7 @@ import com.omis.workshopManagementSystemOUSL.service.type.SpecComponentTypeServi
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -99,5 +100,9 @@ public class SpecComponentTypeServiceImple implements SpecComponentTypeService {
         return specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
     }
 
+    @Override
+    public Integer getCountSpecComponentTypeId(Long specComponentTypeId) {
+        return specComponentTypeRepository.findCountSpecComponentTypeId(specComponentTypeId);
+    }
 
 }

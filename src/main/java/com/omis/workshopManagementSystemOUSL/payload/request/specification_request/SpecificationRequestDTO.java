@@ -18,7 +18,7 @@ public class SpecificationRequestDTO {
     private Long id;
     private String itemName;
     private List<SpecificationEntry> specification;
-    private boolean isSerialNumberAvailable;
+    private String isSerialNumberAvailable;
     private Long itemSubTypeId;
 
 }

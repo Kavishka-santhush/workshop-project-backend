@@ -9,4 +9,7 @@ import java.util.List;
 public interface ItemSubTypeService extends TypeService<ItemSubType> {
     List<SubTypeResponseDTO> getItemSubTypes(Long id);
     TypeResponseDTO setCategory(Long itemTypeId, String categoryName);
+    TypeResponseDTO setItemSubTypeSpecification(Long item_sub_type_id, List<Integer> component_list_naming_order, List<Integer> component_list_order);
+
+    ItemSubType getItemSubTypeById(Long item_sub_type_id);
 }

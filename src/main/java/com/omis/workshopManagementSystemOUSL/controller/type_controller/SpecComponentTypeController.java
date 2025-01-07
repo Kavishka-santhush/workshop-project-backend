@@ -37,6 +37,16 @@ public class SpecComponentTypeController {
     }
 
 
+    @GetMapping("/get_count")
+    public ResponseEntity<?> getCountSpecComponentTypeId(@RequestParam Long spec_component_id) {
+        int numberOfRows = specComponentTypeService.getCountSpecComponentTypeId(spec_component_id);
+
+        ApiResponse<Integer> response = new ApiResponse<>(numberOfRows, "");
+        // Return the response
+        return ResponseEntity.ok().body(response);
+    }
+
+
     @PostMapping("/add")
     public ResponseEntity<?> setSpecComponentType(@RequestParam String category_name) {
         // Set the type using the service method

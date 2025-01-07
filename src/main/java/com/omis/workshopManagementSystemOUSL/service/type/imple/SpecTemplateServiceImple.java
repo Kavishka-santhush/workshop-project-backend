@@ -2,12 +2,15 @@ package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
+import com.omis.workshopManagementSystemOUSL.payload.request.type_request.SpecTemplateRequestDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SpecTemplateResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.SpecComponentTypeRepository;
 import com.omis.workshopManagementSystemOUSL.service.type.SpecTemplateService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.CustomException;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
+import org.modelmapper.ModelMapper;
 import jakarta.transaction.Transactional;
 import org.modelmapper.internal.bytebuddy.implementation.bytecode.Throw;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +30,10 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
     @Autowired
     SpecComponentTypeRepository specComponentTypeRepository;
 
+    @Autowired
+    SpecTemplateService specTemplateService;
+
+
     @Override
     public void addSpecComponentTypesToItemSubType(Long itemSubTypeId, List<Long> specComponentTypeIds) {
         // Find the ItemSubType by ID
@@ -45,6 +52,46 @@ public class SpecTemplateServiceImple implements SpecTemplateService {
 
         // Save the updated ItemSubType
         itemSubTypeRepository.save(itemSubType);
+    }
+
+    @Override
+    public SpecTemplateResponseDTO getSpecTemplateForItemSubType(Long itemSubTypeId) {
+
+        ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);
+
+        List<Integer> naming_order = new ArrayList<>();
+        List<Long> spec_components = new ArrayList<>();
+        naming_order = itemSubType.getNamingLogic();
+
+        spec_components = specComponentTypeRepository.findSpecComponentTypeIdsByItemSubTypeId(itemSubTypeId);
+
+        SpecTemplateResponseDTO specTemplateResponseDTO = new SpecTemplateResponseDTO();
+        specTemplateResponseDTO.setItem_sub_type_id(itemSubTypeId);
+        specTemplateResponseDTO.setSpec_components(spec_components);
+        specTemplateResponseDTO.setNaming_order(naming_order);
+
+        return specTemplateResponseDTO;
+
+    }
+
+    @Override
+    public SpecTemplateResponseDTO setSpecTemplateForItemSubType(SpecTemplateRequestDTO specTemplateRequestDTO) {
+
+
+        ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(specTemplateRequestDTO.getItem_sub_type_id());
+
+//        itemSubType.setNamingLogic(specTemplateRequestDTO.getNaming_order());
+//        itemSubTypeRepository.save(itemSubType);
+
+        List<Long> spec_components = specTemplateRequestDTO.getSpec_components();
+
+        specTemplateService.addSpecComponentTypesToItemSubType(itemSubType.getId(), spec_components);
+
+        // Map ItemSubType and specComponents to SpecTemplateResponseDTO
+        return new SpecTemplateResponseDTO(specTemplateRequestDTO.getItem_sub_type_id(), specTemplateRequestDTO.getNaming_order(), specTemplateRequestDTO.getSpec_components());
+
+
+
     }
 
 

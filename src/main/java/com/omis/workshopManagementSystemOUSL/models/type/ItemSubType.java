@@ -30,5 +30,9 @@ public class ItemSubType extends Type {
     @Convert(converter = ListIntegerJsonConverter.class)
     private List<Integer> namingLogic;
 
+    @Column(name = "spec_component_order", columnDefinition = "json")
+    @Convert(converter = ListIntegerJsonConverter.class)
+    private List<Integer> specComponentOrder;
+
 }
 

@@ -12,6 +12,7 @@ import com.omis.workshopManagementSystemOUSL.service.type.ItemSubTypeService;
 import com.omis.workshopManagementSystemOUSL.service.type.ItemTypeService;
 import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -24,13 +25,12 @@ import java.util.stream.Collectors;
 public class ItemSubTypeServiceImple implements ItemSubTypeService {
 
     @Autowired
+    ItemTypeService itemTypeService;
+    @Autowired
     private ItemSubTypeRepository itemSubTypeRepository;
 
     @Autowired
     private ItemTypeRepository itemTypeRepository;
-
-    @Autowired
-    ItemTypeService itemTypeService;
 
     @Override
     public List<SubTypeResponseDTO> getItemSubTypes(Long id) {
@@ -110,6 +110,27 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
         return new TypeResponseDTO(savedCategory.getId(), savedCategory.getTypeName());
     }
 
+    @Override
+    public TypeResponseDTO setItemSubTypeSpecification(Long item_sub_type_id, List<Integer> component_list_naming_order, List<Integer> component_list_order) {
+        // Find entity or throw exception
+        ItemSubType itemSubType = itemSubTypeRepository.findById(item_sub_type_id).orElseThrow(() -> new EntityNotFoundException("ItemSubType with ID " + item_sub_type_id + " not found."));
+
+        itemSubType.setNamingLogic(component_list_naming_order);
+
+        itemSubType.setSpecComponentOrder(component_list_order);
+
+        // Save changes to database
+        itemSubTypeRepository.save(itemSubType);
+
+        // Return updated entity details
+        return new TypeResponseDTO(itemSubType.getId(), itemSubType.getTypeName());
+    }
+
+
+    public ItemSubType getItemSubTypeById(Long item_sub_type_id) {
+        ItemSubType itemSubType = itemSubTypeRepository.findById(item_sub_type_id).orElseThrow(() -> new EntityNotFoundException("ItemSubType with ID " + item_sub_type_id + " not found."));
+        return  itemSubType;
+    }
 
     public ItemSubType getTypeSubTypeByTypeName(String typeName) {
 

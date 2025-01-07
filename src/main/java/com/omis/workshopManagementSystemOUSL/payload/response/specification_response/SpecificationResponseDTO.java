@@ -5,6 +5,7 @@ import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
 import com.omis.workshopManagementSystemOUSL.models.type.SpecComponentType;
 import com.omis.workshopManagementSystemOUSL.models.type.SubCategoryType;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.utils.converters.ListSpecificationJsonConverter.SpecificationEntry;
 import lombok.AllArgsConstructor;
@@ -24,7 +25,7 @@ public class SpecificationResponseDTO {
         private String itemName;
         private List<SpecificationEntryDTO> specification;
         private boolean isSerialNumberAvailable;
-        private TypeResponseDTO itemSubType;
+        private SubTypeResponseDTO itemSubType;
         private TypeResponseDTO itemType;
 
 }

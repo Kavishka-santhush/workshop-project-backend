@@ -1,6 +1,3 @@
-
-
-
 -- insert roles
 INSERT INTO roles (name) VALUES ('ROLE_MANAGER');
 INSERT INTO roles (name) VALUES ('ROLE_TECHNICIAN');
@@ -49,24 +46,24 @@ INSERT INTO item_type (type, is_deleted, created_on, created_by, updated_on, upd
 VALUES  ('Electronic', false, NOW(), 'system', NOW(), 'system'),
         ('Computer', false, NOW(), 'system', NOW(), 'system');
 
-INSERT INTO item_sub_type (type, naming_logic, item_type_id, is_deleted, created_on, created_by, updated_on, updated_by) VALUES
-       ('Printer', '[1,2]', 1, false, NOW(), 'system', NOW(), 'system'),
-       ('Oscilloscope', '[1,2]', 1, false, NOW(), 'system', NOW(), 'system'),
-       ('Computer', '[1,2,4,3,5,6,7,10,8,11]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Laptop', '[1,2,4,3,5,6,7,10,8,11]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('RAM', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Monitor', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Keyboard', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Mouse', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Motherboard', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Graphics Card', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Power Supply', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('SSD', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('HDD', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Cooling Fan', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Optical Drive', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('CPU', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system'),
-       ('Network Card', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system');
+INSERT INTO item_sub_type (type, naming_logic, item_type_id, is_deleted, created_on, created_by, updated_on, updated_by, spec_component_order) VALUES
+       ('Printer', '[1,2]', 1, false, NOW(), 'system', NOW(), 'system' , '[]'),
+       ('Oscilloscope', '[1,2]', 1, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Computer', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Laptop', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('RAM', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Monitor', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Keyboard', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Mouse', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Motherboard', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Graphics Card', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Power Supply', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('SSD', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('HDD', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Cooling Fan', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Optical Drive', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('CPU', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]'),
+       ('Network Card', '[1,2,3,4,5]', 2, false, NOW(), 'system', NOW(), 'system', '[]');
 
 INSERT INTO invoice_type (type, is_deleted, created_on, created_by, updated_on, updated_by) VALUES
     ('Inventory', false, NOW(), 'system', NOW(), 'system'),
@@ -93,7 +90,9 @@ VALUES ('Brand', null, false, NOW(), 'system', NOW(), 'system'),
        ('USB Ports', null, false, NOW(), 'system', NOW(), 'system'),
        ('Resolution', null, false, NOW(), 'system', NOW(), 'system'),
        ('Speed', null, false, NOW(), 'system', NOW(), 'system'),
-       ('Color', null, false, NOW(), 'system', NOW(), 'system');
+       ('Color', null, false, NOW(), 'system', NOW(), 'system'),
+       ('Base Clock', null, false, NOW(), 'system', NOW(), 'system'),
+       ('Cache Memory', null, false, NOW(), 'system', NOW(), 'system');
 
 
 INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES

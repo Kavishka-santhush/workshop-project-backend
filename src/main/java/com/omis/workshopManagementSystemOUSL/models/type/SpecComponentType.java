@@ -28,5 +28,6 @@ public class SpecComponentType extends Type {
 
     @Column(name = "naming_postfix")
     private String namingPostfix;
+
 }
 

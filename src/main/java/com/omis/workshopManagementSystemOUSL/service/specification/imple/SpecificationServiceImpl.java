@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.service.specification.imple;
 
+import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 
 import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
@@ -12,6 +13,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceRes
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationEntryDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
@@ -24,6 +26,8 @@ import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.R
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -76,12 +80,13 @@ public class SpecificationServiceImpl implements SpecificationService {
 
 
     @Override
-    public SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO) {
+    public SpecificationResponseDTO updateSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
-        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
-        modelMapper.map(specificationRequestDTO, specification);
+        Specification specification = specificationRepository.findById(specificationRequestDTO.getId()).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
+        specification = convertSpecificationRequestDTOToSpecification(specificationRequestDTO);
         specification = specificationRepository.save(specification);
-        return modelMapper.map(specification, SpecificationResponseDTO.class);
+        SpecificationResponseDTO responseDTO = convertSpecificationToSpecificationResponseDTO(specification);
+        return responseDTO;
 
     }
 
@@ -93,15 +98,21 @@ public class SpecificationServiceImpl implements SpecificationService {
     }
 
 
-    public List<SpecificationResponseDTO> getAllSpecification() {
+    @Override
+    public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable) {
+        // Fetch paginated data directly
+        Page<Specification> specificationsPage = specificationRepository.findAllByIsDeletedFalse(pageable);
 
-        List<Specification> specifications = specificationRepository.findByIsDeletedFalse();
-        List<SpecificationResponseDTO> specificationDTOs = specifications.stream().map(this::convertSpecificationToSpecificationResponseDTO).collect(Collectors.toList());
-        specificationDTOs.sort(Comparator.comparing(SpecificationResponseDTO::getId));
+        // Convert entities to DTOs
+        List<SpecificationResponseDTO> specificationDTOs = specificationsPage.getContent()
+                .stream()
+                .map(this::convertSpecificationToSpecificationResponseDTO)
+                .collect(Collectors.toList());
 
-        // Return the mapped DTOs
-        return specificationDTOs;
+        // Wrap DTOs in a PageImpl with the same metadata as the original Page
+        return new PageImpl<>(specificationDTOs, pageable, specificationsPage.getTotalElements());
     }
+
 
     @Override
     public List<SpecificationResponseDTO> findSpecification(String userInput, Long itemSubTypeId) {
@@ -124,7 +135,7 @@ public class SpecificationServiceImpl implements SpecificationService {
         dto.setId(specification.getId());
         dto.setItemName(specification.getItemName());
         dto.setSerialNumberAvailable(specification.isSerialNumberAvailable());
-        dto.setItemSubType(new TypeResponseDTO(specification.getItemSubType().getId(), specification.getItemSubType().getTypeName()));
+        dto.setItemSubType(new SubTypeResponseDTO(specification.getItemSubType().getId(), specification.getItemSubType().getTypeName(), specification.getItemSubType().getNamingLogic()));
         dto.setItemType(new TypeResponseDTO(specification.getItemSubType().getItemType().getId(), specification.getItemSubType().getItemType().getTypeName()));
 
         // Process the specification list
@@ -161,9 +172,12 @@ public class SpecificationServiceImpl implements SpecificationService {
         ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);
 
         Specification specification = new Specification();
+        if (specificationRequestDTO.getId() != null) {
+            specification.setId(specificationRequestDTO.getId());
+        }
         specification.setItemName(specificationRequestDTO.getItemName());
         specification.setSpecification(specificationRequestDTO.getSpecification());
-        specification.setSerialNumberAvailable(specificationRequestDTO.isSerialNumberAvailable());
+        specification.setSerialNumberAvailable(Boolean.parseBoolean(specificationRequestDTO.getIsSerialNumberAvailable()));
         specification.setItemSubType(itemSubType);
 
         return specification;
