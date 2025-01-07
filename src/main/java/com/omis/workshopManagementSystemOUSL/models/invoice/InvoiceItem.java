@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.models.invoice;
 
+import com.omis.workshopManagementSystemOUSL.models.auditor_entity.AuditorEntity;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,24 +12,19 @@ import lombok.NonNull;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-public class InvoiceItem {
-
+public class InvoiceItem extends AuditorEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Composite key (invoiceId + invoiceItemId)
+    private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "invoice_id", nullable = false)
     private Invoice invoice;
 
-
     @NonNull
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "specification_id")
     private Specification specification;
-
-    @Column(name = "itemDescription")
-    private String itemDescription;
 
     @Column(name = "quantity")
     private int quantity;
@@ -37,7 +33,5 @@ public class InvoiceItem {
     private double unitPrice;
 
     @Column(name = "warrentyPeriod")
-    private int warrentyPeriod;
-
-
+    private int warrantyPeriod;
 }

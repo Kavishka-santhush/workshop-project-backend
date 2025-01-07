@@ -1,16 +1,21 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.payload.request.JobStatusUpdateDTO;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.service.job.JobService;
-import com.omis.workshopManagementSystemOUSL.service.job.impl.JobServiceImple;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +31,9 @@ public class JobController {
     @Autowired
     private JobRepository jobRepository;
 
+    @Autowired
+    private SimpMessagingTemplate messagingTemplate;
+
     @GetMapping
     public ResponseEntity<ApiResponse<List<Job>>> getAllJobs() {
         List<Job> jobs = jobService.getAllJobs(); // Assuming you have a jobService to fetch jobs
@@ -33,12 +41,21 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/{JobId}")
+    public ResponseEntity<ApiResponse<FullJobDetailsDTO>> getFullJobDetails(@PathVariable Long JobId) {
+        ApiResponse<FullJobDetailsDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "Job found successfully ", jobService.getFullJobDetails(JobId));
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
+
     @GetMapping("/createdPerson")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCreatedPersonId() {
         List<JobResponseShortDTO> jobs = jobService.getAllJobsByCreatedPerson();
         ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
 
     @GetMapping("/byDepartment")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByDepartmentId() {
@@ -54,24 +71,62 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/byStatus")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatus(@RequestParam String status) {
-        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatus(status);
-        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
-        return new ResponseEntity<>(response, HttpStatus.OK);
-    }
+//    @GetMapping("/byStatus")
+//    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatus(@RequestParam String status) {
+//        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatus(status);
+//        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+//        return new ResponseEntity<>(response, HttpStatus.OK);
+//    }
 
 
-    @GetMapping("/byStatuses")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatuses(@RequestParam List<String> statuses) {
-        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatuses(statuses);
-        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+//    @GetMapping("/byStatuses")
+//    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCurrentStatuses(@RequestParam List<String> statuses) {
+//        List<JobResponseShortDTO> jobs = jobService.getAllJobsByCurrentStatuses(statuses);
+//        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+//        return new ResponseEntity<>(response, HttpStatus.OK);
+//    }
+
+    @GetMapping("/spareParts/{jobId}")
+    public ResponseEntity<ApiResponse<List<ItemSpareShortDetailsDTO>>> getAllSpareParts(@PathVariable Long jobId) {
+        List<ItemSpareShortDetailsDTO> spareParts = jobService.getSparePartsByJobId(jobId);
+        ApiResponse<List<ItemSpareShortDetailsDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "spareParts fetched successfully", spareParts);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping("/getByFilter")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<String> status, @RequestParam(required = false) Integer departmentId,  @RequestParam(defaultValue = "desc") String sortDirection) {
-        List<JobResponseShortDTO> jobs = jobService.findByFilters(status, departmentId, sortDirection);
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> filterJobs(
+            @RequestParam(required = false) List<Integer> status,
+            @RequestParam(required = false) Integer departmentId,
+            @RequestParam(defaultValue = "desc") String sortDirection,
+            Pageable pageable) {  // Add Pageable to handle pagination
+
+        // Fetch filtered jobs with pagination
+        Page<JobResponseShortDTO> jobsPage = jobService.findByFilters(status, departmentId, sortDirection, pageable);
+
+        // Create the API response with the paginated data
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(
+                HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage
+        );
+
+        // Return the response
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/getJobsOfDepartment")
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> getJobsOfDepartment
+            (@RequestParam(required = false) List<Integer> status,
+             @RequestParam(defaultValue = "desc") String sortDirection,
+             Pageable pageable) {
+
+        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection,pageable);
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    //fetch jobs according to assigned technician
+    @GetMapping("/byAssignedTechnician")
+    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<Integer> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
+        List<JobResponseShortDTO> jobs = jobService.findJobsAssignedToTechnicianWithFilter(status, sortDirection);
         ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
@@ -84,14 +139,34 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @PostMapping("/changeStatus")
-    public ResponseEntity<ApiResponse<String>> changeJobStatus(@RequestParam Long jobId, @RequestParam String status) {
-        String message = jobService.changeJobStatusByJobRefNo(jobId, status);
+    @PutMapping("/changeStatus")
+    public ResponseEntity<ApiResponse<String>> changeJobStatus(@RequestParam Long jobId, @RequestParam int statusId) {
+        String message = jobService.changeJobStatusByJobRefNo(jobId, statusId);
+
+        // Broadcast the status change to all connected clients
+        messagingTemplate.convertAndSend("/topic/job-updates", new JobStatusUpdateDTO(jobId, statusId));
 
         ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
-
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+    @PutMapping("/changeDueDate")
+    public ResponseEntity<String> changeDueDate(@RequestParam Long jobId, @RequestParam(required = false) String newDueDate) {
+        try {
+            if (newDueDate == null || newDueDate.isEmpty()) {
+                // Clear the due date if null or empty
+                jobService.updateDueDate(jobId, null); // Pass null to set due date to NULL in the database
+                return ResponseEntity.ok("Due date cleared successfully.");
+            } else {
+                // Update the due date if valid date is provided
+                jobService.updateDueDate(jobId, newDueDate);
+                return ResponseEntity.ok("Due date updated successfully.");
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to update due date.");
+        }
+    }
+
 
     @PostMapping("/assignTechnician")
     public ResponseEntity<ApiResponse<String>> assignTechnicianToJob(@RequestParam Long jobId, @RequestParam Long technicianId) {
@@ -112,6 +187,7 @@ public class JobController {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
 
 
 

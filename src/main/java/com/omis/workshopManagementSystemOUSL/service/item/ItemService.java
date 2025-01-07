@@ -8,13 +8,11 @@ import org.springframework.http.ResponseEntity;
 import java.util.List;
 
 public interface ItemService {
-    List<Item> searchItemByIdSerialNo(String serialNo);
-
+    List<ItemResponseDTO> searchItemByIdSerialNo(String serialNo);
     ItemResponseDTO saveItem(ItemRequestDTO itemRequestDTO);
     ItemResponseDTO getItemById(Long id);
     List<ItemResponseDTO> getAllItems();
-
-
-
-
+    List<ItemResponseDTO> saveSerialNumbers(List<String> serialNumbers, Long specificationId, Long invoiceItemId);
+    List<ItemResponseDTO> getAllByInvoiceItemId(Long invoiceItemId);
+    List<ItemResponseDTO> updateSerialNumbers(List<ItemResponseDTO> itemRequestDTOS);
 }

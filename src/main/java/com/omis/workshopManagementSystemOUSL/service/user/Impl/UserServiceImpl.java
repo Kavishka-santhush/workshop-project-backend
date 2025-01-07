@@ -5,13 +5,17 @@ import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
@@ -28,7 +32,13 @@ public class UserServiceImpl implements UserService {
     public String getUserRole() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-        return userDetails.getAuthorities().toString();
+
+        // Extract role names and join them
+        String roles = userDetails.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority) // Get the role name
+                .collect(Collectors.joining(", ")); // Join with comma
+
+        return roles;
     }
 
     @Override
@@ -47,7 +57,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public int updateUserPhoneNumber(String phoneNumber,Long UserId) {
+    public int updateUserPhoneNumber(String phoneNumber, Long UserId) {
         try {
             userRepository.updatePhoneNoByUserId(phoneNumber, UserId);
             return 1;

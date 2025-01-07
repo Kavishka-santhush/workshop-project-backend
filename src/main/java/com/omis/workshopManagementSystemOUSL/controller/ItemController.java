@@ -22,9 +22,9 @@ public class ItemController {
 
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<List<Item>>> searchItemBySerialNo(@RequestParam String serialNo) {
-        List<Item> items = itemService.searchItemByIdSerialNo(serialNo);
-        ApiResponse<List<Item>> response = new ApiResponse<>(HttpStatus.OK.value(), "items fetched successfully", items);
+    public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> searchUserByName(@RequestParam String serialNo) {
+        List<ItemResponseDTO> items = itemService.searchItemByIdSerialNo(serialNo);
+        ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "items fetched successfully", items);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
@@ -36,7 +36,15 @@ public class ItemController {
 
     }
 
-    @GetMapping("/getItem/{id}")
+    @PostMapping("/update")
+    public ResponseEntity<ApiResponse<List<ItemResponseDTO>>> updateSerialNumber(@RequestBody List<ItemResponseDTO> itemRequestDTO) {
+        List<ItemResponseDTO> itemResponseDTO = itemService.updateSerialNumbers(itemRequestDTO);
+        ApiResponse<List<ItemResponseDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Serial numbers updated successfully" , itemResponseDTO);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+
+    }
+
+    @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ItemResponseDTO>> getItemByID(@PathVariable long id) {
         ItemResponseDTO itemResponseDTO = itemService.getItemById(id);
 

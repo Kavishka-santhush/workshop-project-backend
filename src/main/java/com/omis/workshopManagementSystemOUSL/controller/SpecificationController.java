@@ -9,6 +9,8 @@ import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.specification.imple.SpecificationServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,10 +25,10 @@ public class SpecificationController {
     SpecificationServiceImpl specificationServiceImpl;
 
     @GetMapping("/getAllSpecs")
-    public ResponseEntity<?> getAllSpecification() {
+    public ResponseEntity<?> getAllSpecification(Pageable pageable) {
         // Call the service method to get the mapped DTOs
-        List<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification();
-        ApiResponse<List<SpecificationResponseDTO>> response = new ApiResponse<>(
+        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable);
+        ApiResponse<Page<SpecificationResponseDTO>  > response = new ApiResponse<>(
                 allSpecs, ""
         );
         return ResponseEntity.ok().body(response);
@@ -52,9 +54,9 @@ public class SpecificationController {
     }
 
 
-    @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateSpecification(@PathVariable long id, @RequestBody SpecificationRequestDTO requestDTO) {
-        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.updateSpecification(id, requestDTO);
+    @PostMapping("/update")
+    public ResponseEntity<?> updateSpecification(@RequestBody SpecificationRequestDTO requestDTO) {
+        SpecificationResponseDTO specificationResponseDTO = specificationServiceImpl.updateSpecification(requestDTO);
         ApiResponse<SpecificationResponseDTO> response = new ApiResponse<>(
                 specificationResponseDTO, "Specification Updated Successfully"
         );

@@ -70,7 +70,7 @@ public class SpecComponentTypeController {
         // Call the service method to delete the type and return its details
         TypeResponseDTO deletedCategory = specComponentTypeService.deleteCategory(spec_component_type_id);
         ApiResponse<TypeResponseDTO> response = new ApiResponse<>(deletedCategory, "Spec Component Type Deleted Successfully");
-        // Return the deleted type details with an OK status
+        // Return the deleted type details with an OK StatusService
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

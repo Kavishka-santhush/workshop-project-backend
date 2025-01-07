@@ -3,12 +3,15 @@ package com.omis.workshopManagementSystemOUSL.mapper;
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
+import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobStatusRepository;
+import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +32,8 @@ public class JobMapper {
     UserRepository userRepository;
     @Autowired
     private JobStatusRepository jobStatusRepository;
+    @Autowired
+    private StatusRepo statusRepo;
 
     public Job toJob(JobCreationDTO dto) {
         var job = new Job();
@@ -58,9 +63,9 @@ public class JobMapper {
                 .orElseThrow(() -> new RuntimeException("Item owner not found!"));
         job.setItemOwner(itemOwner);
 
-        //set current status of the job
-        //for newly created job : current status is Pending
-        job.setCurrentStatus("Pending");
+        //set current StatusService of the job
+        //for newly created job : current StatusService is Pending
+        job.setCurrentStatus(statusRepo.findStatusByStatus(EStatus.pending));
 
         //add other accessories
         job.setAccessories(dto.getOtherAccessories());
@@ -76,7 +81,7 @@ public class JobMapper {
         jobResponseDTO.setFaultDescription(job.getFaultDescription());
         jobResponseDTO.setJobCreatedPersonId(job.getCreatedPerson().getUserId());
         jobResponseDTO.setJobCreatedPersonName(job.getCreatedPerson().getFullName());
-        jobResponseDTO.setItemName(job.getItem().getItemName());
+        jobResponseDTO.setItemName(job.getItem().getSpecification().getItemName());
         jobResponseDTO.setItemSerialNo(job.getItem().getSerialNo());
 
         return jobResponseDTO;
@@ -88,14 +93,13 @@ public class JobMapper {
         dto.setJobId(job.getJobId());
         dto.setJobNo(job.getJobNo());
 
-        //retrieve and set latest status of the job
+        //retrieve and set latest StatusService of the job
 
-//        JobStatus jobStatus = jobStatusRepository.findTopByJobIdJobIdOrderByDateDesc(job.getJobId());
-        dto.setStatus(job.getCurrentStatus());
+        dto.setStatus(job.getCurrentStatus().getStatus().toString());
 
         if (job.getItem() != null) {
             dto.setItemSerialNo(job.getItem().getSerialNo() != null ? job.getItem().getSerialNo() : "--");
-            dto.setItemName(job.getItem().getItemName() != null ? job.getItem().getItemName() : "--");
+            dto.setItemName(job.getItem().getSpecification().getItemName() != null ? job.getItem().getSpecification().getItemName() : "--");
         } else {
             dto.setItemSerialNo("--");
             dto.setItemName("--");
@@ -132,5 +136,51 @@ public class JobMapper {
 
         return dto;
     }
+
+    public FullJobDetailsDTO toFullJobDetailsDTO(Job job) {
+
+        FullJobDetailsDTO dto = new FullJobDetailsDTO();
+        dto.setJobId(job.getJobId());
+        dto.setJobNo(job.getJobNo());
+        dto.setItemName(job.getItem().getInvoiceItem().getSpecification().getItemName());
+        dto.setItemSerialNo(job.getItem().getSerialNo());
+
+        // Define the date format  want to use for LocalDateTime
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("MMM dd, hh:mm a");
+
+        // Format the createdDate if it's not null
+        if (job.getCreatedDate() != null) {
+            dto.setCreatedDate(job.getCreatedDate().format(dateTimeFormatter));
+        } else {
+            dto.setCreatedDate("--");
+        }
+
+        // Format the dueDate if it's not null
+        if (job.getJobDueDate() != null) {
+            dto.setDueDate(job.getJobDueDate().format(dateTimeFormatter));
+        } else {
+            dto.setDueDate("--");
+        }
+
+        dto.setFault(job.getFaultDescription());
+
+        dto.setCurrentStatus(job.getCurrentStatus().getStatus().toString());
+
+        //Warranty Details
+
+//        dto.setWarrantyStatus();
+        dto.setSupplierName(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierName());
+        dto.setSupplierAddress(job.getItem().getInvoiceItem().getInvoice().getSupplier().getSupplierAddress());
+        dto.setSupplierPhone(job.getItem().getInvoiceItem().getInvoice().getSupplier().getContactNumber());
+        dto.setSupplierEmail(job.getItem().getInvoiceItem().getInvoice().getSupplier().getEmailAddress());
+
+
+
+
+        return dto;
+
+    }
+
+
 
 }

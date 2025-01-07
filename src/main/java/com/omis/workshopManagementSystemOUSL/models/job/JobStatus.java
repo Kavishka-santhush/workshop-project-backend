@@ -29,13 +29,13 @@ public class JobStatus {
     @Column(name = "comment")
     private String comment;
 
-    //person who changed the status
+    //person who changed the StatusService
     @ManyToOne
     @JoinColumn(name = "created_person_id",referencedColumnName = "user_id")
     private User createdPerson;
 
 
-    //related job for the status
+    //related job for the StatusService
     @ManyToOne
     @JoinColumn(name = "job_id",referencedColumnName = "job_id")
     @JsonBackReference
