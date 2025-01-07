@@ -22,6 +22,7 @@ public class Invoice extends AuditorEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "invoice_id")
     private Long invoiceId;
 
     @Column(name = "invoice_number")

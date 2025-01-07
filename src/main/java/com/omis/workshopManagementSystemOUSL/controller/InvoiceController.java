@@ -7,6 +7,9 @@ import com.omis.workshopManagementSystemOUSL.service.invoice.impl.InvoiceService
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,9 +29,9 @@ public class InvoiceController {
     ModelMapper modelMapper;
 
     @GetMapping("/get_all")
-    public ResponseEntity<?> getAllInvoiceData() {
-        List<InvoiceResponseDTO> invoiceData = invoiceServiceImple.getAllInvoiceData();
-        ApiResponse<List<InvoiceResponseDTO>> response = new ApiResponse<>(
+    public ResponseEntity<?> getAllInvoiceData(Pageable pageable) {
+        Page<InvoiceResponseDTO> invoiceData = invoiceServiceImple.getAllInvoiceData(pageable);
+        ApiResponse<Page<InvoiceResponseDTO>> response = new ApiResponse<>(
                 invoiceData, ""
         );
         return ResponseEntity.ok().body(response);

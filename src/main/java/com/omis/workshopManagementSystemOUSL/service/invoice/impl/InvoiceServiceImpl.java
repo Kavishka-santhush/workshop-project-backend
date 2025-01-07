@@ -22,6 +22,9 @@ import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.R
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -108,22 +111,30 @@ public class InvoiceServiceImpl implements InvoiceService {
     }
 
     @Override
-    public List<InvoiceResponseDTO> getAllInvoiceData() {
-        // Fetch all invoices where isDeleted is false
-        List<Invoice> invoices = invoiceRepository.findByIsDeletedFalse();
+    public Page<InvoiceResponseDTO> getAllInvoiceData(Pageable pageable) {
+        // Fetch paginated invoices where isDeleted is false
+        Page<Invoice> invoicesPage = invoiceRepository.findAllByIsDeletedFalse(pageable);
 
-        // Convert to a list of InvoiceResponseDTO using ModelMapper
-        List<InvoiceResponseDTO> invoiceData =  invoices.stream()
+        // Convert each Invoice to InvoiceResponseDTO and collect into a list
+        List<InvoiceResponseDTO> invoiceData = invoicesPage.getContent()
+                .stream()
                 .map(invoice -> {
+                    // Map the Invoice entity to the InvoiceResponseDTO
                     InvoiceResponseDTO invoiceResponseDTO = modelMapper.map(invoice, InvoiceResponseDTO.class);
-                    invoiceResponseDTO.setInvoiceItems(invoiceItemService.getAllInvoiceItems(invoiceResponseDTO.getInvoiceId()));
+
+                    // Set additional data (e.g., invoice items)
+                    invoiceResponseDTO.setInvoiceItems(
+                            invoiceItemService.getAllInvoiceItems(invoice.getInvoiceId())
+                    );
+
                     return invoiceResponseDTO;
                 })
                 .collect(Collectors.toList());
 
-        invoiceData.sort(Comparator.comparing(InvoiceResponseDTO::getInvoiceId));
-        return invoiceData;
+        // Return the DTOs wrapped in a PageImpl with the same metadata as the original Page
+        return new PageImpl<>(invoiceData, pageable, invoicesPage.getTotalElements());
     }
+
 
     public String deleteInvoice(Long id) {
         Optional<Invoice> invoiceOptional = invoiceRepository.findById(id);
