@@ -93,7 +93,6 @@ VALUES ('Brand', null, false, NOW(), 'system', NOW(), 'system'),
        ('Color', null, false, NOW(), 'system', NOW(), 'system'),
        ('Base Clock', null, false, NOW(), 'system', NOW(), 'system'),
        ('Cache Memory', null, false, NOW(), 'system', NOW(), 'system'),
-       ('Color', null, false, NOW(), 'system', NOW(), 'system');
 
 
 INSERT INTO spec_template (item_sub_type_id, spec_component_type_id) VALUES
