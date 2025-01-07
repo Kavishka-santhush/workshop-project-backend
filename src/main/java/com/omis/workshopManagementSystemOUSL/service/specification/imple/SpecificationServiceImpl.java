@@ -12,6 +12,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceRes
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationEntryDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
@@ -76,12 +77,13 @@ public class SpecificationServiceImpl implements SpecificationService {
 
 
     @Override
-    public SpecificationResponseDTO updateSpecification(Long id, SpecificationRequestDTO specificationRequestDTO) {
+    public SpecificationResponseDTO updateSpecification(SpecificationRequestDTO specificationRequestDTO) {
 
-        Specification specification = specificationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
-        modelMapper.map(specificationRequestDTO, specification);
+        Specification specification = specificationRepository.findById(specificationRequestDTO.getId()).orElseThrow(() -> new ResourceNotFoundException("Specification not found"));
+        specification = convertSpecificationRequestDTOToSpecification(specificationRequestDTO);
         specification = specificationRepository.save(specification);
-        return modelMapper.map(specification, SpecificationResponseDTO.class);
+        SpecificationResponseDTO responseDTO = convertSpecificationToSpecificationResponseDTO(specification);
+        return responseDTO;
 
     }
 
@@ -124,7 +126,7 @@ public class SpecificationServiceImpl implements SpecificationService {
         dto.setId(specification.getId());
         dto.setItemName(specification.getItemName());
         dto.setSerialNumberAvailable(specification.isSerialNumberAvailable());
-        dto.setItemSubType(new TypeResponseDTO(specification.getItemSubType().getId(), specification.getItemSubType().getTypeName()));
+        dto.setItemSubType(new SubTypeResponseDTO(specification.getItemSubType().getId(), specification.getItemSubType().getTypeName(), specification.getItemSubType().getNamingLogic()));
         dto.setItemType(new TypeResponseDTO(specification.getItemSubType().getItemType().getId(), specification.getItemSubType().getItemType().getTypeName()));
 
         // Process the specification list
@@ -161,9 +163,12 @@ public class SpecificationServiceImpl implements SpecificationService {
         ItemSubType itemSubType = itemSubTypeRepository.getReferenceById(itemSubTypeId);
 
         Specification specification = new Specification();
+        if (specificationRequestDTO.getId() != null) {
+            specification.setId(specificationRequestDTO.getId());
+        }
         specification.setItemName(specificationRequestDTO.getItemName());
         specification.setSpecification(specificationRequestDTO.getSpecification());
-        specification.setSerialNumberAvailable(specificationRequestDTO.isSerialNumberAvailable());
+        specification.setSerialNumberAvailable(Boolean.parseBoolean(specificationRequestDTO.getIsSerialNumberAvailable()));
         specification.setItemSubType(itemSubType);
 
         return specification;

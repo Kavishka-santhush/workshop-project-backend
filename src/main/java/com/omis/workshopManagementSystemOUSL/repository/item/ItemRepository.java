@@ -17,4 +17,5 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     List<Item> findBySerialNoContainingIgnoreCase(String name);
     List<Item> findAllByInvoiceItem(InvoiceItem invoiceItem);
+    List<Item> findAllByInvoiceItemAndIsDeletedFalse(InvoiceItem referenceById);
 }

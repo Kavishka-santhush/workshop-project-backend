@@ -3,11 +3,13 @@ package com.omis.workshopManagementSystemOUSL.service.invoice.impl;
 import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
 import com.omis.workshopManagementSystemOUSL.models.invoice.InvoiceItem;
 import com.omis.workshopManagementSystemOUSL.models.item.Item;
+import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceItemRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
+import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.service.invoice.InvoiceItemService;
 import com.omis.workshopManagementSystemOUSL.service.item.ItemService;
@@ -18,6 +20,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -47,6 +50,8 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
     private ItemService itemService;
 
     private Invoice invoice;
+    @Autowired
+    private ItemRepository itemRepository;
 
 
     @Override
@@ -75,23 +80,77 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
             InvoiceItem existingInvoiceItem = invoiceItemRepository.findById(item.getId())
                     .orElseThrow(() -> new ResourceNotFoundException("Invoice not found with id: " + item.getId()));
 
-            // Update the properties of the existing InvoiceItem
-            existingInvoiceItem.setSpecification(specificationRepository.getReferenceById(item.getSpecificationId()));
-            existingInvoiceItem.setQuantity(item.getQuantity());
+            // Fetch associated specification
+            Specification specification = specificationRepository.findById(item.getSpecificationId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Specification not found with id: " + item.getSpecificationId()));
+
+            // Fetch existing items for this InvoiceItem
+            List<ItemResponseDTO> existingItems = itemService.getAllByInvoiceItemId(item.getId());
+
+            // Handle quantity increase or decrease
+            if (specification.isSerialNumberAvailable()) {
+                // Handle quantity increase
+                if (existingInvoiceItem.getQuantity() < item.getQuantity()) {
+                    int additionalItemsNeeded = item.getQuantity() - existingInvoiceItem.getQuantity();
+                    for (int i = 0; i < additionalItemsNeeded; i++) {
+                        Item newItem = new Item();
+                        newItem.setSerialNo(null);
+                        newItem.setInvoiceItem(existingInvoiceItem);
+                        newItem.setStatus(false);
+                        newItem.setSpecification(specification);
+                        itemRepository.save(newItem);
+                    }
+                    existingInvoiceItem.setQuantity(item.getQuantity());
+                }
+
+                // Handle quantity decrease
+                if (existingInvoiceItem.getQuantity() > item.getQuantity()) {
+                    int itemsToRemove = existingInvoiceItem.getQuantity() - item.getQuantity();
+                    List<Long> removableItemIds = existingItems.stream()
+                            .filter(existingItem -> !existingItem.getStatus())
+                            .map(ItemResponseDTO::getItemId)
+                            .collect(Collectors.toList());
+
+                    if (removableItemIds.size() >= itemsToRemove) {
+                        for (int i = 0; i < itemsToRemove; i++) {
+                            Item removableItem = itemRepository.getReferenceById(removableItemIds.get(i));
+                            removableItem.setIsDeleted(true);
+                            itemRepository.save(removableItem);
+                        }
+                        existingInvoiceItem.setQuantity(item.getQuantity());
+                    } else {
+                        int usedItemsCount = existingItems.size() - removableItemIds.size();
+                        throw new RuntimeException("Cannot reduce quantity. " + usedItemsCount + " items are already used.");
+                    }
+                }
+            } else {
+                // If serial numbers are not available, directly update the quantity
+                existingInvoiceItem.setQuantity(item.getQuantity());
+            }
+
+            // Update other properties of the existing InvoiceItem
+            existingInvoiceItem.setSpecification(specification);
             existingInvoiceItem.setUnitPrice(item.getUnitPrice());
             existingInvoiceItem.setWarrantyPeriod(item.getWarrantyPeriod());
-
-            // Save the updated InvoiceItem
             invoiceItemRepository.save(existingInvoiceItem);
 
-            // Map the updated InvoiceItem to the response DTO
-            InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(existingInvoiceItem, InvoiceItemResponseDTO.class);
-            invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(item.getSpecificationId()));
-            invoiceItemResponseDTO.setSerialNumbers(itemService.getAllByInvoiceItemId(item.getId()));
+            // Update specification for all associated items
+            List<Item> items = itemRepository.findAllByInvoiceItem(existingInvoiceItem);
+            items.forEach(itemX -> {
+                itemX.setSpecification(existingInvoiceItem.getSpecification());
+                itemRepository.save(itemX);
+            });
 
-            return invoiceItemResponseDTO;
+            // Map to response DTO
+            InvoiceItemResponseDTO responseDTO = modelMapper.map(existingInvoiceItem, InvoiceItemResponseDTO.class);
+            responseDTO.setSpecification(specificationService.getSpecificationById(item.getSpecificationId()));
+            responseDTO.setSerialNumbers(itemService.getAllByInvoiceItemId(item.getId()));
+
+            return responseDTO;
         }).collect(Collectors.toList());
     }
+
+
 
 
     @Override

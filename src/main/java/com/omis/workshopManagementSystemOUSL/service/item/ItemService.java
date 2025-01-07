@@ -14,4 +14,5 @@ public interface ItemService {
     List<ItemResponseDTO> getAllItems();
     List<ItemResponseDTO> saveSerialNumbers(List<String> serialNumbers, Long specificationId, Long invoiceItemId);
     List<ItemResponseDTO> getAllByInvoiceItemId(Long invoiceItemId);
+    List<ItemResponseDTO> updateSerialNumbers(List<ItemResponseDTO> itemRequestDTOS);
 }
