@@ -29,4 +29,5 @@ public class Supplier extends AuditorEntity {
 
     @Column(name = "email_address")
     private String emailAddress;
+
 }

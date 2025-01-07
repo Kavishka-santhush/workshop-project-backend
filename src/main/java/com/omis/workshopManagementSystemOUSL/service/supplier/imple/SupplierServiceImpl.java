@@ -50,15 +50,20 @@ public class SupplierServiceImpl implements SupplierService {
 
     @Override
     public List<SupplierResponseDTO> getAllSuppliers() {
-        return supplierRepository.findAll()
-                .stream()
+        List<Supplier> activeSuppliers = supplierRepository.findActiveById();
+        return activeSuppliers.stream()
                 .map(supplier -> modelMapper.map(supplier, SupplierResponseDTO.class))
                 .collect(Collectors.toList());
     }
 
+
     @Override
     public void deleteSupplier(Long id) {
-        supplierRepository.deleteById(id);
+        Supplier supplier = supplierRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Supplier not found"));
+
+        supplier.setIsDeleted(true);
+        supplierRepository.save(supplier);
     }
 
     @Override

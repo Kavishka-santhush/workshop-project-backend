@@ -64,8 +64,9 @@ public class SupplierController {
     public ResponseEntity<?> deleteSupplier(@PathVariable Long id) {
         supplierService.deleteSupplier(id);
         ApiResponse<SupplierResponseDTO> response = new ApiResponse<>(
-                null, "Supplier Deleted Successfully."
+                null, "Supplier marked as deleted successfully."
         );
         return ResponseEntity.ok(response);
     }
+
 }
