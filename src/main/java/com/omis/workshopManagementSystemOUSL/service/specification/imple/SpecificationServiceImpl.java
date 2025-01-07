@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.service.specification.imple;
 
+import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 
 import com.omis.workshopManagementSystemOUSL.models.supplier.Supplier;
@@ -25,6 +26,8 @@ import com.omis.workshopManagementSystemOUSL.utils.exeption_handler.exceptions.R
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -95,15 +98,21 @@ public class SpecificationServiceImpl implements SpecificationService {
     }
 
 
-    public List<SpecificationResponseDTO> getAllSpecification() {
+    @Override
+    public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable) {
+        // Fetch paginated data directly
+        Page<Specification> specificationsPage = specificationRepository.findAllByIsDeletedFalse(pageable);
 
-        List<Specification> specifications = specificationRepository.findByIsDeletedFalse();
-        List<SpecificationResponseDTO> specificationDTOs = specifications.stream().map(this::convertSpecificationToSpecificationResponseDTO).collect(Collectors.toList());
-        specificationDTOs.sort(Comparator.comparing(SpecificationResponseDTO::getId));
+        // Convert entities to DTOs
+        List<SpecificationResponseDTO> specificationDTOs = specificationsPage.getContent()
+                .stream()
+                .map(this::convertSpecificationToSpecificationResponseDTO)
+                .collect(Collectors.toList());
 
-        // Return the mapped DTOs
-        return specificationDTOs;
+        // Wrap DTOs in a PageImpl with the same metadata as the original Page
+        return new PageImpl<>(specificationDTOs, pageable, specificationsPage.getTotalElements());
     }
+
 
     @Override
     public List<SpecificationResponseDTO> findSpecification(String userInput, Long itemSubTypeId) {
