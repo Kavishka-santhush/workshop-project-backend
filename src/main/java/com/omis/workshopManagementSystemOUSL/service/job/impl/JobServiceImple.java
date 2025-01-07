@@ -32,6 +32,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -152,14 +153,34 @@ public class JobServiceImple implements JobService {
             Status status = statusRepo.findById(statusId)
                     .orElseThrow(() -> new RuntimeException("Status not found."));
 
-            // Update the job's current status
-            job.setCurrentStatus(status);
 
-            // Additional logic: Job number creation when the status is changed to "acknowledged"
+            //get the current status
+            EStatus currentStatus = job.getCurrentStatus().getStatus();
+
+
+
+            // Additional logics:
+            // Job number creation when the status is changed to "acknowledged"
             if (EStatus.acknowledged.equals(status.getStatus())) {
                 Long rowCount = jobRepository.countAllJobs();
                 job.setJobNo(rowCount);
             }
+
+            //status changing restriction ::->
+
+
+
+            //pending
+            if (currentStatus == EStatus.pending) {
+
+                if (Objects.equals(status.getStatus().toString(), "acknowledged")) {
+                    throw new RuntimeException("can't change job status as acknowledged of a pending job.");
+                }
+            }
+
+            // Update the job's current status
+            job.setCurrentStatus(status);
+
 
             // Save the updated job
             jobRepository.save(job);
@@ -169,7 +190,6 @@ public class JobServiceImple implements JobService {
             throw new RuntimeException("Failed to change job status: " + e.getMessage(), e);
         }
     }
-
 
 
 //    @Override
@@ -262,7 +282,8 @@ public class JobServiceImple implements JobService {
 
     //get all jobs with filters
     @Override
-    public Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable) {
+    public Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String
+            sortDirection, Pageable pageable) {
         // Fetch jobs with pagination from the repository
         Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable);
 
@@ -298,7 +319,8 @@ public class JobServiceImple implements JobService {
 
     //get all jobs assigned to a specific technician:
     @Override
-    public List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status, String sortDirection) {
+    public List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status, String
+            sortDirection) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -314,7 +336,8 @@ public class JobServiceImple implements JobService {
     }
 
     @Override
-    public Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection, Pageable pageable) {
+    public Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String
+            sortDirection, Pageable pageable) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();

@@ -77,6 +77,7 @@ public class JobSparePartsServicImple implements JobSparePartsService {
             jobSparePartsRepository.deleteById(id);
             return "success";
         }
+
         return "not found";
     }
 
