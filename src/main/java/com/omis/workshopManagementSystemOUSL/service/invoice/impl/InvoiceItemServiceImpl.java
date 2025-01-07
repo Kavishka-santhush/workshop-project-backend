@@ -70,22 +70,29 @@ public class InvoiceItemServiceImpl implements InvoiceItemService {
 
     @Override
     public List<InvoiceItemResponseDTO> updateInvoiceItems(List<InvoiceItemRequestDTO> invoiceItemRequestDTO) {
-        List<InvoiceItemResponseDTO> invoiceItemResponseDTOS = invoiceItemRequestDTO.stream().map(item -> {
-            InvoiceItem savedInvoiceItem = invoiceItemRepository.findById(item.getId()).orElseThrow(() -> new ResourceNotFoundException("Invoice not found with id: " + item.getId()));
-            InvoiceItem invoiceItem = modelMapper.map(invoiceItemRequestDTO, InvoiceItem.class);
-            invoiceItem.setSpecification(specificationRepository.getReferenceById(item.getSpecificationId()));
-            invoiceItem.setInvoice(savedInvoiceItem.getInvoice());
-            invoiceItemRepository.save(invoiceItem);
+        return invoiceItemRequestDTO.stream().map(item -> {
+            // Fetch the existing InvoiceItem
+            InvoiceItem existingInvoiceItem = invoiceItemRepository.findById(item.getId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Invoice not found with id: " + item.getId()));
 
-            InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(invoiceItem, InvoiceItemResponseDTO.class);
+            // Update the properties of the existing InvoiceItem
+            existingInvoiceItem.setSpecification(specificationRepository.getReferenceById(item.getSpecificationId()));
+            existingInvoiceItem.setQuantity(item.getQuantity());
+            existingInvoiceItem.setUnitPrice(item.getUnitPrice());
+            existingInvoiceItem.setWarrantyPeriod(item.getWarrantyPeriod());
+
+            // Save the updated InvoiceItem
+            invoiceItemRepository.save(existingInvoiceItem);
+
+            // Map the updated InvoiceItem to the response DTO
+            InvoiceItemResponseDTO invoiceItemResponseDTO = modelMapper.map(existingInvoiceItem, InvoiceItemResponseDTO.class);
             invoiceItemResponseDTO.setSpecification(specificationService.getSpecificationById(item.getSpecificationId()));
             invoiceItemResponseDTO.setSerialNumbers(itemService.getAllByInvoiceItemId(item.getId()));
 
             return invoiceItemResponseDTO;
         }).collect(Collectors.toList());
-
-        return invoiceItemResponseDTOS;
     }
+
 
     @Override
     public List<InvoiceItemResponseDTO> getAllInvoiceItems(Long invoiceId) {
