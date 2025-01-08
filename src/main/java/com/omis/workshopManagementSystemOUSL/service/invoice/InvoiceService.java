@@ -17,6 +17,7 @@ public interface InvoiceService  {
     InvoiceResponseDTO updateInvoice(InvoiceRequestDTO invoiceRequestDTO);
     InvoiceResponseDTO saveInvoice(InvoiceRequestDTO invoiceRequestDTO);
     Page<InvoiceResponseDTO> getAllInvoiceData(Pageable pageable);
+    Page<InvoiceResponseDTO> findInvoice(String userInput, Pageable pageable);
 
 //    public ResponseEntity<Invoice> saveInvoice(Invoice invoice);
 //    ResponseEntity<InvoiceResponseDTO> updateInvoice(InvoiceRequestDTO invoiceRequestDTO);

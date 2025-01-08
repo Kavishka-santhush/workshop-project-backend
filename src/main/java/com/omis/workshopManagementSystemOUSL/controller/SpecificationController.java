@@ -4,6 +4,7 @@ package com.omis.workshopManagementSystemOUSL.controller;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
+import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
@@ -77,6 +78,14 @@ public class SpecificationController {
     public ResponseEntity<?> searchSpecificationByName(@RequestParam String user_input, @RequestParam Long item_sub_type_id) {
         ApiResponse<List<SpecificationResponseDTO>> response = new ApiResponse<>(
                 specificationServiceImpl.findSpecification(user_input, item_sub_type_id), ""
+        );
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/search")
+    public ResponseEntity<?> findSpecification(@RequestParam(required = false) String user_input, Pageable pageable) {
+        ApiResponse<Page<SpecificationResponseDTO>> response = new ApiResponse<>(
+                specificationServiceImpl.findSpecification(user_input, pageable), ""
         );
         return ResponseEntity.ok(response);
     }

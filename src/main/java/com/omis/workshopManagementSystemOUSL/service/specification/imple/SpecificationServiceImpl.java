@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.service.specification.imple;
 
+import com.omis.workshopManagementSystemOUSL.models.invoice.Invoice;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 
@@ -34,6 +35,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -102,6 +106,25 @@ public class SpecificationServiceImpl implements SpecificationService {
     public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable) {
         // Fetch paginated data directly
         Page<Specification> specificationsPage = specificationRepository.findAllByIsDeletedFalse(pageable);
+
+        // Convert entities to DTOs
+        List<SpecificationResponseDTO> specificationDTOs = specificationsPage.getContent()
+                .stream()
+                .map(this::convertSpecificationToSpecificationResponseDTO)
+                .collect(Collectors.toList());
+
+        // Wrap DTOs in a PageImpl with the same metadata as the original Page
+        return new PageImpl<>(specificationDTOs, pageable, specificationsPage.getTotalElements());
+    }
+
+    @Override
+    public Page<SpecificationResponseDTO> findSpecification(String userInput, Pageable pageable) {
+        // Fetch data from repository
+        Page<Specification> specificationsPage = specificationRepository
+                .findByItemNameIgnoreCaseContainingAndIsDeletedFalse(
+                        userInput,
+                        pageable
+                );
 
         // Convert entities to DTOs
         List<SpecificationResponseDTO> specificationDTOs = specificationsPage.getContent()

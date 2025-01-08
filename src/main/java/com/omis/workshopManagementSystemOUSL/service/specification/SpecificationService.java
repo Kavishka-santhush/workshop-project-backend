@@ -24,4 +24,6 @@ public interface SpecificationService {
     public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable);
 
     List<SpecificationResponseDTO> findSpecification(String userInput, Long itemSubTypeId);
+
+    Page<SpecificationResponseDTO> findSpecification(String userInput, Pageable pageable);
 }

@@ -15,4 +15,6 @@ public interface SpecificationRepository extends JpaRepository<Specification, Lo
     List<Specification> findByIsDeletedFalse();
     List<Specification> findByItemNameIgnoreCaseContainingAndIsDeletedFalseAndItemSubTypeId(String userInput, long itemSubTypeId, Pageable pageable);
     Page<Specification> findAllByIsDeletedFalse(Pageable pageable);
+
+    Page<Specification> findByItemNameIgnoreCaseContainingAndIsDeletedFalse(String userInput, Pageable pageable);
 }
