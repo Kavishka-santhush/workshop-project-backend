@@ -16,6 +16,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.specification_resp
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
+import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationFilter;
 import com.omis.workshopManagementSystemOUSL.repository.specification.SpecificationRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemSubTypeRepository;
 import com.omis.workshopManagementSystemOUSL.repository.type.ItemTypeRepository;
@@ -34,13 +35,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -102,10 +102,33 @@ public class SpecificationServiceImpl implements SpecificationService {
     }
 
 
+//    @Override
+//    public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable) {
+//        // Fetch paginated data directly
+//        Page<Specification> specificationsPage = specificationRepository.findAllByIsDeletedFalse(pageable);
+//
+//        // Convert entities to DTOs
+//        List<SpecificationResponseDTO> specificationDTOs = specificationsPage.getContent()
+//                .stream()
+//                .map(this::convertSpecificationToSpecificationResponseDTO)
+//                .collect(Collectors.toList());
+//
+//        // Wrap DTOs in a PageImpl with the same metadata as the original Page
+//        return new PageImpl<>(specificationDTOs, pageable, specificationsPage.getTotalElements());
+//    }
+
     @Override
-    public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable) {
-        // Fetch paginated data directly
-        Page<Specification> specificationsPage = specificationRepository.findAllByIsDeletedFalse(pageable);
+    public Page<SpecificationResponseDTO> getAllSpecification(
+            Pageable pageable,
+            List<Long> itemTypeIds
+//            Boolean isSerialNumberImportant
+    ) {
+        List<Boolean> isSerialNumberImportant = new ArrayList<>();
+        // Create the Specification based on the filters
+        Specification spec = (Specification) SpecificationFilter.withFilters(itemTypeIds, isSerialNumberImportant);
+
+        // Fetch paginated data using the Specification
+        Page<Specification> specificationsPage = specificationRepository.findAllBySpecification(spec, pageable);
 
         // Convert entities to DTOs
         List<SpecificationResponseDTO> specificationDTOs = specificationsPage.getContent()
@@ -113,9 +136,11 @@ public class SpecificationServiceImpl implements SpecificationService {
                 .map(this::convertSpecificationToSpecificationResponseDTO)
                 .collect(Collectors.toList());
 
-        // Wrap DTOs in a PageImpl with the same metadata as the original Page
+        // Return the wrapped DTOs in a PageImpl
         return new PageImpl<>(specificationDTOs, pageable, specificationsPage.getTotalElements());
     }
+
+
 
     @Override
     public Page<SpecificationResponseDTO> findSpecification(String userInput, Pageable pageable) {

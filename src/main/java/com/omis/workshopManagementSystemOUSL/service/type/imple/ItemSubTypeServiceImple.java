@@ -1,7 +1,5 @@
 package com.omis.workshopManagementSystemOUSL.service.type.imple;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.models.type.ItemType;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.SubTypeResponseDTO;
@@ -16,6 +14,8 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -50,9 +50,22 @@ public class ItemSubTypeServiceImple implements ItemSubTypeService {
     }
 
     @Override
-    public List<TypeResponseDTO> getAllCategories() {
-        return List.of();
+    public List<SubTypeResponseDTO> getAllSubTypes() {
+        // Find all ItemSubTypes related to this itemType where isDeleted is false
+        List<ItemSubType> itemSubTypes = itemSubTypeRepository.findAllByIsDeletedFalse();
+        // Convert the list of ItemSubType to TypeResponseDTO
+        List<SubTypeResponseDTO> subTypeResponseDTOS = itemSubTypes.stream()
+                .map(subType -> {return new SubTypeResponseDTO(subType.getId(), subType.getTypeName(), subType.getNamingLogic());})
+                .collect(Collectors.toList());
+        subTypeResponseDTOS.sort(Comparator.comparing(SubTypeResponseDTO::getId));
+        return subTypeResponseDTOS;
     }
+
+    @Override
+    public List<TypeResponseDTO> getAllCategories() {
+        return new ArrayList<>();
+    }
+
 
     @Override
     public TypeResponseDTO editCategory(Long id, String newCategoryName) {

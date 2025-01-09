@@ -10,4 +10,5 @@ public interface ItemSubTypeRepository extends TypeRepository<ItemSubType> {
     List<ItemSubType> findByItemType(ItemType itemType);
     Optional<ItemSubType> findByTypeNameIgnoreCase(String normalizedCategoryName);
     List<ItemSubType> findByItemTypeAndIsDeletedFalse(ItemType itemType);
+    List<ItemSubType> findAllByIsDeletedFalse();
 }

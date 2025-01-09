@@ -26,9 +26,9 @@ public class SpecificationController {
     SpecificationServiceImpl specificationServiceImpl;
 
     @GetMapping("/getAllSpecs")
-    public ResponseEntity<?> getAllSpecification(Pageable pageable) {
+    public ResponseEntity<?> getAllSpecification(Pageable pageable, @RequestParam(required = false) List<Long> itemTypeIds) {
         // Call the service method to get the mapped DTOs
-        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable);
+        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable, itemTypeIds);
         ApiResponse<Page<SpecificationResponseDTO>  > response = new ApiResponse<>(
                 allSpecs, ""
         );
