@@ -5,8 +5,7 @@ import com.omis.workshopManagementSystemOUSL.models.type.ItemSubType;
 import com.omis.workshopManagementSystemOUSL.utils.converters.ListSpecificationJsonConverter.ListSpecificationJsonConverter;
 import com.omis.workshopManagementSystemOUSL.utils.converters.ListSpecificationJsonConverter.SpecificationEntry;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.List;
 

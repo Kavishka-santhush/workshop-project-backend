@@ -26,9 +26,14 @@ public class SpecificationController {
     SpecificationServiceImpl specificationServiceImpl;
 
     @GetMapping("/getAllSpecs")
-    public ResponseEntity<?> getAllSpecification(Pageable pageable, @RequestParam(required = false) List<Long> itemTypeIds) {
+    public ResponseEntity<?> getAllSpecification(
+            Pageable pageable,
+            @RequestParam(required = false) String user_input,
+            @RequestParam(required = false) List<Long> itemTypeIds,
+            @RequestParam(required = false) List<Long> itemSubTypeIds,
+            @RequestParam(required = false) List<Boolean> isSerialNumberAvailable) {
         // Call the service method to get the mapped DTOs
-        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable, itemTypeIds);
+        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable, user_input, itemTypeIds, itemSubTypeIds, isSerialNumberAvailable);
         ApiResponse<Page<SpecificationResponseDTO>  > response = new ApiResponse<>(
                 allSpecs, ""
         );
@@ -78,14 +83,6 @@ public class SpecificationController {
     public ResponseEntity<?> searchSpecificationByName(@RequestParam String user_input, @RequestParam Long item_sub_type_id) {
         ApiResponse<List<SpecificationResponseDTO>> response = new ApiResponse<>(
                 specificationServiceImpl.findSpecification(user_input, item_sub_type_id), ""
-        );
-        return ResponseEntity.ok(response);
-    }
-
-    @PostMapping("/search")
-    public ResponseEntity<?> findSpecification(@RequestParam(required = false) String user_input, Pageable pageable) {
-        ApiResponse<Page<SpecificationResponseDTO>> response = new ApiResponse<>(
-                specificationServiceImpl.findSpecification(user_input, pageable), ""
         );
         return ResponseEntity.ok(response);
     }

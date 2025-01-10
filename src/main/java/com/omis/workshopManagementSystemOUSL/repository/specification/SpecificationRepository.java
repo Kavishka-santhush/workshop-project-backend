@@ -11,16 +11,7 @@ import java.util.List;
 
 
 @Repository
-public interface SpecificationRepository extends JpaRepository<Specification, Long>, JpaSpecificationExecutor<Specification> {
-    List<Specification> findByIsDeletedFalse();
+public interface SpecificationRepository extends JpaRepository<Specification, Long>, SpecificationRepositoryCustom {
     List<Specification> findByItemNameIgnoreCaseContainingAndIsDeletedFalseAndItemSubTypeId(String userInput, long itemSubTypeId, Pageable pageable);
-    Page<Specification> findAllByIsDeletedFalse(Pageable pageable);
-
     Page<Specification> findByItemNameIgnoreCaseContainingAndIsDeletedFalse(String userInput, Pageable pageable);
-
-    Page<Specification> findAllByItemSubTypeIdInAndIsDeletedFalse(List<Long> itemSubType, Pageable pageable);
-
-    Page<Specification> findAll(Specification spec, Pageable pageable);
-
-    Page<Specification> findAllBySpecification(Specification spec, Pageable pageable);
 }
