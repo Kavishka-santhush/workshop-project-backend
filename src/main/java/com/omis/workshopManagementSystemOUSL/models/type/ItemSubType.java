@@ -2,6 +2,8 @@ package com.omis.workshopManagementSystemOUSL.models.type;
 
 import com.omis.workshopManagementSystemOUSL.utils.converters.ListIntegerJsonConverter.ListIntegerJsonConverter;
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 

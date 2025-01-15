@@ -33,6 +33,18 @@ public class ItemSubTypeController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/get_all")
+    public ResponseEntity<?> getAllItemSubTypes() {
+        List<SubTypeResponseDTO> itemSubTypes = itemSubTypeService.getAllSubTypes();
+
+        ApiResponse<List<SubTypeResponseDTO>> response = new ApiResponse<>(
+                itemSubTypes,
+                ""
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/add")
     public ResponseEntity<?> setItemSubType(@RequestParam Long item_type_id, @RequestParam String category_name) {
         // Set the type using the service method

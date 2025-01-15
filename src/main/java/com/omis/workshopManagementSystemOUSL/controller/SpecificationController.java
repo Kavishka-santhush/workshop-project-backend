@@ -4,6 +4,7 @@ package com.omis.workshopManagementSystemOUSL.controller;
 import com.omis.workshopManagementSystemOUSL.models.specification.Specification;
 import com.omis.workshopManagementSystemOUSL.payload.request.specification_request.SpecificationRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
+import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.specification_response.SpecificationResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
@@ -25,9 +26,14 @@ public class SpecificationController {
     SpecificationServiceImpl specificationServiceImpl;
 
     @GetMapping("/getAllSpecs")
-    public ResponseEntity<?> getAllSpecification(Pageable pageable) {
+    public ResponseEntity<?> getAllSpecification(
+            Pageable pageable,
+            @RequestParam(required = false) String user_input,
+            @RequestParam(required = false) List<Long> itemTypeIds,
+            @RequestParam(required = false) List<Long> itemSubTypeIds,
+            @RequestParam(required = false) List<Boolean> isSerialNumberAvailable) {
         // Call the service method to get the mapped DTOs
-        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable);
+        Page<SpecificationResponseDTO> allSpecs = specificationServiceImpl.getAllSpecification(pageable, user_input, itemTypeIds, itemSubTypeIds, isSerialNumberAvailable);
         ApiResponse<Page<SpecificationResponseDTO>  > response = new ApiResponse<>(
                 allSpecs, ""
         );

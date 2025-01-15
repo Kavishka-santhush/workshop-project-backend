@@ -21,7 +21,7 @@ public interface SpecificationService {
 
     void deleteSpecification(Long id);
 
-    public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable);
+    public Page<SpecificationResponseDTO> getAllSpecification(Pageable pageable, String user_input, List<Long> itemTypeIds, List<Long> itemSubTypeIds, List<Boolean> isSerialNumberImportant);
 
     List<SpecificationResponseDTO> findSpecification(String userInput, Long itemSubTypeId);
 }
