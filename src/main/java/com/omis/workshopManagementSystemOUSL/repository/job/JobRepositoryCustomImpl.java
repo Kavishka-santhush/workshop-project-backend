@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -24,7 +25,9 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
     private EntityManager entityManager;
 
     @Override
-    public Page<Job> getAllJobsbyFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable) {
+    public Page<Job> getAllJobsbyFilters(List<Integer> status, Integer departmentId,
+                                         String sortDirection, Pageable pageable,
+                                         LocalDateTime startDate, LocalDateTime endDate) {
         // Get the CriteriaBuilder
         CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
 
@@ -48,6 +51,18 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
             Predicate departmentPredicate = criteriaBuilder.equal(
                     jobRoot.get("createdPerson").get("department").get("departmentId"), departmentId);
             finalPredicate = criteriaBuilder.and(finalPredicate, departmentPredicate);
+        }
+
+        // Add date range filter
+        if (startDate != null && endDate != null) {
+            Predicate dateRangePredicate = criteriaBuilder.between(jobRoot.get("createdDate"), startDate, endDate);
+            finalPredicate = criteriaBuilder.and(finalPredicate, dateRangePredicate);
+        } else if (startDate != null) {
+            Predicate startDatePredicate = criteriaBuilder.greaterThanOrEqualTo(jobRoot.get("createdDate"), startDate);
+            finalPredicate = criteriaBuilder.and(finalPredicate, startDatePredicate);
+        } else if (endDate != null) {
+            Predicate endDatePredicate = criteriaBuilder.lessThanOrEqualTo(jobRoot.get("createdDate"), endDate);
+            finalPredicate = criteriaBuilder.and(finalPredicate, endDatePredicate);
         }
 
         // Apply the filters to the query
@@ -86,6 +101,18 @@ public class JobRepositoryCustomImpl implements JobRepositoryCustom {
             Predicate departmentPredicate = criteriaBuilder.equal(
                     countRoot.get("createdPerson").get("department").get("departmentId"), departmentId);
             countPredicate = criteriaBuilder.and(countPredicate, departmentPredicate);
+        }
+
+        // Add date range filter to count query
+        if (startDate != null && endDate != null) {
+            Predicate dateRangePredicate = criteriaBuilder.between(countRoot.get("createdDate"), startDate, endDate);
+            countPredicate = criteriaBuilder.and(countPredicate, dateRangePredicate);
+        } else if (startDate != null) {
+            Predicate startDatePredicate = criteriaBuilder.greaterThanOrEqualTo(countRoot.get("createdDate"), startDate);
+            countPredicate = criteriaBuilder.and(countPredicate, startDatePredicate);
+        } else if (endDate != null) {
+            Predicate endDatePredicate = criteriaBuilder.lessThanOrEqualTo(countRoot.get("createdDate"), endDate);
+            countPredicate = criteriaBuilder.and(countPredicate, endDatePredicate);
         }
 
         // Apply the filters to the count query

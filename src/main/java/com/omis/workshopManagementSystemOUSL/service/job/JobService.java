@@ -10,6 +10,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobRe
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -36,7 +37,7 @@ public interface JobService {
 
     List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status);
 
-    Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable);
+    Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate);
 
     FullJobDetailsDTO getFullJobDetails(Long jobRefNo);
 
@@ -46,7 +47,7 @@ public interface JobService {
 
     void updateDueDate(Long jobId, String newDueDate) throws Exception;
 
-    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection,Pageable pageable);
+    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection,Pageable pageable,LocalDateTime startDate, LocalDateTime endDate);
 
     boolean softDeleteJob(Long jobId);
 }

@@ -13,11 +13,13 @@ import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -98,10 +100,12 @@ public class JobController {
             @RequestParam(required = false) List<Integer> status,
             @RequestParam(required = false) Integer departmentId,
             @RequestParam(defaultValue = "desc") String sortDirection,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
             Pageable pageable) {  // Add Pageable to handle pagination
 
         // Fetch filtered jobs with pagination
-        Page<JobResponseShortDTO> jobsPage = jobService.findByFilters(status, departmentId, sortDirection, pageable);
+        Page<JobResponseShortDTO> jobsPage = jobService.findByFilters(status, departmentId, sortDirection, pageable,startDate, endDate);
 
         // Create the API response with the paginated data
         ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(
@@ -116,9 +120,11 @@ public class JobController {
     public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> getJobsOfDepartment
             (@RequestParam(required = false) List<Integer> status,
              @RequestParam(defaultValue = "desc") String sortDirection,
+             @RequestParam(required=false) LocalDateTime startDate,
+             @RequestParam(required=false) LocalDateTime endDate,
              Pageable pageable) {
 
-        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection,pageable);
+        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection,pageable,startDate, endDate);
         ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }

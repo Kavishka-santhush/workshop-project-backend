@@ -283,9 +283,9 @@ public class JobServiceImple implements JobService {
     //get all jobs with filters
     @Override
     public Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String
-            sortDirection, Pageable pageable) {
+            sortDirection, Pageable pageable,LocalDateTime startDate, LocalDateTime endDate) {
         // Fetch jobs with pagination from the repository
-        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable);
+        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable,startDate, endDate);
 
         // Map the Job entities to JobResponseShortDTO
         List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()
@@ -337,7 +337,7 @@ public class JobServiceImple implements JobService {
 
     @Override
     public Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String
-            sortDirection, Pageable pageable) {
+            sortDirection, Pageable pageable,LocalDateTime startDate,LocalDateTime endDate) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -346,7 +346,7 @@ public class JobServiceImple implements JobService {
         Integer departmentId = userRepository.findDepartmentIdByUserId(userDetails.getId());
 
         // Fetch jobs with pagination from the repository
-        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable);
+        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable,startDate, endDate);
 
         // Map the Job entities to JobResponseShortDTO
         List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()

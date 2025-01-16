@@ -36,3 +36,5 @@ VALUES
     (4, NOW(), NOW(), 10, 10, NOW() + INTERVAL '8 days', 1028, NOW(), NULL, 'Motherboard', 'EXT028', 'Fried components', 'false', 'VT45-YK32-RW89'),
     (5, NOW(), NOW(), 10, 10, NOW() + INTERVAL '3 days', 1029, NOW(), NULL, 'Graphics Card', 'EXT029', 'No signal', 'false', 'DLX22-3RWP-QA56'),
     (6, NOW(), NOW(), 10, 10, NOW() + INTERVAL '4 days', 1030, NOW(), NULL, 'Network Card', 'EXT030', 'Disconnected', 'false', 'KM45-89LT-ZX34');
+
+
