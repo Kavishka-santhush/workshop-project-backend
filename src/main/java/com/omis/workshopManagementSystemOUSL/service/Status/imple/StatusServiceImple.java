@@ -1,12 +1,16 @@
 package com.omis.workshopManagementSystemOUSL.service.Status.imple;
 
+import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.status.Status;
+import com.omis.workshopManagementSystemOUSL.models.user.User;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.AcknowledgementDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.user_responce.userDetailsShortDTO;
+import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
 import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import com.omis.workshopManagementSystemOUSL.service.Status.StatusService;
-import com.omis.workshopManagementSystemOUSL.service.user.Impl.UserServiceImpl;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +18,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +32,10 @@ public class StatusServiceImple implements StatusService {
     UserService userService;
     @Autowired
     private StatusRepo statusRepo;
+    @Autowired
+    private JobRepository jobRepository;
+    @Autowired
+    private UserRepository userRepository;
 
 
     // retrieve status according to user role:
@@ -59,5 +69,44 @@ public class StatusServiceImple implements StatusService {
 
         return status;
     }
+
+
+    public AcknowledgementDTO getAcknowledgementDetails(Long jobRefNo) {
+
+        Job job = jobRepository.findById(jobRefNo)
+                .orElseThrow(() -> new RuntimeException("Job not found with reference number: " + jobRefNo));
+
+        AcknowledgementDTO acknowledgement = new AcknowledgementDTO();
+
+        acknowledgement.setJobId(job.getJobId());
+        acknowledgement.setItemType(job.getItem().getInvoiceItem().getSpecification().getItemSubType().getTypeName());
+        acknowledgement.setItemSerialNumber(job.getItem().getSerialNo());
+        acknowledgement.setOtherAccessory(job.getAccessories());
+        acknowledgement.setFault(job.getFaultDescription());
+
+        // Get contact person (item owner)
+        userDetailsShortDTO contactPerson = new userDetailsShortDTO();
+        contactPerson.setFullName(job.getItemOwner().getFullName());
+        contactPerson.setDepartment(job.getItemOwner().getDepartment().getDepartmentName());
+        contactPerson.setPhone(job.getItemOwner().getPhoneNo());
+        acknowledgement.setContactPerson(contactPerson);
+
+        // Get authorized person
+        userDetailsShortDTO authorizedPerson = new userDetailsShortDTO();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        authorizedPerson.setFullName(userDetails.getUsername());
+        acknowledgement.setAuthorizedPerson(authorizedPerson);
+
+        // Get current system date and time as String
+        LocalDateTime now = LocalDateTime.now();  // Get current date and time
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");  // Define the format
+        String formattedDate = now.format(formatter);  // Convert the date to string using the format
+
+        acknowledgement.setDateOfReceived(formattedDate);  // Set the formatted date string
+
+        return acknowledgement;
+    }
+
 
 }

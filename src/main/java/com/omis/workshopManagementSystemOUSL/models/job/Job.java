@@ -86,6 +86,9 @@ public class Job {
     @Column(name = "accessories")
     private String accessories;
 
+    @Column(name = "remarks")
+    private String remarks;
+
     //private LocalDateTime dueDate;
 
     @PrePersist

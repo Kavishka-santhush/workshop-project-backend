@@ -2,6 +2,7 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 
 import com.omis.workshopManagementSystemOUSL.models.status.Status;
+import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.AcknowledgementDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.service.Status.StatusService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
@@ -31,6 +32,13 @@ public class StatusController {
         ApiResponse<List<Status>> apiResponse = new ApiResponse<>(HttpStatus.OK.value(),"success",result);
         return new ResponseEntity<>(apiResponse,HttpStatus.OK);
 
+    }
+
+    @GetMapping("getAcknowledgement/{jobId}")
+    public ResponseEntity<ApiResponse<AcknowledgementDTO>> getStatusByJob(@PathVariable Long jobId) {
+        AcknowledgementDTO acknowledgement = statusService.getAcknowledgementDetails(jobId);
+        ApiResponse<AcknowledgementDTO> apiResponse = new ApiResponse<>(HttpStatus.OK.value(),"success",acknowledgement);
+        return new ResponseEntity<>(apiResponse,HttpStatus.OK);
     }
 
 

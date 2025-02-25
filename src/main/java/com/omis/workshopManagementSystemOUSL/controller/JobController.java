@@ -50,7 +50,6 @@ public class JobController {
     }
 
 
-
     @GetMapping("/createdPerson")
     public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> getAllJobsByCreatedPersonId() {
         List<JobResponseShortDTO> jobs = jobService.getAllJobsByCreatedPerson();
@@ -100,12 +99,13 @@ public class JobController {
             @RequestParam(required = false) List<Integer> status,
             @RequestParam(required = false) Integer departmentId,
             @RequestParam(defaultValue = "desc") String sortDirection,
+            @RequestParam(required = false) Long jobNo,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
             Pageable pageable) {  // Add Pageable to handle pagination
 
         // Fetch filtered jobs with pagination
-        Page<JobResponseShortDTO> jobsPage = jobService.findByFilters(status, departmentId, sortDirection, pageable,startDate, endDate);
+        Page<JobResponseShortDTO> jobsPage = jobService.findByFilters(status, departmentId, sortDirection, pageable, startDate, endDate,jobNo);
 
         // Create the API response with the paginated data
         ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(
@@ -120,20 +120,41 @@ public class JobController {
     public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> getJobsOfDepartment
             (@RequestParam(required = false) List<Integer> status,
              @RequestParam(defaultValue = "desc") String sortDirection,
-             @RequestParam(required=false) LocalDateTime startDate,
-             @RequestParam(required=false) LocalDateTime endDate,
+             @RequestParam(required = false) Long jobNo,
+             @RequestParam(required = false) LocalDateTime startDate,
+             @RequestParam(required = false) LocalDateTime endDate,
              Pageable pageable) {
 
-        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection,pageable,startDate, endDate);
+        Page<JobResponseShortDTO> jobsPage = jobService.getAllJobsByDepartmentIdByFilters(status, sortDirection, pageable, startDate, endDate,jobNo);
         ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobsPage);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     //fetch jobs according to assigned technician
     @GetMapping("/byAssignedTechnician")
-    public ResponseEntity<ApiResponse<List<JobResponseShortDTO>>> filterJobs(@RequestParam(required = false) List<Integer> status,  @RequestParam(defaultValue = "desc") String sortDirection) {
-        List<JobResponseShortDTO> jobs = jobService.findJobsAssignedToTechnicianWithFilter(status, sortDirection);
-        ApiResponse<List<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> filterJobs
+    (  @RequestParam(required = false) List<Integer> status,
+       @RequestParam(defaultValue = "desc") String sortDirection,
+       @RequestParam(required = false) Long jobNo,
+       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
+       Pageable pageable) {
+        Page<JobResponseShortDTO> jobs = jobService.findJobsAssignedToTechnicianWithFilter(status, sortDirection, pageable, startDate, endDate,jobNo );
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    //fetch jobs according to assigned technician
+    @GetMapping("/byItemOwner")
+    public ResponseEntity<ApiResponse<Page<JobResponseShortDTO>>> getJobsByItemOwner
+    (  @RequestParam(required = false) List<Integer> status,
+       @RequestParam(defaultValue = "desc") String sortDirection,
+       @RequestParam(required = false) Long jobNo,
+       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
+       Pageable pageable) {
+        Page<JobResponseShortDTO> jobs = jobService.getJobsByItemOwnerId(status, sortDirection, pageable, startDate, endDate,jobNo );
+        ApiResponse<Page<JobResponseShortDTO>> response = new ApiResponse<>(HttpStatus.OK.value(), "Jobs fetched successfully", jobs);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

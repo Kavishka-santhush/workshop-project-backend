@@ -37,17 +37,18 @@ public interface JobService {
 
     List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status);
 
-    Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate);
+    Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo);
 
     FullJobDetailsDTO getFullJobDetails(Long jobRefNo);
 
     List<ItemSpareShortDetailsDTO> getSparePartsByJobId(Long jobId);
 
-    List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status,String sortDirection);
+    Page<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo);
 
     void updateDueDate(Long jobId, String newDueDate) throws Exception;
 
-    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection,Pageable pageable,LocalDateTime startDate, LocalDateTime endDate);
+    Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo);
 
+    Page<JobResponseShortDTO> getJobsByItemOwnerId(List<Integer> status, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo);
     boolean softDeleteJob(Long jobId);
 }

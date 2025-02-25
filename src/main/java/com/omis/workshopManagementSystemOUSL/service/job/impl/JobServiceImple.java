@@ -255,13 +255,6 @@ public class JobServiceImple implements JobService {
     }
 
 
-//    @Override
-//    public List<JobResponseShortDTO> getAllJobsByCurrentStatuses(List<String> statuses) {
-//        return jobRepository.findByCurrentStatusIn(statuses)
-//                .stream()
-//                .map(jobMapper::jobResponseShortDTO)
-//                .collect(Collectors.toList());
-//    }
 
     @Override
     public List<JobResponseShortDTO> getAllJobsByCurrentStatusesAndDepartmentId(String status) {
@@ -283,9 +276,9 @@ public class JobServiceImple implements JobService {
     //get all jobs with filters
     @Override
     public Page<JobResponseShortDTO> findByFilters(List<Integer> status, Integer departmentId, String
-            sortDirection, Pageable pageable,LocalDateTime startDate, LocalDateTime endDate) {
+            sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo) {
         // Fetch jobs with pagination from the repository
-        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable,startDate, endDate);
+        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable,startDate, endDate,jobNo );
 
         // Map the Job entities to JobResponseShortDTO
         List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()
@@ -319,25 +312,33 @@ public class JobServiceImple implements JobService {
 
     //get all jobs assigned to a specific technician:
     @Override
-    public List<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(List<Integer> status, String
-            sortDirection) {
+    public Page<JobResponseShortDTO> findJobsAssignedToTechnicianWithFilter(
+            List<Integer> status, String sortDirection, Pageable pageable,
+            LocalDateTime startDate, LocalDateTime endDate, Long jobNo) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
-        //get logged user's id (technician)
+        // Get logged user's ID (technician)
         Long technicianId = userDetails.getId();
 
-        return jobRepository.getJobsAssignedToTechnicianWithFilter(status, technicianId, sortDirection)
-                .stream()
+        // Fetch paginated jobs assigned to the technician
+        Page<Job> jobsPage = jobRepository.getJobsAssignedToTechnicianWithFilter(
+                status, technicianId, sortDirection, pageable, startDate, endDate, jobNo);
+
+        // Map the Job entities to JobResponseShortDTO
+        List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()
                 .map(jobMapper::jobResponseShortDTO)
                 .collect(Collectors.toList());
 
+        // Return a Page of JobResponseShortDTO
+        return new PageImpl<>(jobResponseShortDTOs, pageable, jobsPage.getTotalElements());
     }
+
 
     @Override
     public Page<JobResponseShortDTO> getAllJobsByDepartmentIdByFilters(List<Integer> status, String
-            sortDirection, Pageable pageable,LocalDateTime startDate,LocalDateTime endDate) {
+            sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
@@ -346,8 +347,28 @@ public class JobServiceImple implements JobService {
         Integer departmentId = userRepository.findDepartmentIdByUserId(userDetails.getId());
 
         // Fetch jobs with pagination from the repository
-        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable,startDate, endDate);
+        Page<Job> jobsPage = jobRepository.getAllJobsbyFilters(status, departmentId, sortDirection, pageable,startDate, endDate,jobNo );
 
+        // Map the Job entities to JobResponseShortDTO
+        List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()
+                .map(jobMapper::jobResponseShortDTO)
+                .collect(Collectors.toList());
+
+        // Return a Page of JobResponseShortDTO
+        return new PageImpl<>(jobResponseShortDTOs, pageable, jobsPage.getTotalElements());
+    }
+
+    @Override
+    public Page<JobResponseShortDTO> getJobsByItemOwnerId(List<Integer> status, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+        // Get logged user's ID (item owner id)
+        Long itemOwnerId = userDetails.getId();
+
+        // Fetch paginated jobs assigned to the technician
+        Page<Job> jobsPage = jobRepository.getJobsByItemOwner(status,sortDirection,itemOwnerId,pageable,startDate,endDate,jobNo );
         // Map the Job entities to JobResponseShortDTO
         List<JobResponseShortDTO> jobResponseShortDTOs = jobsPage.stream()
                 .map(jobMapper::jobResponseShortDTO)
