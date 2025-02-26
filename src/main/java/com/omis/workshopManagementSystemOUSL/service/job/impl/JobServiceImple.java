@@ -145,6 +145,12 @@ public class JobServiceImple implements JobService {
     @Override
     public Status changeJobStatusByJobRefNo(Long jobId, int statusId) {
         try {
+
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+
+
             // Fetch the relevant job object from the database
             Job job = jobRepository.findById(jobId)
                     .orElseThrow(() -> new RuntimeException("Job not found."));
@@ -168,15 +174,23 @@ public class JobServiceImple implements JobService {
 
             //status changing restriction ::->
 
-
-
             //pending
-            if (currentStatus == EStatus.pending) {
+//            if (currentStatus == EStatus.pending) {
+//
+//                if (Objects.equals(status.getStatus().toString(), "acknowledged")) {
+//                    throw new RuntimeException("can't change job status as acknowledged of a pending job.");
+//                }
+//            }
 
-                if (Objects.equals(status.getStatus().toString(), "acknowledged")) {
-                    throw new RuntimeException("can't change job status as acknowledged of a pending job.");
+
+            if (currentStatus == EStatus.acknowledged) {
+
+                if (Objects.equals(status.getStatus().toString(), "pending") || Objects.equals(status.getStatus().toString(), "approved"))
+                {
+                    throw new RuntimeException("can't change job status");
                 }
             }
+
 
             // Update the job's current status
             job.setCurrentStatus(status);
