@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.models.user.User;
+import com.omis.workshopManagementSystemOUSL.payload.response.user_responce.UserDetailsFullDTO;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
 import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,11 +47,18 @@ public class UserController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/getUserDetails")
+    public ResponseEntity<ApiResponse<UserDetailsFullDTO>> getUserExtensionNo() {
+        UserDetailsFullDTO userDetails = userService.getUserDetails();
+        ApiResponse<UserDetailsFullDTO> response = new ApiResponse<>(HttpStatus.OK.value(), "error fetching user details", userDetails);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
     @PutMapping("/updatePhoneNo")
-    public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam Long userId,@RequestParam String phoneNo) {
+    public ResponseEntity<ApiResponse<String>> updateUserPhoneNo(@RequestParam Long userId, @RequestParam String phoneNo) {
 
 
-        int m = userService.updateUserPhoneNumber(phoneNo,userId);
+        int m = userService.updateUserPhoneNumber(phoneNo, userId);
 
         String message = "";
 

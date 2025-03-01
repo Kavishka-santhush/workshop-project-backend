@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.user;
 
 import com.omis.workshopManagementSystemOUSL.models.user.User;
+import com.omis.workshopManagementSystemOUSL.payload.response.user_responce.UserDetailsFullDTO;
 
 import java.util.List;
 
@@ -17,4 +18,6 @@ public interface UserService {
     int updateUserPhoneNumber(String phoneNumber,Long userId);
 
     String getUserExtensionNumberByUserId(Long userId);
+
+    UserDetailsFullDTO getUserDetails();
 }

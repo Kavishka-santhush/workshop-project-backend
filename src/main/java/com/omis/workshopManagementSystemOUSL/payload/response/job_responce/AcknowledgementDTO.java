@@ -17,4 +17,7 @@ public class AcknowledgementDTO {
     String Fault;
     userDetailsShortDTO ContactPerson;
     userDetailsShortDTO AuthorizedPerson;
+    String remarks;
+    String currentStatus;
+    Long jobNo;
 }

@@ -238,5 +238,12 @@ public class JobController {
         }
     }
 
+    @PutMapping("/addJobRemarks")
+    public ResponseEntity<ApiResponse<String>> addJobRemarks(@RequestParam Long jobId, @RequestParam String remarks) {
+        String message = jobService.updateJobRemarks(jobId, remarks);
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 
 }

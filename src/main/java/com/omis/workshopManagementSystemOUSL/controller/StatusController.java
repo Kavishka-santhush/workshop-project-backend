@@ -9,10 +9,7 @@ import com.omis.workshopManagementSystemOUSL.wrappers.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +37,14 @@ public class StatusController {
         ApiResponse<AcknowledgementDTO> apiResponse = new ApiResponse<>(HttpStatus.OK.value(),"success",acknowledgement);
         return new ResponseEntity<>(apiResponse,HttpStatus.OK);
     }
+
+    @PostMapping("/cancelAcknowledgement")
+    public ResponseEntity<ApiResponse<String>> cancelAcknowledgement(@RequestParam Long jobId) {
+        String message = statusService.cancelAcknowledgement(jobId);
+        ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(),message,null);
+        return new ResponseEntity<>(response,HttpStatus.OK);
+    }
+
 
 
 

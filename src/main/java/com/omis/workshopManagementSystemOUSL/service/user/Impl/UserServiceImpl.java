@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.service.user.Impl;
 
 import com.omis.workshopManagementSystemOUSL.models.user.User;
+import com.omis.workshopManagementSystemOUSL.payload.response.user_responce.UserDetailsFullDTO;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
@@ -22,6 +23,8 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    private UserService userService;
 
     @Override
     public List<User> findByFullNameContainingIgnoreCase(String fullName) {
@@ -54,6 +57,27 @@ public class UserServiceImpl implements UserService {
     @Override
     public String getUserExtensionNumberByUserId(Long userId) {
         return userRepository.findExtensionNoByUserId(userId);
+    }
+
+    @Override
+    public UserDetailsFullDTO getUserDetails() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Long userId = userDetails.getId();
+        User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found."));
+
+        UserDetailsFullDTO userDetailsFullDTO = new UserDetailsFullDTO();
+
+        userDetailsFullDTO.setFullName(user.getFullName());
+        userDetailsFullDTO.setEmail(user.getEmail());
+        userDetailsFullDTO.setDepartment(user.getDepartment().getDepartmentName());
+
+        userDetailsFullDTO.setRole(userService.getUserRole());
+
+        userDetailsFullDTO.setPhone(user.getPhoneNo());
+        userDetailsFullDTO.setExtensionNo(user.getExtensionNo());
+
+        return userDetailsFullDTO;
     }
 
     @Override

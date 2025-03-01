@@ -51,4 +51,6 @@ public interface JobService {
 
     Page<JobResponseShortDTO> getJobsByItemOwnerId(List<Integer> status, String sortDirection, Pageable pageable, LocalDateTime startDate, LocalDateTime endDate, Long jobNo);
     boolean softDeleteJob(Long jobId);
+
+    String updateJobRemarks(Long jobId, String remarks);
 }

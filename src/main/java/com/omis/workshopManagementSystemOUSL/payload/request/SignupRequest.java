@@ -33,6 +33,8 @@ public class SignupRequest {
 
   private String extensionNumber;
 
+  private String fullName;
+
   @NotBlank
   @Size(min = 6, max = 40)
   private String password;

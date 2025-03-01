@@ -70,11 +70,9 @@ public class AuthController {
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
 
-
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(item -> item.getAuthority())
                 .collect(Collectors.toList());
-
 
 
         return ResponseEntity.ok(new JwtResponse(jwt,
@@ -108,12 +106,10 @@ public class AuthController {
         // Create new user's account
 
 
-
         User user = new User(signUpRequest.getUsername(),
                 encoder.encode(signUpRequest.getPassword()),
-                signUpRequest.getEmail(), department,signUpRequest.getPhoneNumber());
-                user.setExtensionNo(signUpRequest.getExtensionNumber());
-
+                signUpRequest.getEmail(), department, signUpRequest.getPhoneNumber(), signUpRequest.getFullName());
+        user.setExtensionNo(signUpRequest.getExtensionNumber());
 
 
         Set<String> strRoles = signUpRequest.getRole();

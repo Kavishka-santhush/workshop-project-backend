@@ -3,7 +3,6 @@ package com.omis.workshopManagementSystemOUSL.service.Status.imple;
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
 import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.status.Status;
-import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.AcknowledgementDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.user_responce.userDetailsShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobRepository;
@@ -11,6 +10,7 @@ import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import com.omis.workshopManagementSystemOUSL.service.Status.StatusService;
+import com.omis.workshopManagementSystemOUSL.service.job.JobService;
 import com.omis.workshopManagementSystemOUSL.service.user.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +36,8 @@ public class StatusServiceImple implements StatusService {
     private JobRepository jobRepository;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private JobService jobService;
 
 
     // retrieve status according to user role:
@@ -83,6 +85,11 @@ public class StatusServiceImple implements StatusService {
         acknowledgement.setItemSerialNumber(job.getItem().getSerialNo());
         acknowledgement.setOtherAccessory(job.getAccessories());
         acknowledgement.setFault(job.getFaultDescription());
+        acknowledgement.setRemarks(job.getRemarks());
+        acknowledgement.setJobNo(job.getJobNo());
+
+        String currentStatus = String.valueOf(job.getCurrentStatus().getStatus());
+        acknowledgement.setCurrentStatus(currentStatus);
 
         // Get contact person (item owner)
         userDetailsShortDTO contactPerson = new userDetailsShortDTO();
@@ -106,6 +113,32 @@ public class StatusServiceImple implements StatusService {
         acknowledgement.setDateOfReceived(formattedDate);  // Set the formatted date string
 
         return acknowledgement;
+    }
+
+    @Override
+    public String cancelAcknowledgement(Long jobId) {
+
+        try {
+            // Fetch the relevant job object from the database
+            Job job = jobRepository.findById(jobId)
+                    .orElseThrow(() -> new RuntimeException("Job not found."));
+
+            // Fetch the status object for approved
+            Status status = statusRepo.findById(2)
+                    .orElseThrow(() -> new RuntimeException("Status not found."));
+
+            job.setCurrentStatus(status);
+
+            // Save the updated job
+            jobRepository.save(job);
+
+            return "success";
+        }catch (Exception e) {
+            return "fail";
+        }
+
+
+
     }
 
 

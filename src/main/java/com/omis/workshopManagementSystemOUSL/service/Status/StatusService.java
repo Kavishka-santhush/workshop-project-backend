@@ -11,4 +11,6 @@ public interface StatusService {
     List<Status> getStatusAccordingToRole();
 
     AcknowledgementDTO getAcknowledgementDetails(Long jobRefNo);
+
+    String cancelAcknowledgement(Long jobRefNo);
 }

@@ -52,6 +52,7 @@ public class User {
     @Column(name = "extension_number")
     private String extensionNo;
 
+    @NonNull
     @Column(name = "full_name")
     private String fullName;
 
