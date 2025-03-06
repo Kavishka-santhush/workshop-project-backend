@@ -33,9 +33,7 @@ public class JobController {
     @Autowired
     private JobRepository jobRepository;
 
-    @Autowired
-    private SimpMessagingTemplate messagingTemplate;
-
+ 
     @GetMapping
     public ResponseEntity<ApiResponse<List<Job>>> getAllJobs() {
         List<Job> jobs = jobService.getAllJobs(); // Assuming you have a jobService to fetch jobs
