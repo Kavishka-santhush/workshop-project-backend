@@ -3,6 +3,7 @@ package com.omis.workshopManagementSystemOUSL.controller;
 
 import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequestDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.service.invoice.impl.InvoiceServiceImpl;
 import com.omis.workshopManagementSystemOUSL.payload.response.api_response.ApiResponse;
 import org.modelmapper.ModelMapper;
@@ -50,6 +51,14 @@ public class InvoiceController {
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
+    }
+
+    @PostMapping("/find")
+    public ResponseEntity<?> searchInvoice(@RequestParam(required = false) String user_input, Pageable pageable) {
+        ApiResponse<Page<InvoiceResponseDTO>> response = new ApiResponse<>(
+                invoiceServiceImple.findInvoice(user_input, pageable), ""
+        );
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/save")

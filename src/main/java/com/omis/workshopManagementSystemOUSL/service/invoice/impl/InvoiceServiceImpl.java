@@ -10,6 +10,7 @@ import com.omis.workshopManagementSystemOUSL.payload.request.invoice.InvoiceRequ
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceItemResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.invoice.InvoiceResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item_creation_response.ItemResponseDTO;
+import com.omis.workshopManagementSystemOUSL.payload.response.supplier_response.SupplierResponseDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.type_response.TypeResponseDTO;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.invoice.InvoiceRepository;
@@ -24,9 +25,13 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -109,6 +114,41 @@ public class InvoiceServiceImpl implements InvoiceService {
             return null;
         }
     }
+
+    @Override
+    public Page<InvoiceResponseDTO> findInvoice(String userInput, Pageable pageable) {
+        LocalDate invoiceDate = null;
+
+        // Attempt to parse userInput as a date
+        try {
+            invoiceDate = LocalDate.parse(userInput, DateTimeFormatter.ISO_DATE); // Expecting "YYYY-MM-DD"
+        } catch (DateTimeParseException e) {
+            // Not a valid date, treat it as a regular string
+        }
+
+        // Fetch data from repository
+        Page<Invoice> invoicesPage = invoiceRepository
+                .findByInvoiceNumberIgnoreCaseContainingOrPurchaseOrderNoIgnoreCaseContainingOrInvoiceDateAndIsDeletedFalse(
+                        userInput,
+                        userInput,
+                        invoiceDate,
+                        pageable
+                );
+
+        // Convert results to DTO
+        List<InvoiceResponseDTO> invoiceData = invoicesPage.stream()
+                .map(invoice -> {
+                    InvoiceResponseDTO invoiceResponseDTO = modelMapper.map(invoice, InvoiceResponseDTO.class);
+                    invoiceResponseDTO.setInvoiceItems(invoiceItemService.getAllInvoiceItems(invoice.getInvoiceId()));
+                    return invoiceResponseDTO;
+                })
+                .collect(Collectors.toList());
+
+        return new PageImpl<>(invoiceData, pageable, invoicesPage.getTotalElements());
+    }
+
+
+
 
     @Override
     public Page<InvoiceResponseDTO> getAllInvoiceData(Pageable pageable) {
