@@ -20,12 +20,12 @@ public class UserCreationRunner implements CommandLineRunner {
         String jsonPayload = "{\n" +
                 "  \"username\": \"admin\",\n" +
                 "  \"email\": \"admin@gmail.com\",\n" +
-                "  \"role\": [\"admin\"],\n" +
+                "  \"role\": [\"manager\"],\n" +
                 "  \"password\": \"pass1234\",\n" +
                 "  \"departmentId\": 1,\n" +
                 "  \"phoneNumber\": \"123456111\",\n" +
-                "  \"extensionNumber\": \"111\",\n" +
-                "  \"fullName\": \"Admin\"\n" +
+                "  \"extensionNumber\": \"555\",\n" +
+                "  \"fullName\": \"System Admin\"\n" +
                 "}";
 
         // Create a RestTemplate object
