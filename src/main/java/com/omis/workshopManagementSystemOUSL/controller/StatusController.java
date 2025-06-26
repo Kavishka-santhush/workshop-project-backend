@@ -14,14 +14,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("api/v1/status")
 public class StatusController {
 
     @Autowired
     private StatusService statusService;
-
-
 
     @GetMapping()
     public ResponseEntity< ApiResponse<List<Status>>> getStatusByRole() {

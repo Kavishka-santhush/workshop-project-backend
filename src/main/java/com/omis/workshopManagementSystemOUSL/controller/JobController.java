@@ -24,7 +24,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/v1/jobs")
-//@CrossOrigin(origins = "http://localhost:5173") // Allow CORS for this specific endpoint
+@CrossOrigin(origins = "*")
 public class JobController {
 
     @Autowired
