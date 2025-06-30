@@ -1,5 +1,6 @@
 package com.omis.workshopManagementSystemOUSL.payload.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.omis.workshopManagementSystemOUSL.models.department.Department;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -33,6 +34,8 @@ public class SignupRequest {
 
   private String extensionNumber;
 
+  @NotBlank
+  @JsonProperty("full_name")
   private String fullName;
 
   @NotBlank
