@@ -145,6 +145,9 @@ public class JobMapper {
         dto.setJobNo(job.getJobNo());
         dto.setItemName(job.getItem().getInvoiceItem().getSpecification().getItemName());
         dto.setItemSerialNo(job.getItem().getSerialNo());
+        if(job.getCreatedPerson()!=null){
+            dto.setCreatedBy(job.getCreatedPerson().getFullName());
+        }
 
         // Define the date format  want to use for LocalDateTime
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("MMM dd, hh:mm a");
