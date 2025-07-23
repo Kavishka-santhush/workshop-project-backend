@@ -10,6 +10,7 @@ import lombok.*;
 public class FullJobDetailsDTO {
     private Long jobId;
     private Long jobNo;
+    private String createdBy;
     private String ItemSerialNo;
     private String ItemName;
     private String technicianUserName;
