@@ -156,7 +156,6 @@ public class JobController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-
     @PostMapping
     public ResponseEntity<ApiResponse<String>> createJob(@RequestBody JobCreationDTO jobCreationDTO) {
         JobResponseDTO job = jobService.createJob(jobCreationDTO);
@@ -184,7 +183,6 @@ public class JobController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
-
 
     @PutMapping("/changeDueDate")
     public ResponseEntity<String> changeDueDate(@RequestParam Long jobId, @RequestParam(required = false) String newDueDate) {
@@ -242,6 +240,5 @@ public class JobController {
         ApiResponse<String> response = new ApiResponse<>(HttpStatus.OK.value(), message, null);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-
 
 }

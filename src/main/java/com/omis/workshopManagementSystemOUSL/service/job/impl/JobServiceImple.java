@@ -8,6 +8,7 @@ import com.omis.workshopManagementSystemOUSL.models.status.EStatus;
 import com.omis.workshopManagementSystemOUSL.models.status.Status;
 import com.omis.workshopManagementSystemOUSL.models.user.User;
 import com.omis.workshopManagementSystemOUSL.payload.request.job_creation_request.JobCreationDTO;
+import com.omis.workshopManagementSystemOUSL.payload.request.CommentDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.item.ItemSpareShortDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.FullJobDetailsDTO;
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseDTO;
@@ -19,6 +20,7 @@ import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
 import com.omis.workshopManagementSystemOUSL.service.job.JobService;
+import com.omis.workshopManagementSystemOUSL.service.job.impl.JobStatusService;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,16 +51,62 @@ public class JobServiceImple implements JobService {
     @Autowired
     UserRepository userRepository;
 
+    @Autowired
+    private JobStatusService jobStatusService;
 
     private final JobMapper jobMapper;
+
     @Autowired
     private StatusRepo statusRepo;
+
     @Autowired
     private ItemRepository itemRepository;
 
-
     public JobServiceImple(JobMapper jobMapper) {
         this.jobMapper = jobMapper;
+    }
+
+    @Override
+    public Status changeJobStatusByJobRefNo(Long jobId, int statusId) {
+        try {
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+            Job job = jobRepository.findById(jobId)
+                    .orElseThrow(() -> new RuntimeException("Job not found."));
+            Status status = statusRepo.findById(statusId)
+                    .orElseThrow(() -> new RuntimeException("Status not found."));
+
+            EStatus currentStatus = job.getCurrentStatus().getStatus();
+
+            if (EStatus.acknowledged.equals(status.getStatus())) {
+                Long rowCount = jobRepository.countAllJobs();
+                job.setJobNo(rowCount);
+            }
+
+            if (currentStatus == EStatus.acknowledged) {
+                if (Objects.equals(status.getStatus().toString(), "pending") || Objects.equals(status.getStatus().toString(), "approved")) {
+                    throw new RuntimeException("can't change job status");
+                }
+                if (Objects.equals(status.getStatus().toString(), "acknowledged")) {
+                    throw new RuntimeException("You have already acknowledged the job");
+                }
+            }
+
+            job.setCurrentStatus(status);
+            jobRepository.save(job);
+
+            // Record status change as a comment
+            CommentDTO commentDTO = new CommentDTO();
+            commentDTO.setJobId(jobId);
+            commentDTO.setComment("Status changed to " + status.getStatus().name());
+            commentDTO.setCreatedBy(userDetails.getId()); // current user ID
+            jobStatusService.addComment(commentDTO);
+
+            return status;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to change job status: " + e.getMessage(), e);
+        }
     }
 
     @Override
@@ -142,75 +190,25 @@ public class JobServiceImple implements JobService {
 
     }
 
-    @Override
-    public Status changeJobStatusByJobRefNo(Long jobId, int statusId) {
-        try {
-
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-
-
-            // Fetch the relevant job object from the database
-            Job job = jobRepository.findById(jobId)
-                    .orElseThrow(() -> new RuntimeException("Job not found."));
-
-            // Fetch the status object
-            Status status = statusRepo.findById(statusId)
-                    .orElseThrow(() -> new RuntimeException("Status not found."));
-
-
-            //get the current status
-            EStatus currentStatus = job.getCurrentStatus().getStatus();
-
-
-            // Additional logics:
-            // Job number creation when the status is changed to "acknowledged"
-            if (EStatus.acknowledged.equals(status.getStatus())) {
-                Long rowCount = jobRepository.countAllJobs();
-                job.setJobNo(rowCount);
-            }
-
-            //status changing restriction ::->
-
-            //pending
-//            if (currentStatus == EStatus.pending) {
+//    @Override
+//    public Status changeJobStatusByJobRefNo(Long jobId, int statusId) {
+//        try {
+//
+//            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//            UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+//
+//
+//            // Fetch the relevant job object from the database
+//            Job job = jobRepository.findById(jobId)
+//                    .orElseThrow(() -> new RuntimeException("Job not found."));
 //
 //                if (Objects.equals(status.getStatus().toString(), "acknowledged")) {
-//                    throw new RuntimeException("can't change job status as acknowledged of a pending job.");
+//                    throw new RuntimeException("You have already acknowledged the job");
 //                }
 //            }
 
-
-            if (currentStatus == EStatus.acknowledged) {
-
-                //restrict for change lower status after acknowledgement
-                if (Objects.equals(status.getStatus().toString(), "pending") || Objects.equals(status.getStatus().toString(), "approved")) {
-                    throw new RuntimeException("can't change job status");
-                }
-
-                //restrict for change status into acknowledgement in more than one.
-                if (Objects.equals(status.getStatus().toString(), "acknowledged")) {
-                    throw new RuntimeException("You have already acknowledged the job");
-                }
-
-
-
-            }
-
-
-            // Update the job's current status
-            job.setCurrentStatus(status);
-
-
-            // Save the updated job
-            jobRepository.save(job);
-
-            return status;
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to change job status: " + e.getMessage(), e);
-        }
-    }
-
+//        }
+//    }
 
 //    @Override
 //    public List<JobResponseShortDTO> getAllJobsByCurrentStatus(String status) {
