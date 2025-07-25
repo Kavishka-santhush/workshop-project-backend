@@ -184,13 +184,13 @@ public class InvoiceServiceImpl implements InvoiceService {
             List<InvoiceItemResponseDTO> invoiceItems = invoiceItemService.getAllInvoiceItems(id);
 
             // Check if all serial numbers in all invoice items have status false
-            boolean allItemsStatusFalse = invoiceItems
+            boolean allItemsStatusTrue = invoiceItems
                     .stream()
                     .allMatch(invoiceItem ->
-                            invoiceItem.getSerialNumbers().stream().allMatch(serialNumber -> !serialNumber.getStatus())
+                            invoiceItem.getSerialNumbers().stream().allMatch(ItemResponseDTO::getStatus)
                     );
 
-            if (allItemsStatusFalse) {
+            if (allItemsStatusTrue) {
                 // Proceed with deleting the invoice
                 invoice.setIsDeleted(true);
 
@@ -212,7 +212,7 @@ public class InvoiceServiceImpl implements InvoiceService {
 
                 invoiceRepository.save(invoice);
             } else {
-                throw new RuntimeException("Cannot delete invoice. Some items have already been used in the invoice.");
+                throw new RuntimeException("Cannot delete invoice. Some items have already been used from this invoice.");
             }
         } else {
             throw new ResourceNotFoundException("Invoice not found");
