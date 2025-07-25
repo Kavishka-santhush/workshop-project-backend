@@ -1,6 +1,7 @@
 package com.omis.workshopManagementSystemOUSL.repository.job;
 
 import com.omis.workshopManagementSystemOUSL.models.job.Job;
+import com.omis.workshopManagementSystemOUSL.models.job.JobStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -33,9 +34,11 @@ public interface JobRepository extends JpaRepository<Job, Long>,JobRepositoryCus
     @Query("SELECT j FROM Job j WHERE j.isDeleted = false")
     List<Job> findAllActiveJobs();
 
+    @Query("SELECT js FROM JobStatus js WHERE js.jobId.jobId = :jobId")
+    List<JobStatus> findJobStatusByJobId(@Param("jobId") Long jobId);
+
     @Modifying
     @Query("UPDATE Job j  SET j.remarks = :remarks WHERE j.jobId = :jobId")
     void updateRemarks(@Param("jobId") Long jobId, @Param("remarks") String remarks);
-
 
 }

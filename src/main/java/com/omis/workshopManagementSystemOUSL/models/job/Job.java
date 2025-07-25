@@ -89,6 +89,9 @@ public class Job {
     @Column(name = "remarks")
     private String remarks;
 
+    public Job(Long jobId) {
+    }
+
     //private LocalDateTime dueDate;
 
     @PrePersist

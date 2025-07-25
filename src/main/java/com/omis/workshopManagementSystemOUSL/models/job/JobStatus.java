@@ -29,11 +29,13 @@ public class JobStatus {
     @Column(name = "comment")
     private String comment;
 
+    @Column
+    private Long sparePartId;
+
     //person who changed the StatusService
     @ManyToOne
     @JoinColumn(name = "created_person_id",referencedColumnName = "user_id")
     private User createdPerson;
-
 
     //related job for the StatusService
     @ManyToOne
