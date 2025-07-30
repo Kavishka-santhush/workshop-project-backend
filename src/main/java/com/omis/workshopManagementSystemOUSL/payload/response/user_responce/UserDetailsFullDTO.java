@@ -6,6 +6,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class UserDetailsFullDTO {
+    private Long userId;
     String fullName;
     String role;
     String department;
