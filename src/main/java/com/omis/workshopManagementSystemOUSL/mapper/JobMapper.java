@@ -11,6 +11,7 @@ import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobRe
 import com.omis.workshopManagementSystemOUSL.payload.response.job_responce.JobResponseShortDTO;
 import com.omis.workshopManagementSystemOUSL.repository.item.ItemRepository;
 import com.omis.workshopManagementSystemOUSL.repository.job.JobStatusRepository;
+import com.omis.workshopManagementSystemOUSL.repository.condemnation.CondemnationRequestRepository;
 import com.omis.workshopManagementSystemOUSL.repository.status.StatusRepo;
 import com.omis.workshopManagementSystemOUSL.repository.user.UserRepository;
 import com.omis.workshopManagementSystemOUSL.security.services.UserDetailsImpl;
@@ -34,6 +35,8 @@ public class JobMapper {
     private JobStatusRepository jobStatusRepository;
     @Autowired
     private StatusRepo statusRepo;
+    @Autowired
+    private CondemnationRequestRepository condemnationRequestRepository;
 
     public Job toJob(JobCreationDTO dto) {
         var job = new Job();
@@ -115,6 +118,8 @@ public class JobMapper {
 
         //set the item type
         dto.setItemType((job.getItem().getInvoiceItem().getSpecification().getItemSubType().getTypeName()));
+        // indicate condemnation requests
+        dto.setHasCondemnRequest(!condemnationRequestRepository.findByJobJobId(job.getJobId()).isEmpty());
 
 
 // Define the date format you want to use for LocalDateTime

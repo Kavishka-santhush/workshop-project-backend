@@ -18,4 +18,5 @@ public class JobResponseShortDTO {
     private String createdDate;
     private String dueDate;
     private String itemType;
+    private Boolean hasCondemnRequest;
 }

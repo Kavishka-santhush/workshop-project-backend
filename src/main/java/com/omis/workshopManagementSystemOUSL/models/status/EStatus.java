@@ -8,5 +8,6 @@ public enum EStatus {
     waiting,
     working,
     done,
-    closed;
+    closed,
+    condemn;
 }

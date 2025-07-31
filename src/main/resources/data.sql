@@ -21,7 +21,8 @@ INSERT INTO status (status) VALUES
                                 ('waiting'),
                                 ('working'),
                                 ('done'),
-                                ('closed');
+                                ('closed'),
+                                ('condemn');
 
 
 
